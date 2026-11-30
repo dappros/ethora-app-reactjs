@@ -1,5 +1,6 @@
 import type { UiLanguageCode } from '../../constants/languageOptionsConstants';
 import { adminCore } from './adminCore';
+import { agentProducts } from './agentProducts';
 import { aiWidget } from './aiWidget';
 import { aiWidgetAppearance } from './aiWidgetAppearance';
 import { appSettings1 } from './appSettings1';
@@ -44,6 +45,7 @@ import { welcomeScreen } from './welcomeScreen';
 const dictionaries = [
   common,
   adminCore,
+  agentProducts,
   aiWidget,
   aiWidgetAppearance,
   appSettings1,

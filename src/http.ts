@@ -1397,6 +1397,110 @@ export function httpRebuildAgentKnowledge(idOrAddress: string, onlyMissing = tru
   return httpV2.post<{ ok: boolean; pages: number; docs: number }>(`/agents/${encodeURIComponent(idOrAddress)}/knowledge/rebuild`, { onlyMissing });
 }
 
+// Product catalogue: store products the agent quotes prices, stock and links
+// from (its search_products tool), and the store feeds that fill it.
+export type AgentProduct = {
+  _id: string;
+  source: string;
+  externalId: string;
+  name: string;
+  brand?: string;
+  model?: string;
+  sku?: string;
+  category?: string;
+  price: number | null;
+  oldPrice: number | null;
+  currency?: string;
+  available: boolean;
+  url?: string;
+  imageUrl?: string;
+  attributes?: { name: string; value: string }[];
+  removedAt: string | null;
+  updatedAt?: string;
+};
+
+export type ProductImportResult = {
+  received: number;
+  created: number;
+  updated: number;
+  unchanged: number;
+  removed: number;
+  rejected: number;
+};
+
+export type ProductCatalogSource = {
+  source: string;
+  status: 'running' | 'ok' | 'error';
+  lastImportAt: string | null;
+  itemCount: number;
+  lastResult: ProductImportResult;
+  rejectedRows: { row: number | null; externalId: string; error: string }[];
+  lastError: string;
+};
+
+export type ProductFeed = {
+  id: string;
+  kind: 'woocommerce';
+  url: string;
+  keyHint: string;
+  currency: string;
+  enabled: boolean;
+  refreshHours: number;
+  source: string;
+  status: 'pending' | 'running' | 'ok' | 'error';
+  running: boolean;
+  nextRunAt: string | null;
+  lastRunAt: string | null;
+  lastSuccessAt: string | null;
+  lastError: string;
+  lastErrorCode: string;
+  lastRun: { products: number; pages: number; ms: number } | null;
+};
+
+export function httpListAgentProducts(
+  idOrAddress: string,
+  params: { q?: string; source?: string; includeRemoved?: boolean; limit?: number; offset?: number } = {},
+) {
+  return httpV2.get<{ ok: boolean; total: number; items: AgentProduct[] }>(`${agentPath(idOrAddress)}/products`, { params });
+}
+
+export function httpGetAgentProductsStatus(idOrAddress: string) {
+  return httpV2.get<{ ok: boolean; total: number; sources: ProductCatalogSource[] }>(`${agentPath(idOrAddress)}/products/status`);
+}
+
+export function httpDeleteAgentProducts(idOrAddress: string, source?: string) {
+  return httpV2.delete<{ ok: boolean; deleted: number }>(`${agentPath(idOrAddress)}/products`, { params: source ? { source } : {} });
+}
+
+export function httpListProductFeeds(idOrAddress: string) {
+  return httpV2.get<{ ok: boolean; feeds: ProductFeed[] }>(`${agentPath(idOrAddress)}/product-feeds`);
+}
+
+export function httpCreateProductFeed(
+  idOrAddress: string,
+  body: { kind: 'woocommerce'; url: string; consumerKey: string; consumerSecret: string; refreshHours?: number },
+) {
+  return httpV2.post<{ ok: boolean; feed: ProductFeed; check: { products: number; currency: string } }>(`${agentPath(idOrAddress)}/product-feeds`, body);
+}
+
+export function httpUpdateProductFeed(
+  idOrAddress: string,
+  feedId: string,
+  body: { url?: string; consumerKey?: string; consumerSecret?: string; refreshHours?: number; enabled?: boolean },
+) {
+  return httpV2.patch<{ ok: boolean; feed: ProductFeed }>(`${agentPath(idOrAddress)}/product-feeds/${encodeURIComponent(feedId)}`, body);
+}
+
+export function httpRunProductFeed(idOrAddress: string, feedId: string) {
+  return httpV2.post<{ ok: boolean; feed: ProductFeed }>(`${agentPath(idOrAddress)}/product-feeds/${encodeURIComponent(feedId)}/run`);
+}
+
+export function httpDeleteProductFeed(idOrAddress: string, feedId: string, keepProducts = false) {
+  return httpV2.delete<{ ok: boolean; productsDeleted: number }>(`${agentPath(idOrAddress)}/product-feeds/${encodeURIComponent(feedId)}`, {
+    params: { keepProducts },
+  });
+}
+
 export type AgentTryTurn = { role: 'user' | 'assistant'; content: string };
 
 // One turn of the Agent Settings "Try it" chat. Nothing is stored.
