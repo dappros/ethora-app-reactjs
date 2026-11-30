@@ -33,6 +33,7 @@ import {
   WebIndexPanel,
 } from '../components/Agents/panels/AgentPanels';
 import { AgentSetupChecklist } from '../components/Agents/AgentSetupChecklist';
+import { ProductsPanel } from '../components/Agents/panels/ProductsPanel';
 import { TryItPanel } from '../components/Agents/panels/TryItPanel';
 import { AgentBotInstanceRow, WebsiteWidgetPanel } from '../components/Agents/panels/WebsiteWidgetPanel';
 import { AgentAiUsage, httpGetAgentAiUsage, httpListAgentBotInstances } from '../http';
@@ -52,6 +53,7 @@ const TABS = [
   'Instructions',
   'Web Index',
   'Docs Index',
+  'Products',
   'Memory',
   'Heartbeat',
   'Flows',
@@ -80,6 +82,7 @@ const TAB_LABEL_KEYS: Record<(typeof TABS)[number], string> = {
   Instructions: 'agentSettings.tabInstructions',
   'Web Index': 'agentSettings.tabWebIndex',
   'Docs Index': 'agentSettings.tabDocsIndex',
+  Products: 'agentSettings.tabProducts',
   Memory: 'agentSettings.tabMemory',
   Heartbeat: 'agentSettings.tabHeartbeat',
   Flows: 'agentSettings.tabFlows',
@@ -91,7 +94,7 @@ const TAB_LABEL_KEYS: Record<(typeof TABS)[number], string> = {
 
 const SECTIONS: { labelKey: string; tabs: (typeof TABS[number])[] }[] = [
   { labelKey: 'agentSettings.sectionIdentity', tabs: ['Persona', 'Instructions'] },
-  { labelKey: 'agentSettings.sectionKnowledge', tabs: ['Web Index', 'Docs Index'] },
+  { labelKey: 'agentSettings.sectionKnowledge', tabs: ['Web Index', 'Docs Index', 'Products'] },
   { labelKey: 'agentSettings.sectionBehaviour', tabs: ['Memory', 'Heartbeat', 'Flows'] },
   { labelKey: 'agentSettings.sectionActivity', tabs: ['Try it', 'Website widget', 'Chats Index'] },
   { labelKey: 'agentSettings.sectionSharing', tabs: ['Visibility'] },
@@ -269,6 +272,9 @@ export default function AgentSettings() {
           </TabPanel>
           <TabPanel className="p-2">
             <DocsIndexPanel agent={agent} appId={scopedAppId} isDisabled={readOnly} />
+          </TabPanel>
+          <TabPanel className="p-2">
+            <ProductsPanel agent={agent} isDisabled={readOnly} />
           </TabPanel>
           <TabPanel className="p-2">
             <SoulMdPanel agent={agent} isDisabled={readOnly} />
