@@ -1455,6 +1455,11 @@ export type ProductFeed = {
   lastError: string;
   lastErrorCode: string;
   lastRun: { products: number; pages: number; ms: number } | null;
+  // Changes applied between refreshes; 0 minutes = off.
+  incrementalMinutes: number;
+  nextIncrementalAt: string | null;
+  syncedThrough: string | null;
+  lastIncremental: { at: string; changed: number; removed: number; ms: number; error: string; errorCode: string } | null;
 };
 
 export function httpListAgentProducts(
@@ -1478,7 +1483,7 @@ export function httpListProductFeeds(idOrAddress: string) {
 
 export function httpCreateProductFeed(
   idOrAddress: string,
-  body: { kind: 'woocommerce'; url: string; consumerKey: string; consumerSecret: string; refreshHours?: number },
+  body: { kind: 'woocommerce'; url: string; consumerKey: string; consumerSecret: string; refreshHours?: number; incrementalMinutes?: number },
 ) {
   return httpV2.post<{ ok: boolean; feed: ProductFeed; check: { products: number; currency: string } }>(`${agentPath(idOrAddress)}/product-feeds`, body);
 }
@@ -1486,7 +1491,7 @@ export function httpCreateProductFeed(
 export function httpUpdateProductFeed(
   idOrAddress: string,
   feedId: string,
-  body: { url?: string; consumerKey?: string; consumerSecret?: string; refreshHours?: number; enabled?: boolean },
+  body: { url?: string; consumerKey?: string; consumerSecret?: string; refreshHours?: number; incrementalMinutes?: number; enabled?: boolean },
 ) {
   return httpV2.patch<{ ok: boolean; feed: ProductFeed }>(`${agentPath(idOrAddress)}/product-feeds/${encodeURIComponent(feedId)}`, body);
 }
