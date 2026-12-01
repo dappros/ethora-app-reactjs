@@ -29,6 +29,8 @@ import { ModelAgent } from '../../../models';
 const PAGE_SIZE = 50;
 const MAX_FEEDS = 5;
 const REFRESH_CHOICES = [6, 12, 24, 48, 168];
+// Minutes between the changes checks between refreshes; 0 = off.
+const CHANGES_CHOICES = [0, 5, 15, 30, 60];
 
 type ApiError = { response?: { data?: { error?: string; code?: string } }; message?: string };
 
@@ -307,6 +309,28 @@ const RefreshSelect: React.FC<{ value: number; onChange: (h: number) => void; di
   );
 };
 
+const ChangesSelect: React.FC<{ value: number; onChange: (minutes: number) => void; disabled?: boolean }> = ({ value, onChange, disabled }) => {
+  const { t } = useTranslation();
+  const choices = CHANGES_CHOICES.includes(value) ? CHANGES_CHOICES : [...CHANGES_CHOICES, value].sort((a, b) => a - b);
+  const label = (m: number) =>
+    m === 0
+      ? t('agentProducts.changesOff')
+      : m === 60
+        ? t('agentProducts.everyHour')
+        : m % 60 === 0
+          ? t('agentProducts.everyHours').replace('{n}', String(m / 60))
+          : t('agentProducts.everyMinutes').replace('{n}', String(m));
+  return (
+    <select className={inputClass} value={value} onChange={(e) => onChange(Number(e.target.value))} disabled={disabled}>
+      {choices.map((m) => (
+        <option key={m} value={m}>
+          {label(m)}
+        </option>
+      ))}
+    </select>
+  );
+};
+
 const FeedStatus: React.FC<{ feed: ProductFeed }> = ({ feed }) => {
   const { t } = useTranslation();
   const running = feed.running || feed.status === 'running' || feed.status === 'pending';
@@ -402,13 +426,40 @@ const FeedCard: React.FC<{ agentId: string; feed: ProductFeed; isDisabled?: bool
           </div>
         )}
         {feed.enabled && feed.nextRunAt && !running && <div>{t('agentProducts.nextRefresh').replace('{date}', formatDate(feed.nextRunAt, locale))}</div>}
+        {feed.enabled && feed.incrementalMinutes > 0 && feed.lastIncremental && !feed.lastIncremental.error && (
+          <div data-testid="product-feed-changes">
+            {t('agentProducts.lastChanges')
+              .replace('{date}', formatDate(feed.lastIncremental.at, locale))
+              .replace('{changed}', String(feed.lastIncremental.changed))
+              .replace('{removed}', String(feed.lastIncremental.removed))}
+          </div>
+        )}
+        {feed.enabled && feed.incrementalMinutes > 0 && feed.lastIncremental?.error && (
+          <div className="text-amber-700">
+            {feed.lastIncremental.errorCode === 'NO_MODIFIED_FILTER'
+              ? t('agentProducts.changesUnsupported')
+              : t('agentProducts.changesFailed').replace('{date}', formatDate(feed.lastIncremental.at, locale))}
+          </div>
+        )}
         {!isDisabled && (
-          <div className="flex items-center gap-2">
+          <label className="flex items-center gap-2">
             <span>{t('agentProducts.refreshEvery')}</span>
             <div className="w-40">
               <RefreshSelect value={feed.refreshHours} disabled={busy} onChange={(h) => act(() => httpUpdateProductFeed(agentId, feed.id, { refreshHours: h }))} />
             </div>
-          </div>
+          </label>
+        )}
+        {!isDisabled && (
+          <label className="flex items-center gap-2">
+            <span>{t('agentProducts.changesEvery')}</span>
+            <div className="w-40">
+              <ChangesSelect
+                value={feed.incrementalMinutes ?? 15}
+                disabled={busy}
+                onChange={(m) => act(() => httpUpdateProductFeed(agentId, feed.id, { incrementalMinutes: m }))}
+              />
+            </div>
+          </label>
         )}
       </div>
 

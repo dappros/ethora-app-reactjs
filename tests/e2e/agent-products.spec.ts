@@ -37,6 +37,8 @@ async function fakeBackend(page: Page, opts: { owner?: string; apiImport?: boole
     for (const f of feeds) {
       if (f.running && runPolls-- <= 0) {
         Object.assign(f, { running: false, status: 'ok', lastSuccessAt: '2026-11-27T10:00:00.000Z', lastRunAt: '2026-11-27T10:00:00.000Z', nextRunAt: '2026-11-28T10:00:00.000Z', lastRun: { products: 3, pages: 1, ms: 500 } });
+        // The changes check that followed the refresh.
+        Object.assign(f, { syncedThrough: '2026-11-27T10:15:00.000Z', nextIncrementalAt: '2026-11-27T10:30:00.000Z', lastIncremental: { at: '2026-11-27T10:15:00.000Z', changed: 2, removed: 1, ms: 300, error: '', errorCode: '' } });
         products = [...notFromStore(), ...PRODUCTS.map((p) => ({ ...p }))];
       }
     }
@@ -65,9 +67,9 @@ async function fakeBackend(page: Page, opts: { owner?: string; apiImport?: boole
         return json(route, { ok: true, feeds });
       }
       if (pathname === `${base}/product-feeds` && method === 'POST') {
-        const b = body as { consumerSecret: string; url: string; refreshHours: number };
+        const b = body as { consumerSecret: string; url: string; refreshHours: number; incrementalMinutes?: number };
         if (b.consumerSecret !== GOOD_SECRET) return json(route, { error: 'The store refused the API key.', code: 'STORE_AUTH' }, 422);
-        const feed: Feed = { id: 'f1', kind: 'woocommerce', url: 'https://shop.example', keyHint: '…abcd', currency: '', enabled: true, refreshHours: b.refreshHours, source: 'feed-f1', status: 'pending', running: true, nextRunAt: null, lastRunAt: null, lastSuccessAt: null, lastError: '', lastErrorCode: '', lastRun: null };
+        const feed: Feed = { id: 'f1', kind: 'woocommerce', url: 'https://shop.example', keyHint: '…abcd', currency: '', enabled: true, refreshHours: b.refreshHours, incrementalMinutes: b.incrementalMinutes ?? 15, nextIncrementalAt: null, syncedThrough: null, lastIncremental: null, source: 'feed-f1', status: 'pending', running: true, nextRunAt: null, lastRunAt: null, lastSuccessAt: null, lastError: '', lastErrorCode: '', lastRun: null };
         feeds = [feed];
         runPolls = 1;
         return json(route, { ok: true, feed, check: { products: 3, currency: 'UAH' } }, 201);
@@ -191,8 +193,14 @@ test.describe('Agent Settings > Products', () => {
     await expect(card.getByText('Refreshing')).toBeVisible();
     await expect(card.getByText('Up to date')).toBeVisible({ timeout: 15000 });
 
-    await card.getByRole('combobox').selectOption('12');
+    await expect(card.getByTestId('product-feed-changes')).toContainText('2 updated, 1 removed');
+    await expect(card.getByRole('combobox', { name: 'Check for changes' })).toHaveValue('15');
+
+    await card.getByRole('combobox', { name: 'Refresh', exact: true }).selectOption('12');
     await expect.poll(() => calls.find((c) => c.method === 'PATCH')?.body).toEqual({ refreshHours: 12 });
+    await card.getByRole('combobox', { name: 'Check for changes' }).selectOption('0');
+    await expect.poll(() => calls.filter((c) => c.method === 'PATCH').at(-1)?.body).toEqual({ incrementalMinutes: 0 });
+    await expect(card.getByTestId('product-feed-changes')).toHaveCount(0);
 
     await card.getByRole('button', { name: 'Disconnect' }).click();
     const dialog = page.getByRole('dialog');
