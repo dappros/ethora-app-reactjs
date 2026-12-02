@@ -8,8 +8,10 @@ import {
   useParams,
 } from 'react-router-dom';
 import { IconArrowLeft } from '../components/Icons/IconArrowLeft';
+import { OpenAppLink } from '../components/OpenAppLink';
 import { PanelSkeleton } from '../components/PanelSkeleton';
 import { appGoal } from '../utils/appGoal';
+import { ScrollHint } from '../components/ScrollHint';
 import { ThemeToggle } from '../components/ThemeToggle';
 import { httpGetApp, httpTryPreview } from '../http';
 import { useTranslation } from '../i18n/useTranslation';
@@ -94,16 +96,17 @@ export default function AdminApp() {
   const base = `/app/admin/apps/${appId}`;
   const tabClass = ({ isActive }: { isActive: boolean }) =>
     `shrink-0 whitespace-nowrap rounded-t-lg px-3 py-2 text-sm font-semibold ${isActive ? 'bg-brand-50 text-brand-600 shadow-[inset_0_-2px_0] shadow-brand-500' : 'text-gray-600 hover:text-gray-900'}`;
-  const tabs: { to: string; label: string; end?: boolean }[] = [
-    { to: base, label: t('appTabs.home'), end: true },
-    { to: `${base}/assistant`, label: t('appTabs.assistant') },
-    { to: `${base}/conversations`, label: t('appTabs.conversations') },
-    { to: `${base}/users`, label: t('adminApp.tabUsers') },
-    { to: `${base}/statistics`, label: t('adminApp.tabStatistics') },
-    { to: `${base}/moderation`, label: t('trustSafetyModeration.tab') },
-    { to: `${base}/settings`, label: t('adminApp.tabSettings') },
-    ...(canPreview ? [{ to: `${base}/try`, label: t('appTabs.tryWebsite') }] : []),
-    { to: `${base}/chats`, label: t('appTabs.testChats') },
+  // `hint` says what the section is for.
+  const tabs: { to: string; label: string; hint: string; end?: boolean }[] = [
+    { to: base, label: t('appTabs.home'), hint: t('appGuide.tab.home'), end: true },
+    { to: `${base}/assistant`, label: t('appTabs.assistant'), hint: t('appGuide.tab.assistant') },
+    { to: `${base}/conversations`, label: t('appTabs.conversations'), hint: t('appGuide.tab.conversations') },
+    { to: `${base}/users`, label: t('adminApp.tabUsers'), hint: t('appGuide.tab.users') },
+    { to: `${base}/statistics`, label: t('adminApp.tabStatistics'), hint: t('appGuide.tab.statistics') },
+    { to: `${base}/moderation`, label: t('trustSafetyModeration.tab'), hint: t('appGuide.tab.moderation') },
+    { to: `${base}/settings`, label: t('adminApp.tabSettings'), hint: t('appGuide.tab.settings') },
+    ...(canPreview ? [{ to: `${base}/try`, label: t('appTabs.tryWebsite'), hint: t('appGuide.tab.try') }] : []),
+    { to: `${base}/chats`, label: t('appTabs.testChats'), hint: t('appGuide.tab.chats') },
   ];
   // The chat and the website preview fill the height under the header;
   // every other tab scrolls with the page.
@@ -136,15 +139,20 @@ export default function AdminApp() {
               )}
             </div>
           </div>
-          <ThemeToggle className="hidden md:flex" />
+          <div className="flex shrink-0 items-center gap-3">
+            <OpenAppLink domainName={app?.domainName} />
+            <ThemeToggle className="hidden md:flex" />
+          </div>
         </div>
-        <nav data-app-tabs aria-label={t('appTabs.navigation')} className="mt-3 flex gap-1 overflow-x-auto overflow-y-hidden border-b border-gray-200 hide-scroll">
+        <ScrollHint on="page" className="mt-3">
+        <nav data-app-tabs aria-label={t('appTabs.navigation')} className="flex gap-1 scroll-px-14 overflow-x-auto overflow-y-hidden border-b border-gray-200 hide-scroll">
           {tabs.map((tab) => (
-            <NavLink key={tab.to} to={tab.to} end={tab.end} className={tabClass}>
+            <NavLink key={tab.to} to={tab.to} end={tab.end} title={tab.hint} className={tabClass}>
               {tab.label}
             </NavLink>
           ))}
         </nav>
+        </ScrollHint>
       </div>
       {/* No overflow here: the page scrolls in AdminLayout, which keeps the
           AI assistant's test column sticky. */}

@@ -1,4 +1,5 @@
 import { RadioGroup } from '@headlessui/react';
+import { Link } from 'react-router-dom';
 import { RadioButton } from '../../components/RadioButton';
 import { useTranslation } from '../../i18n/useTranslation';
 
@@ -28,6 +29,13 @@ export function Visibility({
       <div className="font-sans text-sm mb-8">
         {t('appSettingsVisibility.description2')}
       </div>
+      <p className="mb-8 rounded-xl bg-brand-150 p-3 font-sans text-sm">
+        <span className="font-semibold">{t('appGuide.createChats.title')}.</span>{' '}
+        {t('appGuide.createChats.text')}{' '}
+        <Link to="?tab=Chats" className="text-brand-500 underline" data-testid="visibility-create-chats">
+          {t('appGuide.createChats.action')}
+        </Link>
+      </p>
       <div className="text-base font-semibold font-sans mb-2">
         {t('appSettingsVisibility.profilesVisibilityHeading')}
       </div>

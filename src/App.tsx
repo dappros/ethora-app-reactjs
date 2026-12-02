@@ -6,6 +6,7 @@ import { actionGetConfig } from './actions';
 import { Loading } from './components/Loading';
 import { ReconnectingBanner } from './components/ReconnectingBanner';
 import { buildPushNotificationsConfig, PUSH_CLICK_PATH } from './config/chatBootstrap';
+import { useBrowserBarInset } from './hooks/useBrowserBarInset';
 import { useCaptureParams } from './hooks/useCaptureParams';
 import { useTrackUrl } from './hooks/useTrackUrl';
 import { withTracking } from './hooks/withTracking';
@@ -131,6 +132,7 @@ function App() {
     }
   }, [currentApp]);
 
+  useBrowserBarInset();
   useCaptureParams();
   useTrackUrl();
   useHandleRedirectLogin();

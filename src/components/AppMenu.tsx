@@ -67,7 +67,7 @@ export function AppMenu() {
   }
 
   return (
-    <div className="bg-white md:fixed p-2 flex justify-between items-center h-full md:h-[calc(100vh-32px)] md:rounded-2xl md:self-start md:flex-col">
+    <div data-testid="app-menu" className="bg-white md:fixed p-2 flex justify-between items-center h-full md:h-[calc(var(--app-height)-32px)] md:rounded-2xl md:self-start md:flex-col">
       <div className="flex-1 flex md:hidden">
         <button onClick={() => setMobileMenuVisible(!isMobileMenuVisible)}>
           <IconMenuBurger />

@@ -128,7 +128,7 @@ export const appSettings1 = {
 
     // appSettingsChats.* - Chats.tsx
     'appSettingsChats.deleteButton': 'Delete',
-    'appSettingsChats.newChatsHeading': 'New Chats',
+    'appSettingsChats.newChatsHeading': 'Who can create chats',
     'appSettingsChats.allowUsersCreateLabel':
       'Allow Users to create new Chats',
     'appSettingsChats.allowUsersCreateHelp':
@@ -420,7 +420,7 @@ export const appSettings1 = {
     'appSettingsApi.stToastCreated': 'Jeton serveur créé',
     'appSettingsApi.stToastRevoked': 'Jeton serveur révoqué',
     'appSettingsApi.stToastError': "Une erreur s'est produite. Veuillez réessayer.",
-    'appSettingsChats.newChatsHeading': 'Nouvelles discussions',
+    'appSettingsChats.newChatsHeading': 'Qui peut créer des discussions',
     'appSettingsChats.allowUsersCreateLabel':
       'Autoriser les utilisateurs à créer de nouvelles discussions',
     'appSettingsChats.allowUsersCreateHelp':
@@ -730,7 +730,7 @@ export const appSettings1 = {
 
     // appSettingsChats.* - Chats.tsx
     'appSettingsChats.deleteButton': 'Eliminar',
-    'appSettingsChats.newChatsHeading': 'Chats nuevos',
+    'appSettingsChats.newChatsHeading': 'Quién puede crear chats',
     'appSettingsChats.allowUsersCreateLabel':
       'Permitir que los usuarios creen chats nuevos',
     'appSettingsChats.allowUsersCreateHelp':

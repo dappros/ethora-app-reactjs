@@ -213,9 +213,9 @@ const MemoizedChat = React.memo(function ChatComponent({
 //   1. We always include "Base app (your account)" as the first option so
 //      admins can revert to the default end-user experience without
 //      clearing localStorage by hand.
-//   2. Single-app admins still see a static label ("Acme Health") rather
-//      than a degenerate one-item dropdown, because in that case the
-//      switcher adds noise without choice.
+//   2. A static label replaces the dropdown only when there is nothing to
+//      switch to: the admin's only app is the base app itself. One created
+//      app is already a choice (base app or that app).
 function ChatAppSwitcher({
   apps,
   currentApp,
@@ -242,7 +242,7 @@ function ChatAppSwitcher({
     return null;
   }
 
-  if (ownedApps.length === 1 && !chatAppId) {
+  if (!chatAppId && ownedApps.every((a) => a._id === currentApp?._id)) {
     return (
       <div className="flex flex-col items-start text-sm font-sans">
         <span className="text-gray-500 text-xs">
@@ -254,15 +254,17 @@ function ChatAppSwitcher({
   }
 
   return (
-    <div className="flex items-center gap-2 text-sm font-sans">
-      <label className="text-gray-500 text-xs whitespace-nowrap">
+    <div className="flex min-w-0 items-center gap-2 text-sm font-sans">
+      <label htmlFor="chat-app-switcher" className="text-gray-500 text-xs whitespace-nowrap">
         {t('chat.switcherLabel')}
       </label>
       <select
+        id="chat-app-switcher"
+        data-testid="chat-app-switcher"
         value={chatAppId || ''}
         disabled={switching}
         onChange={(e) => onSwitch(e.target.value || null)}
-        className="rounded-xl border border-gray-300 px-3 py-2 bg-white outline-none disabled:opacity-50"
+        className="min-w-0 flex-1 md:flex-none truncate rounded-xl border border-gray-300 px-3 py-2 bg-white outline-none disabled:opacity-50"
       >
         <option value="">{baseLabel}</option>
         {ownedApps.map((a) => (
@@ -420,8 +422,9 @@ export default function ChatPage({ scheduledCallSlug, roomJID, embeddedAppId }: 
       {embeddedAppId ? (
         <div className={embeddedEmpty ? 'p-3' : ''}>{embeddedEmpty && <OwnerEmptyChatNextStep appId={embeddedAppId} />}</div>
       ) : (
-      <div className="md:px-8 hidden md:flex flex-col justify-between items-stretch md:items-center md:flex-row md:min-h-[40px] gap-4">
-        <div className="font-varela mb-4 text-[24px] md:mb-0 md:text-[34px] leading-none">
+      // On a phone only the switcher shows here: AppMenu has the page title.
+      <div className={`${isAdmin && apps.length > 0 ? 'flex px-4 py-2' : 'hidden'} md:flex md:px-8 md:py-0 flex-col justify-between items-stretch md:items-center md:flex-row md:min-h-[40px] md:gap-4`}>
+        <div className="hidden md:block font-varela text-[34px] leading-none">
           {t('chat.heading')}
         </div>
         {/* App Switcher: only meaningful for admins with owned apps. End
@@ -444,6 +447,7 @@ export default function ChatPage({ scheduledCallSlug, roomJID, embeddedAppId }: 
             Variants 1 and 2 only render on the hosted-demo domains
             (allowedDomains); variant 3 is universally useful so we show it
             in enterprise installs too. */}
+        <div className="hidden md:block">
         {isAdmin && (() => {
           if (chatAppId) {
             // Variant 3: in a child-app context with no chats configured.
@@ -476,7 +480,8 @@ export default function ChatPage({ scheduledCallSlug, roomJID, embeddedAppId }: 
             </div>
           );
         })()}
-        <div />
+        </div>
+        <div className="hidden md:block" />
       </div>
       )}
       <div className="row-start-2 min-h-0 md:m-0 rounded-none md:rounded-2xl bg-white px-0 overflow-hidden">

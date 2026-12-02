@@ -400,6 +400,7 @@ export function Chats({
 
   return (
     <div className="overflow-hidden">
+      <section data-testid="create-chats-setting" className="mb-8 rounded-xl border border-brand-500 bg-brand-150 p-4">
       <p className="font-semibold font-sans text-[16px] mb-2">{t('appSettingsChats.newChatsHeading')}</p>
 
       <Field className="flex items-center cursor-pointer mb-2">
@@ -414,9 +415,10 @@ export function Chats({
           {t('appSettingsChats.allowUsersCreateLabel')}
         </Label>
       </Field>
-      <p className="font-sans text-xs text-gray-500 mb-8">
+      <p className="font-sans text-xs text-gray-600">
         {t('appSettingsChats.allowUsersCreateHelp')}
       </p>
+      </section>
 
       {/* End-to-end encryption is an install capability before it is an app
           setting: it needs an ejabberd whose PEP access_model lets room

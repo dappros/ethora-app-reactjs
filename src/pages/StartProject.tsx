@@ -182,6 +182,13 @@ export default function StartProject() {
     }
   };
 
+  // Where the owner is: choose, name, then the steps on the App's Home.
+  const progressLine = (n: 1 | 2) => (
+    <p className="mt-4 text-sm font-semibold text-gray-500" data-testid="start-progress">
+      {t('appGuide.stepOf').replace('{n}', String(n)).replace('{name}', t(n === 1 ? 'appGuide.step.choose' : 'appGuide.step.name'))}
+    </p>
+  );
+
   const back = (
     <button type="button" className="text-sm text-brand-500 underline" onClick={() => { setStep('choose'); setError(''); setOnboardingIntent(null); }}>
       ← {t('startProject.back')}
@@ -200,7 +207,8 @@ export default function StartProject() {
     return (
       <main className="mx-auto w-full max-w-2xl overflow-y-auto p-4 md:p-8">
         {back}
-        <h1 className="mt-4 text-2xl font-semibold md:text-3xl">{t('onboarding.website.title')}</h1>
+        {progressLine(2)}
+        <h1 className="mt-1 text-2xl font-semibold md:text-3xl">{t('onboarding.website.title')}</h1>
         <p className="mt-2 text-gray-600">{useDocs ? t('onboarding.website.subtitleDocs') : t('onboarding.website.subtitle')}</p>
         <form className="mt-6 space-y-4" onSubmit={(e) => { e.preventDefault(); void createWebsite(); }}>
           {!useDocs ? (
@@ -269,7 +277,8 @@ export default function StartProject() {
     return (
       <main className="mx-auto w-full max-w-2xl overflow-y-auto p-4 md:p-8">
         {back}
-        <h1 className="mt-4 text-2xl font-semibold md:text-3xl">{t(`onboarding.${step}.title`)}</h1>
+        {progressLine(2)}
+        <h1 className="mt-1 text-2xl font-semibold md:text-3xl">{t(`onboarding.${step}.title`)}</h1>
         <p className="mt-2 text-gray-600">{t(`onboarding.${step}.subtitle`)}</p>
         <form className="mt-6 space-y-5" onSubmit={(e) => { e.preventDefault(); void createApp(step); }}>
           <label className="block text-sm font-medium">
@@ -306,6 +315,11 @@ export default function StartProject() {
           <button type="submit" disabled={busy || name.trim().length < 3 || (messenger && !adultsOnly)} className={primary}>
             {busy ? t('startProject.creating') : t(`onboarding.${step}.create`)}
           </button>
+          {!messenger && (
+            <button type="button" className="block text-left text-sm text-brand-500 underline" onClick={() => choose('messenger')} disabled={busy} data-testid="start-standalone">
+              {t('appGuide.start.standaloneInstead')}
+            </button>
+          )}
           {errorBox}
         </form>
         {showCall && <BookACallModal onClose={() => setShowCall(false)} />}
@@ -317,7 +331,8 @@ export default function StartProject() {
     <main className="mx-auto w-full max-w-5xl overflow-y-auto p-4 md:p-8">
       <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold md:text-3xl">{t('startProject.title')}</h1>
+          {progressLine(1)}
+          <h1 className="mt-1 text-2xl font-semibold md:text-3xl">{t('startProject.title')}</h1>
           <p className="mt-2 text-gray-600">{t('onboarding.choose.subtitle')}</p>
         </div>
         <Link className="text-sm text-brand-500 underline" to="/app/admin/apps" onClick={finishOnboarding}>{t('startProject.myProjects')}</Link>
