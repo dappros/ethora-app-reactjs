@@ -54,7 +54,7 @@ export function MobileMenuModal({ onClose, isAdmin }: Props) {
 
   return (
     <Dialog
-      className="fixed inset-0 bg-black/30 flex z-50 justify-start items-stretch "
+      className="fixed inset-x-0 bottom-0 top-[var(--browser-bar)] bg-black/30 flex z-50 justify-start items-stretch "
       open={true}
       onClose={() => onClose()}
     >

@@ -115,7 +115,7 @@ test('an App without a goal asks what it is for, then shows that goal', async ({
   const { puts } = await fakeBackend(page, { ...baseApp });
   await page.goto(`/app/admin/apps/${APP_ID}`);
   await expect(page.getByTestId('app-home-choose')).toBeVisible();
-  await page.getByTestId('app-home-choose').getByRole('button', { name: /Chat and calls in my app/ }).click();
+  await page.getByTestId('app-home-choose').getByRole('button', { name: /Add chat and calls to my product/ }).click();
   expect(puts).toEqual([{ onboardingGoal: 'sdk' }]);
   await expect(page.getByTestId('home-step-1')).toContainText('Keys and code');
   await expect(page.getByTestId('home-step-1')).toContainText(APP_ID);

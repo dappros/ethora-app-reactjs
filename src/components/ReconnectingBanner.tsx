@@ -16,7 +16,7 @@ export function ReconnectingBanner() {
     <div
       role="status"
       aria-live="polite"
-      className="fixed top-2 left-1/2 -translate-x-1/2 z-[1000] max-w-[calc(100vw-32px)] rounded-full px-4 py-1.5 text-sm shadow bg-amber-50 text-amber-900 border border-amber-200 dark:bg-amber-900/80 dark:text-amber-100 dark:border-amber-700"
+      className="fixed top-[calc(var(--browser-bar)+8px)] left-1/2 -translate-x-1/2 z-[1000] max-w-[calc(100vw-32px)] rounded-full px-4 py-1.5 text-sm shadow bg-amber-50 text-amber-900 border border-amber-200 dark:bg-amber-900/80 dark:text-amber-100 dark:border-amber-700"
     >
       {t('server.reconnecting')}
     </div>

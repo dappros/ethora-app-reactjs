@@ -17,6 +17,7 @@ import { accessErrorMessage } from '../../utils/accessError';
 import { IconExternalLink } from '../../components/Icons/IconExternalLink';
 import { Loading } from '../../components/Loading';
 import DeleteAppModal from '../../components/modal/DeleteAppModal';
+import { ScrollHint } from '../../components/ScrollHint';
 import TabApp from '../../components/TabApp';
 import { deleteApp, httpGetAppTrustSafety, httpUpdateOneUser } from '../../http';
 import { useTranslation } from '../../i18n/useTranslation';
@@ -41,6 +42,7 @@ import { env } from '../../config/env';
 import { isValidSupportContact, parseBlockedDomains } from '../../utils/suspension';
 import { TsOverrideDraft, draftToOverrides, invalidOverrides, overridesToDraft } from '../../utils/trustSafety';
 import { apiError } from '../../utils/apiError';
+import { hostedAppUrl } from '../../utils/appHost';
 
 // Lifecycle tab name: "Delete or Archive" replaces the old "Delete" label.
 // The page now exposes both reversible Archive and irreversible Hard delete
@@ -101,6 +103,23 @@ const TAB_LABEL_KEYS: Record<string, string> = {
   [LIFECYCLE_TAB]: 'appSettings.tab.deleteOrArchive',
 };
 
+// One line on top of each tab: what it is for.
+const TAB_INTRO_KEYS: Record<string, string> = {
+  'Web App': 'appGuide.settings.webApp',
+  'Mobile App': 'appGuide.settings.mobileApp',
+  Appearance: 'appGuide.settings.appearance',
+  'Sign-on options': 'appGuide.settings.signOn',
+  [TRUST_SAFETY_TAB]: 'appGuide.settings.trustSafety',
+  'Home screen': 'appGuide.settings.homeScreen',
+  Menu: 'appGuide.settings.menu',
+  Chats: 'appGuide.settings.chats',
+  'Visibility & Privacy': 'appGuide.settings.visibility',
+  API: 'appGuide.settings.api',
+  Webhooks: 'appGuide.settings.webhooks',
+  'Email reports': 'appGuide.settings.emailReports',
+  [LIFECYCLE_TAB]: 'appGuide.settings.lifecycle',
+};
+
 const SECTION_LABEL_KEYS: Record<string, string> = {
   Publish: 'appSettings.section.publish',
   UI: 'appSettings.section.ui',
@@ -155,6 +174,14 @@ export default function AppSettings() {
       setSelectedIndex(tabs.indexOf(tabFromUrl!));
     }
   }, [tabFromUrl]);
+
+  // On a phone the tab list scrolls sideways: keep the open tab in view.
+  const appLoaded = Boolean(app);
+  useEffect(() => {
+    const strip = document.querySelector('[data-settings-tabs]');
+    if (!strip || strip.scrollWidth <= strip.clientWidth) return;
+    strip.querySelector('[data-selected]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }, [selectedIndex, appLoaded]);
 
   const handleTabChange = (index: number) => {
     if (tabs[index] !== tabFromUrl) {
@@ -595,10 +622,7 @@ export default function AppSettings() {
 
   const onExternalClick = () => {
     if (app) {
-      window.open(
-        `https://${app.domainName}.${env.VITE_ROOT_DOMAIN}`,
-        '_blank'
-      );
+      window.open(hostedAppUrl(app.domainName), '_blank');
     }
   };
 
@@ -808,6 +832,8 @@ export default function AppSettings() {
           )}
           <button
             onClick={onExternalClick}
+            aria-label={t('appGuide.openApp')}
+            title={t('appGuide.openApp')}
             className="mr-4 w-[40px] h-[40px] flex items-center justify-center rounded-xl hover:bg-brand-hover"
           >
             <IconExternalLink />
@@ -833,16 +859,17 @@ export default function AppSettings() {
         onChange={handleTabChange}
       >
         {/* Below lg the tab list is a horizontal scroll strip with a hidden
-            scrollbar, so a fade on the right edge is the only cue that there
-            is more to scroll to. `lg:contents` drops this wrapper out of the
+            scrollbar; ScrollHint shows there is more. `lg:contents` drops this wrapper out of the
             grid at lg so the TabList becomes the sidebar column again. */}
-        <div className="relative min-w-0 lg:contents">
-          <TabList className="flex flex-row items-stretch h-full lg:h-auto lg:flex-col hide-scroll lg:mb-0 border-b border-gray-200 lg:border-b-0 lg:pr-4 overflow-auto lg:border-r lg:border-gray-200">
+        <ScrollHint className="lg:contents">
+          <TabList data-settings-tabs className="flex scroll-px-14 flex-row items-stretch h-full lg:h-auto lg:flex-col hide-scroll lg:mb-0 border-b border-gray-200 lg:border-b-0 lg:pr-4 overflow-auto lg:border-r lg:border-gray-200">
             {tabsMemo}
           </TabList>
-          <div className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-white to-transparent lg:hidden" />
-        </div>
-        <TabPanels className="h-full overflow-hidden">
+        </ScrollHint>
+        <TabPanels className="grid h-full grid-cols-[minmax(0,1fr)] grid-rows-[auto,_minmax(0,1fr)] overflow-hidden">
+          <p data-testid="settings-intro" className="mb-4 font-sans text-sm text-gray-600 lg:ml-4">
+            {t(TAB_INTRO_KEYS[tabs[selectedIndex]] ?? '')}
+          </p>
 
           <TabPanel
             key="Web App"

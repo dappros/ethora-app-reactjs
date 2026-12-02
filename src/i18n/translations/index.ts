@@ -3,6 +3,7 @@ import { adminCore } from './adminCore';
 import { agentProducts } from './agentProducts';
 import { aiWidget } from './aiWidget';
 import { aiWidgetAppearance } from './aiWidgetAppearance';
+import { appGuide } from './appGuide';
 import { appSettings1 } from './appSettings1';
 import { appSettings2 } from './appSettings2';
 import { appWebhooks } from './appWebhooks';
@@ -48,6 +49,7 @@ const dictionaries = [
   agentProducts,
   aiWidget,
   aiWidgetAppearance,
+  appGuide,
   appSettings1,
   appSettings2,
   appWebhooks,

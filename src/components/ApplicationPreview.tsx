@@ -9,7 +9,7 @@ import { AppInactiveStat } from './AppInactiveStat';
 import { IconInfo } from './Icons/IconInfo';
 import { Tooltip } from './Tooltip';
 
-import { env } from '../config/env';
+import { hostedAppUrl } from '../utils/appHost';
 interface Props {
   app: ModelApp;
   primaryColor: string;
@@ -39,10 +39,7 @@ export function ApplicationPreview({ app, primaryColor, onChanged }: Props) {
   };
 
   const onExternalClick = () => {
-    window.open(
-      `https://${app.domainName}.${env.VITE_ROOT_DOMAIN}`,
-      '_blank'
-    );
+    window.open(hostedAppUrl(app.domainName), '_blank');
   };
 
   const renderLogo = () => {
@@ -123,9 +120,10 @@ export function ApplicationPreview({ app, primaryColor, onChanged }: Props) {
           <div className="hidden md:flex items-ceter justify-center">
             <button
               onClick={onExternalClick}
-              className="mr-2 w-[40px] h-[40px] rounded-xl flex items-center justify-center hover:bg-brand-hover"
+              className="mr-2 h-[40px] px-3 rounded-xl flex items-center justify-center gap-2 whitespace-nowrap hover:bg-brand-hover"
             >
               <IconExternalLink color={primaryColor} />
+              <span className="text-brand-500 font-varela text-sm">{t('appGuide.openApp')}</span>
             </button>
             <AppActionsMenu app={app} onChanged={onChanged} />
             <button
@@ -295,8 +293,9 @@ export function ApplicationPreview({ app, primaryColor, onChanged }: Props) {
           <AppInactiveStat lastActivityAt={app.stats.lastActivityAt} />
         </div>
         <div className="flex md:hidden">
-          <button onClick={onExternalClick} className="mr-4">
+          <button onClick={onExternalClick} className="mr-4 flex items-center gap-2 whitespace-nowrap">
             <IconExternalLink color={primaryColor} />
+            <span className="text-brand-500 font-varela text-sm">{t('appGuide.openApp')}</span>
           </button>
           <button
             onClick={onClick}

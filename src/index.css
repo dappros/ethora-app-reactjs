@@ -12,6 +12,11 @@
   --bg-auth-background-dark: rgba(0, 82, 205, 0.16);
   --border-primary: rgb(var(--c-gray-200));
 
+  /* Room the browser's translate bar takes at the top (useBrowserBarInset),
+     and the height left for the app. */
+  --browser-bar: 0px;
+  --app-height: calc(100vh - var(--browser-bar));
+
   /* Theme tokens. Space-separated RGB channels so Tailwind can apply its
      `/<alpha>` modifiers (see tailwind.config.js). Everything neutral in the
      UI - surfaces, the grey ramp, the fixed light-blue tints - reads from
@@ -52,6 +57,14 @@
    pre-paint snippet in index.html). The grey ramp is inverted rather than
    re-picked per use, so `text-gray-500` stays "muted text" and
    `bg-gray-100` stays "recessed fill" in both themes. */
+/* dvh is the window minus the bars the browser is showing right now (address
+   bar, translate bar); vh ignores them on phones. */
+@supports (height: 100dvh) {
+  :root {
+    --app-height: calc(100dvh - var(--browser-bar));
+  }
+}
+
 :root.dark {
   color-scheme: dark;
   --c-page: 15 17 21;
@@ -107,6 +120,12 @@
 body {
   background-color: rgb(var(--c-page));
   color: rgb(var(--c-fg));
+}
+
+/* The translate bar also sets an inline `min-height: 100%` on <body>, which
+   with the bar's `top` makes the document one bar taller than the window. */
+:root.has-browser-bar body {
+  min-height: 0 !important;
 }
 
 .hide-scroll::-webkit-scrollbar {

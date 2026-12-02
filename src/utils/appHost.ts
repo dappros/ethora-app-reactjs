@@ -30,3 +30,10 @@ export function isBaseAppHost(
 export function defaultLandingPath(): string {
   return isBaseAppHost() ? '/app/admin/apps' : '/app/chat';
 }
+
+// Where an App made here is served: its own subdomain of the hosted-apps root.
+export function hostedAppUrl(domainName: string): string {
+  const root =
+    env.VITE_HOSTED_APPS_ROOT_DOMAIN || env.VITE_ROOT_DOMAIN || 'ethora.com';
+  return `https://${domainName}.${root}`;
+}
