@@ -16,6 +16,7 @@ import {
   WebsiteAssistantProgress,
   WebsiteAssistantStage,
 } from '../utils/createWebsiteAssistant';
+import { docsUploadProblemText } from '../utils/docsUploadLimits';
 import {
   explicitOnboardingIntent,
   getOnboardingIntent,
@@ -30,7 +31,7 @@ import { MESSENGER_PRESETS, MessengerPreset } from '../utils/trustSafety';
 
 type Step = 'choose' | 'website' | 'sdk' | 'messenger';
 
-const DOC_ACCEPT = '.pdf,.doc,.docx,.txt,.md,.csv,.html';
+const DOC_ACCEPT = '.pdf,.docx,.txt,.md,.csv,.html';
 
 function finishOnboarding() {
   try {
@@ -134,6 +135,10 @@ export default function StartProject() {
     } catch (e) {
       const err = e as WebsiteAssistantError;
       if (err.uncertain) setUncertain(true);
+      if (err.docsProblem) {
+        setError(docsUploadProblemText(t, err.docsProblem));
+        return;
+      }
       if (err.message === 'accountIncomplete') {
         setError(t('startProject.accountIncomplete'));
         return;

@@ -9,6 +9,7 @@ import {
   WebsiteAssistantProgress,
   WebsiteAssistantStage,
 } from '../../utils/createWebsiteAssistant';
+import { docsUploadProblemText } from '../../utils/docsUploadLimits';
 import { normaliseWebsite } from '../../utils/onboardingIntent';
 
 // The one-step website assistant for an App that has none yet (the start
@@ -44,7 +45,8 @@ export function CreateWidgetModal({ onClose, existingApp }: { onClose: () => voi
       const err = e as WebsiteAssistantError;
       if (err.uncertain) setUncertain(true);
       const key = `onboarding.error.${err.message}`;
-      setError(t(key) === key ? err.message : t(key));
+      if (err.docsProblem) setError(docsUploadProblemText(t, err.docsProblem));
+      else setError(t(key) === key ? err.message : t(key));
     } finally {
       setBusy(false);
       setStage('');
@@ -61,7 +63,7 @@ export function CreateWidgetModal({ onClose, existingApp }: { onClose: () => voi
           {useDocs ? (
             <label className="block text-sm font-medium">
               {t('onboarding.website.docsLabel')}
-              <input type="file" multiple accept=".pdf,.doc,.docx,.txt,.md,.csv,.html" disabled={busy} onChange={(e) => setFiles(Array.from(e.target.files || []))} className="mt-1 w-full rounded-lg border border-dashed p-3 text-sm" />
+              <input type="file" multiple accept=".pdf,.docx,.txt,.md,.csv,.html" disabled={busy} onChange={(e) => setFiles(Array.from(e.target.files || []))} className="mt-1 w-full rounded-lg border border-dashed p-3 text-sm" />
             </label>
           ) : (
             <label className="block text-sm font-medium">
