@@ -679,7 +679,8 @@ export type AppCollaboratorInvite = {
   created: boolean;
   hadAccess: boolean;
   emailSent: boolean;
-  tempPassword?: string;
+  // Returned when the server cannot e-mail it: single use, 24 hours.
+  setPasswordUrl?: string;
 };
 
 export function httpListAppCollaborators(appId: string) {
@@ -709,7 +710,6 @@ export function httpResetPasswords(appId: string, usersIdList: Array<string>) {
     emailSent: boolean;
     setPasswordLinks?: Array<{ userId: string; email: string; setPasswordUrl: string }>;
     failedUsers?: Array<{ userId: string; email: string }>;
-    tempPasswords?: Array<{ userId: string; email: string; tempPassword: string }>;
   }>(`/users/reset-passwords-with-app-id/${appId}`, { usersIdList });
 }
 

@@ -103,7 +103,7 @@ export default function AppUsers() {
   const [showManageTags, setShowManageTags] = useState(false);
   const [showResetPassword, setShowResetPassword] = useState(false);
   const [resetResults, setResetResults] = useState<
-    { links: Array<{ userId: string; email: string; setPasswordUrl: string }>; failed: Array<{ userId: string; email: string }>; passwords: Array<{ userId: string; email: string; tempPassword: string }> } | null
+    { links: Array<{ userId: string; email: string; setPasswordUrl: string }>; failed: Array<{ userId: string; email: string }> } | null
   >(null);
   const [resetBusy, setResetBusy] = useState(false);
   const [showResetMfa, setShowResetMfa] = useState(false);
@@ -602,9 +602,8 @@ export default function AppUsers() {
       setShowResetPassword(false);
       const links = Array.isArray(res.data?.setPasswordLinks) ? res.data.setPasswordLinks : [];
       const failed = Array.isArray(res.data?.failedUsers) ? res.data.failedUsers : [];
-      const passwords = Array.isArray(res.data?.tempPasswords) ? res.data.tempPasswords : [];
-      if (links.length || failed.length || passwords.length) {
-        setResetResults({ links, failed, passwords });
+      if (links.length || failed.length) {
+        setResetResults({ links, failed });
       } else if (res.data?.ok === false || res.data?.emailSent === false) {
         toast.error(t('appUsers.passwordResetFailed'));
       } else {
@@ -1576,13 +1575,6 @@ export default function AppUsers() {
               </div>
             ))}
           </div>
-          {resetResults.passwords.length > 0 && <div className="mb-6">
-            <p className="text-sm mb-3">{t('appUsers.legacyPasswordsHint')}</p>
-            {resetResults.passwords.map((user) => <div key={user.userId} className="flex items-center justify-between gap-4 rounded-xl border border-gray-200 px-4 py-3">
-              <div className="min-w-0"><div>{user.email}</div><code className="break-all select-all">{user.tempPassword}</code></div>
-              <CopyButtonText textToCopy={user.tempPassword} />
-            </div>)}
-          </div>}
           {resetResults.failed.length > 0 && <div role="alert" className="mb-6 text-red-700 text-sm">
             <p>{t('appUsers.passwordResetFailedUsers')}</p>
             <ul className="list-disc pl-5">{resetResults.failed.map((user) => <li key={user.userId}>{user.email}</li>)}</ul>
