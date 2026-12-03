@@ -9,6 +9,7 @@ import { httpAgentDocsUpload, httpAgentSiteCrawl, httpPrepareWidgetAgent, httpUp
 import { ModelAgent, ModelApp } from '../models';
 import { phCapture } from '../posthog';
 import { isAccountIncompleteError } from './createAppError'
+import { DEFAULT_DOCS_LIMITS, checkDocsUpload, type DocsUploadProblem } from './docsUploadLimits';
 
 export type WebsiteAssistantStage = 'creatingApp' | 'creatingAgent' | 'connecting' | 'addingWebsite' | 'uploadingDocs';
 
@@ -30,9 +31,12 @@ export class WebsiteAssistantError extends Error {
   // A create request lost its response: it may have succeeded, so the caller
   // should not retry blindly.
   uncertain: boolean;
-  constructor(message: string, uncertain = false) {
+  // Set when the chosen files break an upload limit; nothing was sent.
+  docsProblem?: DocsUploadProblem;
+  constructor(message: string, uncertain = false, docsProblem?: DocsUploadProblem) {
     super(message);
     this.uncertain = uncertain;
+    this.docsProblem = docsProblem;
   }
 }
 
@@ -43,6 +47,9 @@ export async function createWebsiteAssistant(
   progress: WebsiteAssistantProgress,
   onStage: (stage: WebsiteAssistantStage) => void
 ): Promise<{ app: ModelApp; agent: ModelAgent; jobId: string; crawlError?: string }> {
+  // Before anything is created: a refused selection must not leave an App behind.
+  const docsProblem = input.website ? null : checkDocsUpload(input.files || [], DEFAULT_DOCS_LIMITS);
+  if (docsProblem) throw new WebsiteAssistantError('docsRefused', false, docsProblem);
   let step: 'app' | 'agent' | 'other' = 'other';
   try {
     if (!progress.app) {
