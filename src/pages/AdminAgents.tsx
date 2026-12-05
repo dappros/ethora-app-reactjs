@@ -29,8 +29,9 @@ import {
   actionCreateAgent,
   actionDeleteAgent,
   actionListAgents,
+  actionTransferAgent,
 } from '../actions';
-import { httpExportAgent, httpImportAgent, saveBlobAs } from '../http';
+import { AppCollaborator, httpExportAgent, httpGetMyAcls, httpImportAgent, httpListAppCollaborators, saveBlobAs } from '../http';
 import { AgentsTutorialModal } from '../components/modal/AgentsTutorialModal';
 import { ImportAppModal } from '../components/modal/ImportAppModal';
 import { useTranslation } from '../i18n/useTranslation';
@@ -81,6 +82,7 @@ export default function AdminAgents() {
   const [filter, setFilter] = useState('');
   const [category, setCategory] = useState<AgentCategory | ''>('');
   const [cloneTarget, setCloneTarget] = useState<ModelAgent | null>(null);
+  const [transferTarget, setTransferTarget] = useState<ModelAgent | null>(null);
 
   // Per-section "show all" toggles so each cohort paginates independently.
   const [showAllMine, setShowAllMine] = useState(false);
@@ -220,6 +222,7 @@ export default function AdminAgents() {
                   onExport={(fmt) => onExport(a, fmt)}
                   onDelete={onDelete(a)}
                   onClone={() => onClone(a)}
+                  onTransfer={() => setTransferTarget(a)}
                 />
               ))}
             </div>
@@ -343,6 +346,10 @@ export default function AdminAgents() {
         <CloneAgentModal agent={cloneTarget} onClose={() => setCloneTarget(null)} />
       )}
 
+      {transferTarget && (
+        <TransferAgentModal agent={transferTarget} onClose={() => setTransferTarget(null)} />
+      )}
+
       {showImport && (
         <ImportAppModal
           title={t('adminAgents.importAgent')}
@@ -396,8 +403,9 @@ const AgentCard: React.FC<{
   onOpen: () => void;
   onDelete: () => void;
   onClone: () => void;
+  onTransfer: () => void;
   onExport: (format: 'json' | 'zip') => void;
-}> = ({ agent, cardMode, onOpen, onDelete, onClone, onExport }) => {
+}> = ({ agent, cardMode, onOpen, onDelete, onClone, onTransfer, onExport }) => {
   const { t } = useTranslation();
   const visibilityClass = VISIBILITY_BADGE[agent.visibility] || VISIBILITY_BADGE.private;
   const isOwned = cardMode === 'owned';
@@ -482,6 +490,10 @@ const AgentCard: React.FC<{
         </button>
         {isOwned && (
           <>
+            <span className="text-gray-300 dark:text-gray-500">|</span>
+            <button onClick={onTransfer} className="text-xs text-brand-500 hover:underline">
+              {t('adminAgents.transfer')}
+            </button>
             <span className="text-gray-300 dark:text-gray-500">|</span>
             <button onClick={onDelete} className="text-xs text-red-500 hover:underline">
               {t('adminAgents.delete')}
@@ -585,6 +597,121 @@ const CloneAgentModal: React.FC<{ agent: ModelAgent; onClose: () => void }> = ({
             className="bg-brand-500 hover:bg-brand-400 text-white rounded px-4 py-2 text-sm disabled:opacity-50"
           >
             {t('adminAgents.cloneSubmit')}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// Move an agent to another App the user manages and, optionally, hand it to
+// one of that App's admins: how an agent built for a customer goes to the
+// customer's own App, so its admins run it and its plan is theirs. The backend
+// checks that the user manages the App and that the new owner does too.
+const TransferAgentModal: React.FC<{ agent: ModelAgent; onClose: () => void }> = ({ agent, onClose }) => {
+  const { t } = useTranslation();
+  const ownedApps = useAppStore((s) => s.ownedApps);
+  const currentUser = useAppStore((s) => s.currentUser);
+  const currentUserId = currentUser?._id || '';
+  const superWrite = !!currentUser?.isSuperAdmin?.write;
+  // Apps the agent can move to: those the user owns or may change the settings
+  // of. The apps list also holds apps they may only read.
+  const [managedIds, setManagedIds] = useState<Set<string> | null>(null);
+  const [appId, setAppId] = useState('');
+  const [ownerId, setOwnerId] = useState('');
+  const [admins, setAdmins] = useState<AppCollaborator[]>([]);
+  const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    if (!ownedApps.length) actionLoadOwnedApps().catch(() => {});
+  }, [ownedApps.length]);
+  useEffect(() => {
+    if (superWrite) return;
+    httpGetMyAcls()
+      .then((r) => setManagedIds(new Set((r.data?.result || []).filter((a) => a.application?.appSettings?.update).map((a) => String(a.appId)))))
+      .catch(() => setManagedIds(new Set()));
+  }, [superWrite]);
+  const targetApps = useMemo(
+    () => (superWrite ? ownedApps : ownedApps.filter((a) => a.creatorId === currentUserId || managedIds?.has(a._id))),
+    [ownedApps, superWrite, managedIds, currentUserId]
+  );
+  useEffect(() => {
+    if (appId || !targetApps.length) return;
+    setAppId(targetApps.some((a) => a._id === agent.ownerAppId) ? agent.ownerAppId || '' : targetApps[0]._id);
+  }, [targetApps, appId, agent.ownerAppId]);
+
+  // The people who can own an agent of the App: its owner and full admins.
+  useEffect(() => {
+    setOwnerId('');
+    setAdmins([]);
+    if (!appId) return;
+    let live = true;
+    httpListAppCollaborators(appId)
+      .then((r) => {
+        if (!live) return;
+        setAdmins((r.data?.items || []).filter((c) => (c.isOwner || c.role === 'admin') && !c.suspended && c.userId !== currentUserId));
+      })
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, [appId, currentUserId]);
+
+  const appName = (id: string) => ownedApps.find((a) => a._id === id)?.displayName || id;
+  const unchanged = appId === (agent.ownerAppId || '') && !ownerId;
+  const label = (c: AppCollaborator) => `${[c.firstName, c.lastName].filter(Boolean).join(' ') || c.email} (${c.email})`;
+
+  async function submit() {
+    setBusy(true);
+    try {
+      const out = await actionTransferAgent(agent.id, { appId, ...(ownerId ? { ownerId } : {}) });
+      toast.success(t('adminAgents.transferDoneToast').replace('{name}', agent.displayName).replace('{app}', appName(appId)));
+      if (out?.runsInOtherApps?.length) {
+        toast.warn(t('adminAgents.transferStillRunsIn').replace('{apps}', out.runsInOtherApps.map(appName).join(', ')));
+      }
+      onClose();
+    } catch (e) {
+      const err = e as { response?: { data?: { error?: string } }; message?: string };
+      toast.error(`${t('adminAgents.transferFailedPrefix')} ${err.response?.data?.error || err.message}`);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50" role="dialog" aria-label={t('adminAgents.transferModalTitle')}>
+      <div className="bg-white rounded-xl p-5 w-[480px] max-w-[90%] space-y-3">
+        <h3 className="text-lg font-semibold">{t('adminAgents.transferModalTitle')}</h3>
+        <p className="text-sm text-gray-600">{t('adminAgents.transferIntro').replace('{name}', agent.displayName)}</p>
+        <label className="block">
+          <span className="block text-xs font-semibold text-gray-600 mb-1">{t('adminAgents.transferAppLabel')}</span>
+          <select className="border rounded px-2 py-1 w-full" value={appId} onChange={(e) => setAppId(e.target.value)}>
+            {targetApps.map((a) => (
+              <option key={a._id} value={a._id}>{a.displayName}</option>
+            ))}
+          </select>
+        </label>
+        <label className="block">
+          <span className="block text-xs font-semibold text-gray-600 mb-1">{t('adminAgents.transferOwnerLabel')}</span>
+          <select className="border rounded px-2 py-1 w-full" value={ownerId} onChange={(e) => setOwnerId(e.target.value)}>
+            <option value="">{t('adminAgents.transferOwnerKeep')}</option>
+            {admins.map((c) => (
+              <option key={c.userId} value={c.userId}>{label(c)}</option>
+            ))}
+          </select>
+          <span className="block text-xs text-gray-500 mt-1">{t('adminAgents.transferOwnerHint')}</span>
+        </label>
+        {ownerId && <div className="text-xs text-amber-700">{t('adminAgents.transferOwnerWarning')}</div>}
+        <div className="flex justify-end gap-2 pt-2">
+          <button onClick={onClose} className="border rounded px-4 py-2 text-sm hover:bg-gray-100">
+            {t('adminAgents.cloneCancel')}
+          </button>
+          <button
+            onClick={submit}
+            disabled={busy || !appId || unchanged}
+            className="bg-brand-500 hover:bg-brand-400 text-white rounded px-4 py-2 text-sm disabled:opacity-50"
+          >
+            {t('adminAgents.transferSubmit')}
           </button>
         </div>
       </div>

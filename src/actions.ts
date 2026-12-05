@@ -27,6 +27,7 @@ import {
   httpDeleteAgent,
   httpCloneAgent,
   httpSetAgentVisibility,
+  httpTransferAgent,
   httpUpdateAgentSoul,
   httpInviteAgentToChat,
   httpListBotInstances,
@@ -503,6 +504,13 @@ export async function actionSetAgentVisibility(idOrAddress: string, visibility: 
   const agent = resp.data?.agent;
   if (agent) getState().doUpsertAgent(agent);
   return agent;
+}
+
+export async function actionTransferAgent(idOrAddress: string, body: { appId: string; ownerId?: string }) {
+  const resp = await httpTransferAgent(idOrAddress, body);
+  const agent = resp.data?.agent;
+  if (agent) getState().doUpsertAgent(agent);
+  return resp.data;
 }
 
 export async function actionUpdateAgentSoul(idOrAddress: string, body: { soulMd?: string; append?: string }) {
