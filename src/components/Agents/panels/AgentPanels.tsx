@@ -9,6 +9,7 @@
 // (appId, agentId) for back-compat).
 
 import classNames from 'classnames';
+import { DEFAULT_DOCS_LIMITS, checkDocsUpload, docsLimitsHint, docsUploadProblemText, readDocsLimits } from '../../../utils/docsUploadLimits';
 import { ChangeEvent, useEffect, useMemo, useRef, useState } from 'react';
 import { toast } from 'react-toastify';
 import {
@@ -1247,6 +1248,7 @@ export const DocsIndexPanel: React.FC<{ agent: ModelAgent; appId: string; isDisa
   const [busy, setBusy] = useState(false);
   const [rows, setRows] = useState<DocSourceRow[]>([]);
   const [loadingList, setLoadingList] = useState(false);
+  const [limits, setLimits] = useState(DEFAULT_DOCS_LIMITS);
 
   useEffect(() => {
     if (!appId && apps.length > 0) setAppId(apps[0]._id);
@@ -1263,6 +1265,7 @@ export const DocsIndexPanel: React.FC<{ agent: ModelAgent; appId: string; isDisa
       const resp = await httpListDocSourcesV2(appId, agent.id);
       const result = resp?.data?.result;
       setRows(Array.isArray(result) ? result : []);
+      setLimits(readDocsLimits(resp?.data?.limits));
     } catch (e: any) {
       // Non-fatal: just leave rows empty + surface the error so user knows
       // why nothing's listed (was a silent gap previously - user got a
@@ -1298,6 +1301,12 @@ export const DocsIndexPanel: React.FC<{ agent: ModelAgent; appId: string; isDisa
         inputRef={fileRef}
         onFiles={async (files) => {
           if (!files.length) return;
+          const problem = checkDocsUpload(files, limits);
+          if (problem) {
+            toast.error(docsUploadProblemText(t, problem));
+            if (fileRef.current) fileRef.current.value = '';
+            return;
+          }
           setBusy(true);
           try {
             const resp = await httpAgentDocsUpload(appId, agent.id, files);
@@ -1307,13 +1316,19 @@ export const DocsIndexPanel: React.FC<{ agent: ModelAgent; appId: string; isDisa
             if (waiting) toast.info(t('agentPanels.uploadedSomeWaitToast').replace('{n}', String(waiting)));
             await loadList();
           } catch (err: any) {
-            toast.error(`${t('agentPanels.uploadFailedPrefix')} ${err?.response?.data?.error || err.message}`);
+            const status = err?.response?.status;
+            const reason = err?.response?.data?.error;
+            // 413 and 422 carry a full sentence from the server.
+            toast.error((status === 413 || status === 422) && reason ? reason : `${t('agentPanels.uploadFailedPrefix')} ${reason || err.message}`);
+            // Other files of a rejected upload may have been stored.
+            if (status === 422) await loadList();
           } finally {
             setBusy(false);
             if (fileRef.current) fileRef.current.value = '';
           }
         }}
       />
+      <div className="text-xs text-gray-500" data-testid="docs-limits-hint">{docsLimitsHint(t, limits)}</div>
       {busy && <div className="text-sm text-gray-500">{t('agentPanels.uploadingParsingEmbedding')}</div>}
 
       {/* Indexed files list - this used to be missing entirely, so users
