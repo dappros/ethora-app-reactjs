@@ -111,14 +111,14 @@ export function InviteColleagueModal({ appId, appName, onClose, onInvited }: Pro
                 .replace('{app}', appName || '')
                 .replace('{role}', t(`aclModal.preset_${done.role}`))}
             </p>
-            {done.tempPassword && (
+            {done.setPasswordUrl && (
               <div className="rounded-xl bg-gray-100 p-3 text-sm">
-                <div className="text-xs text-gray-600 mb-1">{t('inviteColleague.tempPasswordLabel')}</div>
+                <div className="text-xs text-gray-600 mb-1">{t('inviteColleague.setPasswordLinkLabel')}</div>
                 <div className="flex items-center gap-2">
-                  <code className="font-mono font-semibold break-all">{done.tempPassword}</code>
-                  <CopyButtonText textToCopy={done.tempPassword} />
+                  <code className="font-mono font-semibold break-all">{done.setPasswordUrl}</code>
+                  <CopyButtonText textToCopy={done.setPasswordUrl} />
                 </div>
-                <div className="text-xs text-gray-500 mt-2">{t('inviteColleague.tempPasswordHint')}</div>
+                <div className="text-xs text-gray-500 mt-2">{t('inviteColleague.setPasswordLinkHint')}</div>
               </div>
             )}
             <ol className="list-decimal pl-5 space-y-1 text-sm text-gray-700">
