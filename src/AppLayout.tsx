@@ -47,7 +47,7 @@ export default function AppLayout() {
 
   return (
     <div className="bg-page w-full flex justify-center">
-      <div className="h-screen max-w-[1920px] w-full md:p-4">
+      <div className="h-[var(--app-height)] max-w-[1920px] w-full md:p-4">
         {/* app content */}
         <div className="h-full grid grid-rows-[72px,_1fr] md:grid-rows-1 md:grid-cols-[96px,_1fr] md:gap-4">
           {/* menu */}
@@ -58,7 +58,7 @@ export default function AppLayout() {
               the top bar and the chat panel); padded card on desktop. While a
               page's code loads the menu stays and the page area shows a
               skeleton instead of a blank screen. */}
-          <div className="min-h-[calc(100vh-72px)] md:p-0 flex flex-col">
+          <div className="min-h-[calc(var(--app-height)-72px)] md:p-0 flex flex-col">
             <ServerNoticeBanner />
             <LicenseBanner />
             <div className="flex-1 min-h-0">

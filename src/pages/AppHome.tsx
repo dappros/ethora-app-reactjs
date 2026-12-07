@@ -1,17 +1,23 @@
 import { ReactNode, useEffect, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
+import { toast } from 'react-toastify';
 import { CopyButton } from '../components/CopyButton';
 import { GoalIllustration } from '../components/GoalIllustration';
+import { HelpTip } from '../components/HelpTip';
+import { OpenAppLink } from '../components/OpenAppLink';
 import { Secret } from '../components/Secret';
+import { MessengerPresetPicker } from '../components/TrustSafety/MessengerPresetPicker';
 import { env } from '../config/env';
 import { AgentKnowledgeHealth, httpGetAgentKnowledge, httpGetApp, httpGetSiteCrawlJob, httpUpdateApp } from '../http';
 import { useAppAssistant } from '../hooks/useAppAssistant';
 import { useAppRequests } from '../hooks/useAppRequests';
 import { appGoal } from '../utils/appGoal';
+import { hostedAppUrl } from '../utils/appHost';
 import { countLabel } from '../utils/countLabel';
 import { useTranslation } from '../i18n/useTranslation';
 import { AppMilestoneKind, ModelApp } from '../models';
 import { useAppStore } from '../store/useAppStore';
+import { hasOverrides, MESSENGER_PRESETS, MessengerPreset } from '../utils/trustSafety';
 import { CRAWL_REASON_FAILED, CRAWL_REASON_NO_PAGES, CRAWL_REASON_UNKNOWN, crawlErrorMessage, startCrawl } from '../utils/createWebsiteAssistant';
 
 type Goal = NonNullable<ModelApp['onboardingGoal']>;
@@ -120,7 +126,12 @@ export default function AppHome() {
     );
   }
   // Stored goals and inferred ones alike can be changed from here.
-  const goalBar = <GoalBar goal={goal} inferred={!app.onboardingGoal} onChange={() => setChanging(true)} />;
+  const goalBar = (
+    <>
+      <QuickTour app={app} justCreated={Boolean(location.state?.justCreated)} />
+      <GoalBar goal={goal} inferred={!app.onboardingGoal} onChange={() => setChanging(true)} />
+    </>
+  );
 
   if (goal === 'website') {
     const crawling = Boolean(crawl && !['completed', 'failed', 'cancelled'].includes(crawl.status));
@@ -234,7 +245,12 @@ export default function AppHome() {
         current: true,
         title: t('appHome.sdk.keys'),
         text: t('appHome.sdk.keysText'),
-        body: <SdkKeys app={app} />,
+        body: (
+          <>
+            <SkipIntegration app={app} onSkipped={(patch) => doSetApp({ ...app, ...patch })} />
+            <SdkKeys app={app} />
+          </>
+        ),
       },
       {
         done: (app.stats?.totalRegistered ?? 0) > 1,
@@ -249,7 +265,18 @@ export default function AppHome() {
         waiting: true,
       },
     ];
-    return <HomeLayout goalBar={goalBar} steps={steps} side={<AddToApp base={base} assistant />} />;
+    return (
+      <HomeLayout
+        goalBar={goalBar}
+        steps={steps}
+        side={
+          <>
+            <CreateChatsBox app={app} base={base} />
+            <AddToApp base={base} assistant />
+          </>
+        }
+      />
+    );
   }
 
   // messenger
@@ -271,6 +298,12 @@ export default function AppHome() {
       title: t('appHome.messenger.apps'),
       text: t('appHome.messenger.appsText'),
       action: { to: `${base}/settings?tab=Web+App`, label: t('appHome.messenger.appsAction') },
+      body: app.domainName ? (
+        <div className="flex flex-wrap items-center gap-3 text-sm" data-testid="home-open-app">
+          <span className="min-w-0 break-words">{t('appGuide.messenger.address').replace('{url}', hostedAppUrl(app.domainName))}</span>
+          <OpenAppLink domainName={app.domainName} secondary />
+        </div>
+      ) : undefined,
     },
   ];
   return (
@@ -278,6 +311,7 @@ export default function AppHome() {
       steps={steps}
       side={
         <>
+          <CreateChatsBox app={app} base={base} />
           <SideBox title={t('appHome.messenger.safetyTitle')}>
             <p className="text-sm text-gray-600">{t('appHome.messenger.safetyText')}</p>
             <Link className="mt-2 inline-block text-sm text-brand-500 underline" to={`${base}/settings?tab=Trust+%26+Safety`}>
@@ -399,7 +433,110 @@ function AddToApp({ base, assistant = false }: { base: string; assistant?: boole
   );
 }
 
-// "Chat and calls in my app", step 1: what a developer pastes.
+function CreateChatsBox({ app, base }: { app: ModelApp; base: string }) {
+  const { t } = useTranslation();
+  return (
+    <SideBox title={t('appGuide.createChats.title')}>
+      <p className="text-sm text-gray-600">{t('appGuide.createChats.text')}</p>
+      {typeof app.allowUsersToCreateRooms === 'boolean' && (
+        <p className="mt-2 text-sm font-semibold">{t(app.allowUsersToCreateRooms ? 'appGuide.createChats.on' : 'appGuide.createChats.off')}</p>
+      )}
+      <Link className="mt-2 inline-block text-sm text-brand-500 underline" to={`${base}/settings?tab=Chats`} data-testid="home-create-chats">
+        {t('appGuide.createChats.action')}
+      </Link>
+    </SideBox>
+  );
+}
+
+// An owner without a product of their own ended up at the code and was stuck:
+// the app already runs at its own address. Skipping makes it a messenger, so
+function SkipIntegration({ app, onSkipped }: { app: ModelApp; onSkipped: (patch: Partial<ModelApp>) => void }) {
+  const { t } = useTranslation();
+  const [adultsOnly, setAdultsOnly] = useState(false);
+  const [preset, setPreset] = useState<MessengerPreset>('team');
+  const [busy, setBusy] = useState(false);
+  if (!app.domainName) return null;
+  const withPreset = !hasOverrides(app.trustSafety);
+  const skip = async () => {
+    setBusy(true);
+    try {
+      await httpUpdateApp(app._id, { onboardingGoal: 'messenger' });
+    } catch {
+      toast.error(t('appGuide.skip.failed'));
+      setBusy(false);
+      return;
+    }
+    const patch: Partial<ModelApp> = { onboardingGoal: 'messenger' };
+    if (withPreset) {
+      const trustSafety = MESSENGER_PRESETS[preset];
+      await httpUpdateApp(app._id, { trustSafety })
+        .then(() => {
+          patch.trustSafety = trustSafety;
+        })
+        .catch(() => {});
+    }
+    onSkipped(patch);
+  };
+  return (
+    <div className="mb-4 rounded-xl border border-brand-200 bg-brand-50 p-3 text-sm" data-testid="skip-integration">
+      <p className="font-semibold">{t('appGuide.skip.title')}</p>
+      <p className="mt-1 break-words text-gray-700">{t('appGuide.skip.text').replace('{url}', hostedAppUrl(app.domainName))}</p>
+      {withPreset && (
+        <div className="mt-3">
+          <MessengerPresetPicker value={preset} onChange={setPreset} />
+        </div>
+      )}
+      <label className="mt-3 flex items-start gap-2">
+        <input type="checkbox" className="mt-1" checked={adultsOnly} onChange={(e) => setAdultsOnly(e.target.checked)} />
+        <span>{t('onboarding.messenger.adultsOnly')}</span>
+      </label>
+      <div className="mt-3 flex flex-wrap items-center gap-2">
+        <button type="button" onClick={() => void skip()} disabled={busy || !adultsOnly} className="min-h-9 rounded-lg border border-gray-300 bg-white px-3 font-semibold text-gray-800 disabled:opacity-50">
+          {t('appGuide.skip.action')}
+        </button>
+        <OpenAppLink domainName={app.domainName} secondary />
+      </div>
+    </div>
+  );
+}
+
+const TOUR_KEY = 'ethora:app-tour-dismissed';
+const TOUR_DAYS = 14;
+
+// Where things are, for a new App until the owner closes it.
+function QuickTour({ app, justCreated }: { app: ModelApp; justCreated: boolean }) {
+  const { t } = useTranslation();
+  const [dismissed, setDismissed] = useState(() => {
+    try {
+      return localStorage.getItem(TOUR_KEY) === '1';
+    } catch {
+      return false;
+    }
+  });
+  const isNew = justCreated || Date.now() - Date.parse(app.createdAt) < TOUR_DAYS * 86_400_000;
+  if (dismissed || !isNew) return null;
+  const dismiss = () => {
+    setDismissed(true);
+    try {
+      localStorage.setItem(TOUR_KEY, '1');
+    } catch {
+      /* Storage may be unavailable. */
+    }
+  };
+  return (
+    <section className="mb-3 rounded-xl border border-brand-200 bg-brand-50 p-3 text-sm" data-testid="quick-tour">
+      <div className="flex items-center justify-between gap-3">
+        <h3 className="font-semibold">{t('appGuide.tour.title')}</h3>
+        <button type="button" onClick={dismiss} className="text-brand-500 underline">{t('appGuide.tour.dismiss')}</button>
+      </div>
+      <ul className="mt-2 list-disc space-y-1 pl-5 text-gray-700">
+        {['home', 'settings', 'try', 'open'].map((k) => <li key={k}>{t(`appGuide.tour.${k}`)}</li>)}
+      </ul>
+    </section>
+  );
+}
+
+// Adding chat to an existing product, step 1: what a developer pastes.
 function SdkKeys({ app }: { app: ModelApp }) {
   const { t } = useTranslation();
   const api = String(env.VITE_API || '<api-base>/v1');
@@ -427,9 +564,9 @@ export function Messenger() {
   return (
     <div className="space-y-3 text-sm">
       <dl className="grid gap-2 sm:grid-cols-[8rem_1fr]">
-        <dt className="font-medium text-gray-700">{t('appHome.sdk.appId')}</dt>
+        <dt className="font-medium text-gray-700">{t('appHome.sdk.appId')} <HelpTip text={t('appGuide.tip.appId')} /></dt>
         <dd className="flex min-w-0 items-center gap-2 break-all font-mono">{app._id}<CopyButton value={app._id} /></dd>
-        <dt className="font-medium text-gray-700">{t('appHome.sdk.appSecret')}</dt>
+        <dt className="font-medium text-gray-700">{t('appHome.sdk.appSecret')} <HelpTip text={t('appGuide.tip.appSecret')} /></dt>
         <dd className="flex min-w-0 items-center gap-2"><Secret className="" value={app.appSecret} /><CopyButton value={app.appSecret} /></dd>
       </dl>
       <p className="text-xs text-gray-500">{t('appHome.sdk.secretNote')}</p>

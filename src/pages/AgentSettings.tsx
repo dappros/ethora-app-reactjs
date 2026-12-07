@@ -11,6 +11,7 @@ import { Tab, TabGroup, TabList, TabPanel, TabPanels } from '@headlessui/react';
 import classNames from 'classnames';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { ScrollHint } from '../components/ScrollHint';
 import { isSectionRestore } from '../utils/sectionMemory';
 import { toast } from 'react-toastify';
 import {
@@ -256,9 +257,11 @@ export default function AgentSettings() {
         selectedIndex={selectedIndex}
         onChange={handleTabChange}
       >
+        <ScrollHint className="lg:contents">
         <TabList className="flex flex-row lg:flex-col hide-scroll lg:mb-0 border-b border-gray-200 lg:border-b-0 lg:pr-4 overflow-auto lg:border-r lg:border-gray-200">
           <SidebarSections selectedIndex={selectedIndex} />
         </TabList>
+        </ScrollHint>
 
         <TabPanels className="h-full overflow-y-auto px-2">
           <TabPanel className="p-2">

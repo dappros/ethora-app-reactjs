@@ -13,6 +13,7 @@ import { useMemo } from 'react';
 import type { ChangeEvent } from 'react';
 import { NavLink } from 'react-router-dom';
 import { IconExternalLink } from '../../components/Icons/IconExternalLink';
+import { HelpTip } from '../../components/HelpTip';
 import { IconInfo } from '../../components/Icons/IconInfo';
 import { RadioButton } from '../../components/RadioButton';
 import CopyButtonText from '../../components/UI/Buttons/CopyButtonText';
@@ -108,7 +109,7 @@ export function WebApp({
   return (
     <div className="">
       <p className="font-sans text-[16px] font-semibold mb-2">
-        {t('appSettingsWebApp.domainNameHeading')}
+        {t('appSettingsWebApp.domainNameHeading')} <HelpTip text={t('appGuide.tip.domain')} />
       </p>
       <p className="font-sans text-sm mb-2">
         {t('appSettingsWebApp.domainNameDescription')}
@@ -142,6 +143,8 @@ export function WebApp({
         <div className="flex shrink-0 items-center">
           <button
             onClick={onExternalClick}
+            aria-label={t('appGuide.openApp')}
+            title={t('appGuide.openApp')}
             className="w-[40px] h-[40px] p-2 flex items-center justify-center rounded-xl hover:bg-brand-hover"
           >
             <IconExternalLink />
@@ -173,7 +176,7 @@ export function WebApp({
       </div>
 
       <p className="font-sans text-base font-semibold mb-2">
-        {t('appSettingsWebApp.googleFirebaseHeading')}
+        {t('appSettingsWebApp.googleFirebaseHeading')} <HelpTip text={t('appGuide.tip.firebase')} />
       </p>
       <p className="font-sans text-sm leading-relaxed mb-4">
         {t('appSettingsWebApp.googleFirebaseDescription')}
