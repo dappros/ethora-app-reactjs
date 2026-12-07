@@ -6,6 +6,7 @@ import { GoalIllustration } from '../components/GoalIllustration';
 import { HelpTip } from '../components/HelpTip';
 import { OpenAppLink } from '../components/OpenAppLink';
 import { Secret } from '../components/Secret';
+import { MessengerPresetPicker } from '../components/TrustSafety/MessengerPresetPicker';
 import { env } from '../config/env';
 import { AgentKnowledgeHealth, httpGetAgentKnowledge, httpGetApp, httpGetSiteCrawlJob, httpUpdateApp } from '../http';
 import { useAppAssistant } from '../hooks/useAppAssistant';
@@ -16,6 +17,7 @@ import { countLabel } from '../utils/countLabel';
 import { useTranslation } from '../i18n/useTranslation';
 import { AppMilestoneKind, ModelApp } from '../models';
 import { useAppStore } from '../store/useAppStore';
+import { hasOverrides, MESSENGER_PRESETS, MessengerPreset } from '../utils/trustSafety';
 import { CRAWL_REASON_FAILED, CRAWL_REASON_NO_PAGES, CRAWL_REASON_UNKNOWN, crawlErrorMessage, startCrawl } from '../utils/createWebsiteAssistant';
 
 type Goal = NonNullable<ModelApp['onboardingGoal']>;
@@ -245,7 +247,7 @@ export default function AppHome() {
         text: t('appHome.sdk.keysText'),
         body: (
           <>
-            <SkipIntegration app={app} onSkipped={() => doSetApp({ ...app, onboardingGoal: 'messenger' })} />
+            <SkipIntegration app={app} onSkipped={(patch) => doSetApp({ ...app, ...patch })} />
             <SdkKeys app={app} />
           </>
         ),
@@ -448,31 +450,47 @@ function CreateChatsBox({ app, base }: { app: ModelApp; base: string }) {
 
 // An owner without a product of their own ended up at the code and was stuck:
 // the app already runs at its own address. Skipping makes it a messenger, so
-// it needs the same 18+ confirmation as creating one.
-function SkipIntegration({ app, onSkipped }: { app: ModelApp; onSkipped: () => void }) {
+function SkipIntegration({ app, onSkipped }: { app: ModelApp; onSkipped: (patch: Partial<ModelApp>) => void }) {
   const { t } = useTranslation();
   const [adultsOnly, setAdultsOnly] = useState(false);
+  const [preset, setPreset] = useState<MessengerPreset>('team');
   const [busy, setBusy] = useState(false);
   if (!app.domainName) return null;
+  const withPreset = !hasOverrides(app.trustSafety);
   const skip = async () => {
     setBusy(true);
     try {
       await httpUpdateApp(app._id, { onboardingGoal: 'messenger' });
-      onSkipped();
     } catch {
       toast.error(t('appGuide.skip.failed'));
       setBusy(false);
+      return;
     }
+    const patch: Partial<ModelApp> = { onboardingGoal: 'messenger' };
+    if (withPreset) {
+      const trustSafety = MESSENGER_PRESETS[preset];
+      await httpUpdateApp(app._id, { trustSafety })
+        .then(() => {
+          patch.trustSafety = trustSafety;
+        })
+        .catch(() => {});
+    }
+    onSkipped(patch);
   };
   return (
     <div className="mb-4 rounded-xl border border-brand-200 bg-brand-50 p-3 text-sm" data-testid="skip-integration">
       <p className="font-semibold">{t('appGuide.skip.title')}</p>
       <p className="mt-1 break-words text-gray-700">{t('appGuide.skip.text').replace('{url}', hostedAppUrl(app.domainName))}</p>
-      <label className="mt-2 flex items-start gap-2">
+      {withPreset && (
+        <div className="mt-3">
+          <MessengerPresetPicker value={preset} onChange={setPreset} />
+        </div>
+      )}
+      <label className="mt-3 flex items-start gap-2">
         <input type="checkbox" className="mt-1" checked={adultsOnly} onChange={(e) => setAdultsOnly(e.target.checked)} />
         <span>{t('onboarding.messenger.adultsOnly')}</span>
       </label>
-      <div className="mt-3 flex flex-wrap gap-2">
+      <div className="mt-3 flex flex-wrap items-center gap-2">
         <button type="button" onClick={() => void skip()} disabled={busy || !adultsOnly} className="min-h-9 rounded-lg border border-gray-300 bg-white px-3 font-semibold text-gray-800 disabled:opacity-50">
           {t('appGuide.skip.action')}
         </button>

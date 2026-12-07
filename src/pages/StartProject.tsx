@@ -4,10 +4,10 @@ import { actionCreateApp } from '../actions';
 import { isAccountIncompleteError } from '../utils/createAppError';
 import { GoalIllustration } from '../components/GoalIllustration';
 import { BookACallModal } from '../components/modal/BookACallModal';
+import { MessengerPresetPicker } from '../components/TrustSafety/MessengerPresetPicker';
 import { env } from '../config/env';
 import { httpRecordOnboarding, httpUpdateApp } from '../http';
 import { useTranslation } from '../i18n/useTranslation';
-import { TrustSafetyOverrides } from '../models';
 import { phCapture } from '../posthog';
 import { clearAgentsOnboarding } from '../utils/agentsOnboarding';
 import {
@@ -26,16 +26,9 @@ import {
   setOnboardingIntent,
   suggestAssistantName,
 } from '../utils/onboardingIntent';
+import { MESSENGER_PRESETS, MessengerPreset } from '../utils/trustSafety';
 
 type Step = 'choose' | 'website' | 'sdk' | 'messenger';
-
-// Trust and Safety starting point of a ready-made messenger, as App overrides
-// (they only ever tighten the install policy). Changeable later under
-// Settings > Trust & Safety.
-const MESSENGER_PRESETS: Record<'team' | 'clients', TrustSafetyOverrides> = {
-  team: { imageLevel: 'standard', textToxicityAction: 'flag', textSevereAction: 'blur' },
-  clients: { imageLevel: 'strict', textToxicityAction: 'blur', textSevereAction: 'hide', piiAction: 'flag' },
-};
 
 const DOC_ACCEPT = '.pdf,.doc,.docx,.txt,.md,.csv,.html';
 
@@ -73,7 +66,7 @@ export default function StartProject() {
   const progress = useRef<WebsiteAssistantProgress>({});
 
   // Messenger path.
-  const [preset, setPreset] = useState<'team' | 'clients'>('team');
+  const [preset, setPreset] = useState<MessengerPreset>('team');
   const [adultsOnly, setAdultsOnly] = useState(false);
   const [showCall, setShowCall] = useState(false);
 
@@ -285,21 +278,7 @@ export default function StartProject() {
             {t(`onboarding.${step}.nameLabel`)}
             <input autoFocus maxLength={100} value={name} onChange={(e) => setName(e.target.value)} placeholder={t(`onboarding.${step}.namePlaceholder`)} className={input} />
           </label>
-          {messenger && (
-            <fieldset>
-              <legend className="text-sm font-medium">{t('onboarding.messenger.presetLabel')}</legend>
-              <p className="mt-1 text-xs text-gray-500">{t('onboarding.messenger.presetHint')}</p>
-              <div className="mt-2 grid gap-2 sm:grid-cols-2">
-                {(['team', 'clients'] as const).map((p) => (
-                  <label key={p} className={`cursor-pointer rounded-xl border p-3 text-sm ${preset === p ? 'border-brand-500 bg-brand-50 ring-1 ring-brand-500' : 'border-gray-200 bg-white'}`}>
-                    <input type="radio" name="ts-preset" className="sr-only" checked={preset === p} onChange={() => setPreset(p)} />
-                    <span className="block font-semibold">{t(`onboarding.messenger.preset.${p}`)}</span>
-                    <span className="mt-1 block text-gray-600">{t(`onboarding.messenger.preset.${p}Desc`)}</span>
-                  </label>
-                ))}
-              </div>
-            </fieldset>
-          )}
+          {messenger && <MessengerPresetPicker value={preset} onChange={setPreset} />}
           {messenger && (
             <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
               <label className="flex items-start gap-2">

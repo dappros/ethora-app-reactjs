@@ -140,8 +140,8 @@ export default function AdminApp() {
             </div>
           </div>
           <div className="flex shrink-0 items-center gap-3">
-            <OpenAppLink domainName={app?.domainName} />
             <ThemeToggle className="hidden md:flex" />
+            <OpenAppLink domainName={app?.domainName} />
           </div>
         </div>
         <ScrollHint on="page" className="mt-3">

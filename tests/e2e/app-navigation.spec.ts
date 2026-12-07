@@ -185,11 +185,50 @@ test('integration can be skipped: the App becomes a standalone one, after the 18
   await expect(skip).toContainText('https://e2e-nav.apps.example');
   const button = skip.getByRole('button', { name: 'Skip integration' });
   await expect(button).toBeDisabled();
+  // The same safety preset as creating a messenger, Team by default.
+  await expect(skip.getByTestId('messenger-preset').getByRole('radio', { name: /Team or business/ })).toBeChecked();
   await skip.getByRole('checkbox').check();
   await button.click();
   await expect(page.getByTestId('home-step-1')).toContainText('Name and logo');
-  expect(puts).toEqual([{ onboardingGoal: 'messenger' }]);
+  expect(puts).toEqual([
+    { onboardingGoal: 'messenger' },
+    { trustSafety: { imageLevel: 'standard', textToxicityAction: 'flag', textSevereAction: 'blur' } },
+  ]);
   await expect(page.getByTestId('home-open-app')).toContainText('https://e2e-nav.apps.example');
+});
+
+test('skipping integration applies the chosen safety preset', async ({ page }) => {
+  const { puts } = await fakeBackend(page, { ...baseApp, onboardingGoal: 'sdk' });
+  await page.goto(`/app/admin/apps/${APP_ID}`);
+  const skip = page.getByTestId('skip-integration');
+  await skip.getByText('Clients, patients or a community').click();
+  await skip.getByRole('checkbox').check();
+  await skip.getByRole('button', { name: 'Skip integration' }).click();
+  await expect(page.getByTestId('home-step-1')).toContainText('Name and logo');
+  expect(puts[1]).toEqual({
+    trustSafety: { imageLevel: 'strict', textToxicityAction: 'blur', textSevereAction: 'hide', piiAction: 'flag' },
+  });
+});
+
+test('skipping integration keeps Trust & Safety the owner already set', async ({ page }) => {
+  const { puts } = await fakeBackend(page, { ...baseApp, onboardingGoal: 'sdk', trustSafety: { imageLevel: 'strict' } });
+  await page.goto(`/app/admin/apps/${APP_ID}`);
+  const skip = page.getByTestId('skip-integration');
+  await expect(skip).toBeVisible();
+  await expect(skip.getByTestId('messenger-preset')).toHaveCount(0);
+  await skip.getByRole('checkbox').check();
+  await skip.getByRole('button', { name: 'Skip integration' }).click();
+  await expect(page.getByTestId('home-step-1')).toContainText('Name and logo');
+  expect(puts).toEqual([{ onboardingGoal: 'messenger' }]);
+});
+
+test('Open app says the app has its own sign-up', async ({ page }) => {
+  await fakeBackend(page, { ...baseApp, onboardingGoal: 'messenger' });
+  await page.goto(`/app/admin/apps/${APP_ID}`);
+  const open = page.getByTestId('open-app').first();
+  await expect(open).toBeVisible();
+  await open.locator('xpath=..').getByRole('button', { name: 'What is this?' }).click();
+  await expect(page.getByRole('tooltip')).toContainText('Your app has its own sign-up');
 });
 
 test('the start screen leads from integration to a standalone app', async ({ page }) => {
@@ -221,7 +260,7 @@ test('a new App gets the quick tour until it is closed; a help tip opens on hove
   await page.reload();
   await expect(page.getByTestId('home-step-1')).toBeVisible();
   await expect(page.getByTestId('quick-tour')).toHaveCount(0);
-  await page.getByRole('button', { name: 'What is this?' }).first().hover();
+  await page.locator('dt', { hasText: 'App ID' }).getByRole('button', { name: 'What is this?' }).hover();
   await expect(page.getByRole('tooltip')).toHaveText('Tells Ethora which app your code belongs to. It is safe to show.');
 });
 

@@ -144,6 +144,16 @@ export const TS_PRESET_VALUES: Record<TsPresetName, Record<string, string>> = {
 // The keys a preset sets (TS_PROFILE records which one was applied).
 export const TS_PRESET_KEYS = Object.keys(TS_PRESET_VALUES.business);
 
+export type MessengerPreset = 'team' | 'clients';
+export const MESSENGER_PRESET_NAMES: MessengerPreset[] = ['team', 'clients'];
+export const MESSENGER_PRESETS: Record<MessengerPreset, TrustSafetyOverrides> = {
+  team: { imageLevel: 'standard', textToxicityAction: 'flag', textSevereAction: 'blur' },
+  clients: { imageLevel: 'strict', textToxicityAction: 'blur', textSevereAction: 'hide', piiAction: 'flag' },
+};
+
+export const hasOverrides = (o?: TrustSafetyOverrides | null) =>
+  Boolean(o && Object.values(o).some((v) => v !== null && v !== undefined));
+
 const normPii = (v: string) =>
   v
     .split(',')
