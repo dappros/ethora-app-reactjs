@@ -27,6 +27,7 @@ import {
   SuspensionResponse,
   SuspensionScope,
   ModelAppDefaulRooom,
+  ModelAgent,
 } from './models';
 import {
   isRefreshFatalError,
@@ -1372,6 +1373,23 @@ export function httpCloneAgent(idOrAddress: string, body?: any) {
 
 export function httpSetAgentVisibility(idOrAddress: string, visibility: 'private' | 'unlisted' | 'public') {
   return httpV2.post(`/agents/${encodeURIComponent(idOrAddress)}/visibility`, { visibility });
+}
+
+export type AgentTransferResult = {
+  ok: boolean;
+  changed: boolean;
+  agent: ModelAgent;
+  from: { appId: string | null; ownerId: string };
+  runsInOtherApps: string[];
+};
+
+// The caller's own ACL rows, one per App they have any access to.
+export function httpGetMyAcls() {
+  return http.get<{ result: Array<{ appId: string; application?: { appSettings?: { update?: boolean } } }> }>('/users/acl');
+}
+
+export function httpTransferAgent(idOrAddress: string, body: { appId: string; ownerId?: string }) {
+  return httpV2.post<AgentTransferResult>(`/agents/${encodeURIComponent(idOrAddress)}/transfer`, body);
 }
 
 export function httpUpdateAgentSoul(idOrAddress: string, body: { soulMd?: string; append?: string }) {
