@@ -294,7 +294,7 @@ export const TabAIWidgetDocument = ({
         ref={fileInputRef}
         type="file"
         multiple
-        accept=".txt,.csv,.json,.doc,.docx,.pdf"
+        accept=".txt,.csv,.json,.docx,.pdf"
         onChange={handleFileInputChange}
         className="hidden"
       />
