@@ -193,9 +193,16 @@ test('Requests under Conversations lists only this App\'s flow submissions; Home
     answers: [{ id: 'name', question: 'Your name', type: 'text', value: name }, { id: 'date', question: 'Date', type: 'date', value: '2026-11-20' }],
     data: {}, delivery: { status: 'none', attempts: 0, deliveredAt: null, lastAttemptAt: null, lastStatus: null, lastError: '' },
   });
-  // ag2 and ag3 are assistants whose submissions the viewer may not read;
-  // ag2 has no flows (like the platform's default assistant) so only ag3
-  // counts in the note.
+  // ag1 is the viewer's own; ag2 (like the platform's default assistant, no
+  // flows) and ag3 are not, so their submissions are never requested and only
+  // ag3 counts in the note.
+  const foreignRequests: string[] = [];
+  page.on('request', (r) => {
+    if (/\/v2\/agents\/ag[23]\/flow-submissions/.test(r.url())) foreignRequests.push(r.url());
+  });
+  await page.route('**/v2/agents/ag1', (route) =>
+    route.fulfill({ contentType: 'application/json', body: JSON.stringify({ ok: true, agent: { id: 'ag1', ownerId: USER_ID, flows: [{ key: 'appointment' }] } }) }),
+  );
   await page.route('**/v2/bot-instances**', (route) =>
     route.fulfill({ contentType: 'application/json', body: JSON.stringify({ items: ['ag1', 'ag2', 'ag3'].map((agentId) => ({ id: `bi-${agentId}`, agentId, appId: APP_ID })), total: 3 }) }),
   );
@@ -203,11 +210,8 @@ test('Requests under Conversations lists only this App\'s flow submissions; Home
     route.fulfill({ contentType: 'application/json', body: JSON.stringify({ ok: true, total: 2, items: [sub('s1', `${APP_ID}_room1`, 'Alice'), sub('s2', 'otherapp_room9', 'Bob')] }) }),
   );
   for (const id of ['ag2', 'ag3']) {
-    await page.route(`**/v2/agents/${id}/flow-submissions**`, (route) =>
-      route.fulfill({ status: 403, contentType: 'application/json', body: JSON.stringify({ code: 'FORBIDDEN' }) }),
-    );
     await page.route(`**/v2/agents/${id}`, (route) =>
-      route.fulfill({ contentType: 'application/json', body: JSON.stringify({ ok: true, agent: { id, flows: id === 'ag3' ? [{ key: 'contact' }] : [] } }) }),
+      route.fulfill({ contentType: 'application/json', body: JSON.stringify({ ok: true, agent: { id, ownerId: 'system', flows: id === 'ag3' ? [{ key: 'contact' }] : [] } }) }),
     );
   }
   await page.goto(`/app/admin/apps/${APP_ID}`);
@@ -219,6 +223,7 @@ test('Requests under Conversations lists only this App\'s flow submissions; Home
   await list.getByRole('button', { name: /appointment/ }).click();
   await expect(list).toContainText('Your name');
   await expect(page.getByText('1 assistant(s) you cannot read were left out.')).toBeVisible();
+  expect(foreignRequests).toEqual([]);
 });
 
 test('website path: the assistant is created; a website that cannot be read lands on Home with the reason', async ({ page }) => {

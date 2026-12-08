@@ -17,6 +17,7 @@ import {
   actionUpdateAgentSoul,
   actionInviteAgentToChat,
   actionListBotInstances,
+  actionLoadOwnedApps,
 } from '../../../actions';
 import {
   httpAgentDocsUpload,
@@ -47,6 +48,7 @@ import { agentPromptTemplates } from '../../../constants/agentPromptTemplates';
 import { agentFlowTemplates } from '../../../constants/agentFlowTemplates';
 import { AGENT_CATEGORIES, AGENT_CATEGORY_LABEL_KEYS, AgentCategory, isAgentCategory } from '../../../lib/agentCategories';
 import { useAppStore } from '../../../store/useAppStore';
+import { isOwnAgent } from '../../../utils/agentOwnership';
 import { FlowGenerateDialog } from './flows/FlowGenerateDialog';
 import { FlowMapView } from './flows/FlowMapView';
 import { FlowSubmissions } from './flows/FlowSubmissions';
@@ -1450,6 +1452,12 @@ export const FlowsPanel: React.FC<{ agent: ModelAgent; isDisabled?: boolean }> =
   // survives a trip to the editor; that is also what makes "the script changed
   // since this conversation started" meaningful.
   const [tryOpened, setTryOpened] = useState(false);
+  const currentUserId = useAppStore((s) => s.currentUser?._id);
+  const ownedApps = useAppStore((s) => s.ownedApps);
+  useEffect(() => {
+    if (!ownedApps.length) actionLoadOwnedApps().catch(() => {});
+  }, [ownedApps.length]);
+  const ownsAgent = isOwnAgent(agent, currentUserId, ownedApps.map((a) => String(a._id)));
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const checkSeq = useRef(0);
   useEffect(() => {
@@ -1600,7 +1608,7 @@ export const FlowsPanel: React.FC<{ agent: ModelAgent; isDisabled?: boolean }> =
       </div>
 
       <div role="tablist" aria-label={t('agentPanels.flowsTabsLabel')} className="flex gap-1 border-b">
-        {FLOWS_TABS.map((x) => (
+        {FLOWS_TABS.filter((x) => x.id !== 'submissions' || ownsAgent).map((x) => (
           <button
             key={x.id}
             type="button"
@@ -1691,7 +1699,7 @@ export const FlowsPanel: React.FC<{ agent: ModelAgent; isDisabled?: boolean }> =
           )}
         </div>
       )}
-      {tab === 'submissions' && (
+      {tab === 'submissions' && ownsAgent && (
         <div role="tabpanel" aria-labelledby="flows-tab-submissions">
           <FlowSubmissions agentId={agent.id} flowKeys={flowOptions.map((f) => f.key)} isDisabled={isDisabled} />
         </div>

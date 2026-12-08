@@ -63,8 +63,8 @@ function bare(agent: Agent): Agent {
   return { ...agent, originAppName: null, botInstancesCount: null };
 }
 
-async function fakeBackend(page: Page, opts: { botInstances?: unknown[]; watches?: Array<Record<string, unknown>> } = {}) {
-  const agent = freshAgent();
+async function fakeBackend(page: Page, opts: { botInstances?: unknown[]; watches?: Array<Record<string, unknown>>; agent?: Record<string, unknown> } = {}) {
+  const agent: Agent = { ...freshAgent(), ...opts.agent };
   const watches = (opts.watches || []).map((w) => ({ ...w }));
   const watchesPath = `/v2/apps/${OWNED_APP._id}/sources/site-watches`;
   let refreshKey: Record<string, unknown> = { exists: false };
@@ -438,6 +438,24 @@ test.describe('Agent Settings keeps saved values across tab switches', () => {
 });
 
 test.describe('Agent Flows: generate, map and try', () => {
+  test('Submissions is offered to the owner, directly or through an owned App, and to nobody else', async ({ page }) => {
+    const tab = page.getByRole('tab', { name: 'Submissions' });
+    await fakeBackend(page, { agent: { ownerId: 'someone-else' } });
+    await openTab(page, 'Flows');
+    await expect(tab).toBeVisible();
+
+    await page.unrouteAll({ behavior: 'ignoreErrors' });
+    await fakeBackend(page, { agent: { ownerId: 'system', ownerAppId: null, visibility: 'public' } });
+    const requests: string[] = [];
+    page.on('request', (r) => {
+      if (r.url().includes('/flow-submissions')) requests.push(r.url());
+    });
+    await openTab(page, 'Flows');
+    await expect(page.getByRole('tab', { name: 'Try flow' })).toBeVisible();
+    await expect(tab).toHaveCount(0);
+    expect(requests).toEqual([]);
+  });
+
   test('Generate with AI previews the change and only fills the editor', async ({ page }) => {
     const { writes, generateCalls } = await fakeBackend(page);
     await openTab(page, 'Flows');
