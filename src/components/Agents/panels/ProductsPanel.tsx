@@ -4,8 +4,8 @@
 //
 // The agent answers questions about products, prices, stock and links from
 // these records (its search_products tool), not from crawled pages. They come
-// from a connected store (a WooCommerce feed, refreshed on a schedule by the
-// server) or from imports through the API. This panel connects and manages
+// from a connected store (WooCommerce or a Google Merchant feed, refreshed on
+// a schedule by the server) or from imports through the API. This panel connects and manages
 // stores, shows what each import did, and lists the products.
 import classNames from 'classnames';
 import { useCallback, useEffect, useMemo, useState } from 'react';
@@ -14,6 +14,7 @@ import {
   AgentProduct,
   ProductCatalogSource,
   ProductFeed,
+  ProductFeedKind,
   httpCreateProductFeed,
   httpDeleteAgentProducts,
   httpDeleteProductFeed,
@@ -48,6 +49,14 @@ const STORE_ERROR_KEYS: Record<string, string> = {
   STORE_NETWORK: 'agentProducts.errorNetwork',
   STORE_TIMEOUT: 'agentProducts.errorNetwork',
   STORE_ERROR: 'agentProducts.errorStore',
+  STORE_NOT_FEED: 'agentProducts.errorNotFeed',
+  STORE_EMPTY_FEED: 'agentProducts.errorEmptyFeed',
+  STORE_INCOMPLETE_FEED: 'agentProducts.errorIncompleteFeed',
+  STORE_TOO_LARGE: 'agentProducts.errorTooLarge',
+  NOT_FEED: 'agentProducts.errorNotFeed',
+  EMPTY_FEED: 'agentProducts.errorEmptyFeed',
+  INCOMPLETE_FEED: 'agentProducts.errorIncompleteFeed',
+  TOO_LARGE: 'agentProducts.errorTooLarge',
   AUTH: 'agentProducts.errorAuth',
   NOT_WOOCOMMERCE: 'agentProducts.errorNotWoo',
   NOT_JSON: 'agentProducts.errorNotJson',
@@ -206,6 +215,8 @@ const inputClass = 'w-full border rounded px-2 py-1.5 text-sm dark:bg-gray-900 d
 const ConnectStoreForm: React.FC<{ agentId: string; onConnected: () => void; onCancel?: () => void }> = ({ agentId, onConnected, onCancel }) => {
   const { t } = useTranslation();
   const storeError = useStoreError();
+  const [kind, setKind] = useState<ProductFeedKind>('woocommerce');
+  const isWoo = kind === 'woocommerce';
   const [url, setUrl] = useState('');
   const [consumerKey, setConsumerKey] = useState('');
   const [consumerSecret, setConsumerSecret] = useState('');
@@ -219,10 +230,9 @@ const ConnectStoreForm: React.FC<{ agentId: string; onConnected: () => void; onC
     setError('');
     try {
       const r = await httpCreateProductFeed(agentId, {
-        kind: 'woocommerce',
+        kind,
         url: url.trim(),
-        consumerKey: consumerKey.trim(),
-        consumerSecret: consumerSecret.trim(),
+        ...(isWoo ? { consumerKey: consumerKey.trim(), consumerSecret: consumerSecret.trim() } : {}),
         refreshHours,
       });
       toast.success(t('agentProducts.connectedToast').replace('{n}', String(r.data?.check?.products ?? 0)));
@@ -238,36 +248,47 @@ const ConnectStoreForm: React.FC<{ agentId: string; onConnected: () => void; onC
   return (
     <form onSubmit={submit} className="border rounded-lg p-4 space-y-3" data-testid="connect-store-form">
       <div>
-        <div className="font-semibold text-sm">{t('agentProducts.connectTitle')}</div>
-        <div className="text-xs text-gray-600">{t('agentProducts.connectIntro')}</div>
+        <div className="font-semibold text-sm">{t(isWoo ? 'agentProducts.connectTitle' : 'agentProducts.connectTitleFeed')}</div>
+        <div className="text-xs text-gray-600">{t(isWoo ? 'agentProducts.connectIntro' : 'agentProducts.connectIntroFeed')}</div>
       </div>
-      <label className="block">
-        <span className="block text-xs font-semibold text-gray-600 mb-1">{t('agentProducts.storeUrl')}</span>
-        <input className={inputClass} value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://shop.example.com" required disabled={busy} />
+      <label className="block max-w-xs">
+        <span className="block text-xs font-semibold text-gray-600 mb-1">{t('agentProducts.sourceType')}</span>
+        <select className={inputClass} value={kind} onChange={(e) => { setKind(e.target.value as ProductFeedKind); setError(''); }} disabled={busy} data-testid="store-kind">
+          <option value="woocommerce">WooCommerce</option>
+          <option value="google-merchant">{t('agentProducts.kindFeed')}</option>
+        </select>
       </label>
-      <div className="grid gap-3 sm:grid-cols-2">
-        <label className="block">
-          <span className="block text-xs font-semibold text-gray-600 mb-1">{t('agentProducts.consumerKey')}</span>
-          <input className={classNames(inputClass, 'font-mono')} value={consumerKey} onChange={(e) => setConsumerKey(e.target.value)} placeholder="ck_…" required autoComplete="off" disabled={busy} />
-        </label>
-        <label className="block">
-          <span className="block text-xs font-semibold text-gray-600 mb-1">{t('agentProducts.consumerSecret')}</span>
-          <input className={classNames(inputClass, 'font-mono')} type="password" value={consumerSecret} onChange={(e) => setConsumerSecret(e.target.value)} placeholder="cs_…" required autoComplete="new-password" disabled={busy} />
-        </label>
-      </div>
+      <label className="block">
+        <span className="block text-xs font-semibold text-gray-600 mb-1">{t(isWoo ? 'agentProducts.storeUrl' : 'agentProducts.feedUrl')}</span>
+        <input className={inputClass} value={url} onChange={(e) => setUrl(e.target.value)} placeholder={isWoo ? 'https://shop.example.com' : 'https://shop.example.com/feeds/google-merchant.xml'} required disabled={busy} />
+      </label>
+      {isWoo && (
+        <div className="grid gap-3 sm:grid-cols-2">
+          <label className="block">
+            <span className="block text-xs font-semibold text-gray-600 mb-1">{t('agentProducts.consumerKey')}</span>
+            <input className={classNames(inputClass, 'font-mono')} value={consumerKey} onChange={(e) => setConsumerKey(e.target.value)} placeholder="ck_…" required autoComplete="off" disabled={busy} />
+          </label>
+          <label className="block">
+            <span className="block text-xs font-semibold text-gray-600 mb-1">{t('agentProducts.consumerSecret')}</span>
+            <input className={classNames(inputClass, 'font-mono')} type="password" value={consumerSecret} onChange={(e) => setConsumerSecret(e.target.value)} placeholder="cs_…" required autoComplete="new-password" disabled={busy} />
+          </label>
+        </div>
+      )}
       <label className="block max-w-xs">
         <span className="block text-xs font-semibold text-gray-600 mb-1">{t('agentProducts.refreshEvery')}</span>
         <RefreshSelect value={refreshHours} onChange={setRefreshHours} disabled={busy} />
       </label>
-      <details className="text-xs text-gray-600">
-        <summary className="cursor-pointer text-brand-500">{t('agentProducts.keyHelpTitle')}</summary>
-        <ol className="list-decimal pl-5 mt-1 space-y-0.5">
-          <li>{t('agentProducts.keyHelpStep1')}</li>
-          <li>{t('agentProducts.keyHelpStep2')}</li>
-          <li>{t('agentProducts.keyHelpStep3')}</li>
-          <li>{t('agentProducts.keyHelpStep4')}</li>
-        </ol>
-      </details>
+      {isWoo && (
+        <details className="text-xs text-gray-600">
+          <summary className="cursor-pointer text-brand-500">{t('agentProducts.keyHelpTitle')}</summary>
+          <ol className="list-decimal pl-5 mt-1 space-y-0.5">
+            <li>{t('agentProducts.keyHelpStep1')}</li>
+            <li>{t('agentProducts.keyHelpStep2')}</li>
+            <li>{t('agentProducts.keyHelpStep3')}</li>
+            <li>{t('agentProducts.keyHelpStep4')}</li>
+          </ol>
+        </details>
+      )}
       {error && (
         <div className="rounded border border-red-200 bg-red-50 p-2 text-xs text-red-800 dark:border-red-900/60 dark:bg-red-950/30 dark:text-red-200" role="alert">
           {error}
@@ -382,7 +403,7 @@ const FeedCard: React.FC<{ agentId: string; feed: ProductFeed; isDisabled?: bool
             <FeedStatus feed={feed} />
           </div>
           <div className="text-xs text-gray-500">
-            WooCommerce · {t('agentProducts.keyEnding').replace('{hint}', feed.keyHint || '…')}
+            {feed.kind === 'google-merchant' ? t('agentProducts.kindFeed') : `WooCommerce · ${t('agentProducts.keyEnding').replace('{hint}', feed.keyHint || '…')}`}
           </div>
         </div>
         {!isDisabled && (
@@ -405,7 +426,7 @@ const FeedCard: React.FC<{ agentId: string; feed: ProductFeed; isDisabled?: bool
               {t('agentProducts.refreshNow')}
             </button>
             <button disabled={busy} onClick={() => setEditingKey((v) => !v)} className="text-gray-700 hover:underline disabled:opacity-40">
-              {t('agentProducts.changeKey')}
+              {t(feed.kind === 'google-merchant' ? 'agentProducts.changeUrl' : 'agentProducts.changeKey')}
             </button>
             <button disabled={busy} onClick={() => act(() => httpUpdateProductFeed(agentId, feed.id, { enabled: !feed.enabled }))} className="text-gray-700 hover:underline disabled:opacity-40">
               {feed.enabled ? t('agentProducts.pause') : t('agentProducts.resume')}
@@ -449,7 +470,7 @@ const FeedCard: React.FC<{ agentId: string; feed: ProductFeed; isDisabled?: bool
             </div>
           </label>
         )}
-        {!isDisabled && (
+        {!isDisabled && feed.kind === 'woocommerce' && (
           <label className="flex items-center gap-2">
             <span>{t('agentProducts.changesEvery')}</span>
             <div className="w-40">
@@ -518,11 +539,11 @@ const ChangeKeyForm: React.FC<{ agentId: string; feed: ProductFeed; onDone: () =
   };
   return (
     <form onSubmit={submit} className="border-t pt-2 space-y-2">
-      <input className={inputClass} value={url} onChange={(e) => setUrl(e.target.value)} aria-label={t('agentProducts.storeUrl')} disabled={busy} />
-      <div className="grid gap-2 sm:grid-cols-2">
+      <input className={inputClass} value={url} onChange={(e) => setUrl(e.target.value)} aria-label={t(feed.kind === 'google-merchant' ? 'agentProducts.feedUrl' : 'agentProducts.storeUrl')} disabled={busy} />
+      {feed.kind === 'woocommerce' && <div className="grid gap-2 sm:grid-cols-2">
         <input className={classNames(inputClass, 'font-mono')} value={consumerKey} onChange={(e) => setConsumerKey(e.target.value)} placeholder={t('agentProducts.consumerKey')} autoComplete="off" disabled={busy} />
         <input className={classNames(inputClass, 'font-mono')} type="password" value={consumerSecret} onChange={(e) => setConsumerSecret(e.target.value)} placeholder={t('agentProducts.consumerSecret')} autoComplete="new-password" disabled={busy} />
-      </div>
+      </div>}
       {error && <div className="text-xs text-red-700" role="alert">{error}</div>}
       <div className="flex gap-2">
         <button type="submit" disabled={busy} className="rounded bg-brand-500 hover:bg-brand-600 text-white px-3 py-1 text-sm disabled:opacity-50">
