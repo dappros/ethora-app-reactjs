@@ -68,8 +68,9 @@ async function fakeBackend(page: Page, opts: { owner?: string; apiImport?: boole
       }
       if (pathname === `${base}/product-feeds` && method === 'POST') {
         const b = body as { consumerSecret: string; url: string; refreshHours: number; incrementalMinutes?: number };
-        if (b.consumerSecret !== GOOD_SECRET) return json(route, { error: 'The store refused the API key.', code: 'STORE_AUTH' }, 422);
-        const feed: Feed = { id: 'f1', kind: 'woocommerce', url: 'https://shop.example', keyHint: '…abcd', currency: '', enabled: true, refreshHours: b.refreshHours, incrementalMinutes: b.incrementalMinutes ?? 15, nextIncrementalAt: null, syncedThrough: null, lastIncremental: null, source: 'feed-f1', status: 'pending', running: true, nextRunAt: null, lastRunAt: null, lastSuccessAt: null, lastError: '', lastErrorCode: '', lastRun: null };
+        const isFeed = (body as { kind: string }).kind === 'google-merchant';
+        if (!isFeed && b.consumerSecret !== GOOD_SECRET) return json(route, { error: 'The store refused the API key.', code: 'STORE_AUTH' }, 422);
+        const feed: Feed = { id: 'f1', kind: isFeed ? 'google-merchant' : 'woocommerce', url: 'https://shop.example', keyHint: isFeed ? '' : '…abcd', currency: '', enabled: true, refreshHours: b.refreshHours, incrementalMinutes: isFeed ? 0 : b.incrementalMinutes ?? 15, nextIncrementalAt: null, syncedThrough: null, lastIncremental: null, source: 'feed-f1', status: 'pending', running: true, nextRunAt: null, lastRunAt: null, lastSuccessAt: null, lastError: '', lastErrorCode: '', lastRun: null };
         feeds = [feed];
         runPolls = 1;
         return json(route, { ok: true, feed, check: { products: 3, currency: 'UAH' } }, 201);
@@ -163,6 +164,19 @@ test.describe('Agent Settings > Products', () => {
     await expect(list.locator('tbody tr', { hasText: 'Beko' })).toContainText('Out of stock');
     await expect(list.locator('tbody tr', { hasText: 'Samsung' })).toContainText('17,999');
     await expect(list.locator('tbody tr', { hasText: 'LG GA-B509' })).toHaveCount(0);
+  });
+
+  test('connecting a Google Merchant feed asks for the address only', async ({ page }) => {
+    const { calls } = await fakeBackend(page);
+    await openProducts(page);
+    await page.getByTestId('store-kind').selectOption('google-merchant');
+    await expect(page.getByLabel('Consumer key')).toHaveCount(0);
+    await page.getByLabel('Feed address').fill('https://shop.example/feeds/google-merchant.xml');
+    await page.getByRole('button', { name: 'Connect', exact: true }).click();
+    await expect(page.getByTestId('product-feed')).toContainText('Google Merchant feed');
+    await expect(page.getByTestId('product-feed')).not.toContainText('Check for changes');
+    const post = calls.find((c) => c.method === 'POST' && c.path.endsWith('/product-feeds'));
+    expect(post?.body).toEqual({ kind: 'google-merchant', url: 'https://shop.example/feeds/google-merchant.xml', refreshHours: 24 });
   });
 
   test('search, removed products, refresh and disconnect', async ({ page }) => {

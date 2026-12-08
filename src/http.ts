@@ -1456,9 +1456,11 @@ export type ProductCatalogSource = {
   lastError: string;
 };
 
+export type ProductFeedKind = 'woocommerce' | 'google-merchant';
+
 export type ProductFeed = {
   id: string;
-  kind: 'woocommerce';
+  kind: ProductFeedKind;
   url: string;
   keyHint: string;
   currency: string;
@@ -1501,7 +1503,7 @@ export function httpListProductFeeds(idOrAddress: string) {
 
 export function httpCreateProductFeed(
   idOrAddress: string,
-  body: { kind: 'woocommerce'; url: string; consumerKey: string; consumerSecret: string; refreshHours?: number; incrementalMinutes?: number },
+  body: { kind: ProductFeedKind; url: string; consumerKey?: string; consumerSecret?: string; refreshHours?: number; incrementalMinutes?: number },
 ) {
   return httpV2.post<{ ok: boolean; feed: ProductFeed; check: { products: number; currency: string } }>(`${agentPath(idOrAddress)}/product-feeds`, body);
 }
