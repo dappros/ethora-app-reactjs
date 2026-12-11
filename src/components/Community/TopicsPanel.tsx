@@ -5,7 +5,7 @@ import { useTranslation } from '../../i18n/useTranslation';
 import { apiError } from '../../utils/apiError';
 import { field, labelClass, primary, secondary } from './ReviewQueue';
 
-type ForumDraft = { number: number | null; title: string; description: string; parentNumber: number | null; pinnedRoom: string | null };
+type ForumDraft = { number: number | null; title: string; description: string; parentNumber: number | null; pinnedRoom: string | null; teamOnly: boolean };
 
 export function TopicsPanel({ appId, url }: { appId: string; url: string | null }) {
   const { t } = useTranslation();
@@ -40,7 +40,7 @@ export function TopicsPanel({ appId, url }: { appId: string; url: string | null 
   const saveForum = () =>
     act(async () => {
       if (!draft) return;
-      const body = { title: draft.title, description: draft.description, parentNumber: draft.parentNumber, pinnedRoom: draft.pinnedRoom };
+      const body = { title: draft.title, description: draft.description, parentNumber: draft.parentNumber, pinnedRoom: draft.pinnedRoom, teamOnly: draft.teamOnly };
       if (draft.number === null) await communityApi.addForum(appId, { ...body, order: (forums?.length || 0) + 1 });
       else await communityApi.saveForum(appId, draft.number, body);
       setDraft(null);
@@ -60,7 +60,7 @@ export function TopicsPanel({ appId, url }: { appId: string; url: string | null 
               <span className="min-w-0 flex-1">
                 <span className="font-semibold">{f.title}</span> <span className="text-sm text-gray-500">{t('community.forums.topics').replace('{n}', String(f.topics))}</span>
               </span>
-              <button type="button" className={secondary} onClick={() => setDraft({ number: f.number, title: f.title, description: f.description, parentNumber: f.parentNumber, pinnedRoom: f.pinnedRoom })}>{t('community.review.edit')}</button>
+              <button type="button" className={secondary} onClick={() => setDraft({ number: f.number, title: f.title, description: f.description, parentNumber: f.parentNumber, pinnedRoom: f.pinnedRoom, teamOnly: Boolean(f.teamOnly) })}>{t('community.review.edit')}</button>
               {f.topics === 0 && !forums.some((x) => x.parentNumber === f.number) && (
                 <button type="button" className={secondary} onClick={() => act(() => communityApi.deleteForum(appId, f.number))}>{t('community.forums.delete')}</button>
               )}
@@ -85,13 +85,17 @@ export function TopicsPanel({ appId, url }: { appId: string; url: string | null 
                 {choices?.rooms.map((r) => <option key={r.name} value={r.name}>{r.title}</option>)}
               </select>
             </label>
+            <label className="flex items-center gap-2 text-sm">
+              <input type="checkbox" className="h-4 w-4" checked={draft.teamOnly} onChange={(e) => setDraft({ ...draft, teamOnly: e.target.checked })} />
+              {t('community.forums.teamOnly')}
+            </label>
             <div className="flex gap-2">
               <button type="submit" className={primary}>{t('community.save')}</button>
               <button type="button" className={secondary} onClick={() => setDraft(null)}>{t('community.cancel')}</button>
             </div>
           </form>
         ) : (
-          <button type="button" className={`${secondary} mt-3`} onClick={() => setDraft({ number: null, title: '', description: '', parentNumber: null, pinnedRoom: null })}>{t('community.forums.add')}</button>
+          <button type="button" className={`${secondary} mt-3`} onClick={() => setDraft({ number: null, title: '', description: '', parentNumber: null, pinnedRoom: null, teamOnly: false })}>{t('community.forums.add')}</button>
         )}
       </section>
 

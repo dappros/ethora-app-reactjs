@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
-import { CommunityChoices, CommunitySettings, FeedWeights, HarvestMode, communityApi } from '../../communityApi';
+import { CommunityChoices, CommunitySettings, CommunityTheme, FeedWeights, HarvestMode, communityApi } from '../../communityApi';
 import { useTranslation } from '../../i18n/useTranslation';
 import { apiError } from '../../utils/apiError';
 import { field, labelClass, primary } from './ReviewQueue';
 
 const WEIGHTS: (keyof FeedWeights)[] = ['member', 'subject', 'recency', 'popularity'];
+const COLORS: ('primary' | 'accent' | 'headerBg' | 'headerInk')[] = ['primary', 'accent', 'headerBg', 'headerInk'];
 const MODES: HarvestMode[] = ['off', 'review', 'auto'];
 
 function Check({ label, checked, onChange }: { label: string; checked: boolean; onChange: (v: boolean) => void }) {
@@ -49,8 +50,8 @@ export function CommunitySettingsForm({ appId, settings, onSaved }: { appId: str
   const save = async () => {
     setSaving(true);
     try {
-      const { enabled, title, intro, publicChats, assistantChats, sourceRooms, answerAgentId, answerDelaySec, transcriptsIndexed, pagesIndexed, feedWeights, showHarvestAuthors } = s;
-      onSaved(await communityApi.saveSettings(appId, { enabled, title, intro, publicChats, assistantChats, sourceRooms, answerAgentId, answerDelaySec, transcriptsIndexed, pagesIndexed, feedWeights, showHarvestAuthors }));
+      const { enabled, title, intro, publicChats, assistantChats, sourceRooms, answerAgentId, answerDelaySec, transcriptsIndexed, pagesIndexed, feedWeights, showHarvestAuthors, theme, teamName, baseUrl } = s;
+      onSaved(await communityApi.saveSettings(appId, { enabled, title, intro, publicChats, assistantChats, sourceRooms, answerAgentId, answerDelaySec, transcriptsIndexed, pagesIndexed, feedWeights, showHarvestAuthors, theme, teamName, baseUrl }));
       toast.success(t('community.saved'));
     } catch (e) {
       toast.error(apiError(e).message);
@@ -59,6 +60,7 @@ export function CommunitySettingsForm({ appId, settings, onSaved }: { appId: str
     }
   };
 
+  const setTheme = (patch: Partial<CommunityTheme>) => set({ theme: { ...s.theme, ...patch } });
   const agent = choices?.agents.find((a) => a.id === s.answerAgentId);
 
   return (
@@ -72,6 +74,49 @@ export function CommunitySettingsForm({ appId, settings, onSaved }: { appId: str
         <span className={labelClass}>{t('community.set.intro')}</span>
         <textarea className={field} rows={2} maxLength={600} value={s.intro} onChange={(e) => set({ intro: e.target.value })} />
       </label>
+
+      <label>
+        <span className={labelClass}>{t('community.set.address')}</span>
+        <input className={field} type="url" placeholder="https://" value={s.baseUrl} onChange={(e) => set({ baseUrl: e.target.value.trim() })} />
+      </label>
+
+      <fieldset data-testid="community-theme">
+        <legend className={labelClass}>{t('community.set.theme')}</legend>
+        <p className="mb-3 text-sm text-gray-600">{t('community.set.theme.hint')}</p>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {COLORS.map((k) => (
+            <label key={k}>
+              <span className="mb-1 block text-sm">{t(`community.set.theme.${k}`)}</span>
+              <span className="flex gap-2">
+                <input type="color" aria-label={t(`community.set.theme.${k}`)} className="h-[38px] w-12 shrink-0 cursor-pointer rounded-xl border border-gray-300 bg-white p-1" value={/^#[0-9a-f]{6}$/i.test(s.theme[k]) ? s.theme[k] : '#ffffff'} onChange={(e) => setTheme({ [k]: e.target.value })} />
+                <input className={field} pattern="#[0-9a-fA-F]{6}" placeholder="#" maxLength={7} value={s.theme[k]} onChange={(e) => setTheme({ [k]: e.target.value.trim() })} />
+              </span>
+            </label>
+          ))}
+          <label>
+            <span className="mb-1 block text-sm">{t('community.set.theme.wordmark')}</span>
+            <input className={field} maxLength={60} value={s.theme.wordmark} onChange={(e) => setTheme({ wordmark: e.target.value })} />
+          </label>
+          <label>
+            <span className="mb-1 block text-sm">{t('community.set.theme.scheme')}</span>
+            <select className={field} value={s.theme.scheme} onChange={(e) => setTheme({ scheme: e.target.value as CommunityTheme['scheme'] })}>
+              {(['auto', 'light', 'dark'] as const).map((x) => <option key={x} value={x}>{t(`community.set.theme.scheme.${x}`)}</option>)}
+            </select>
+          </label>
+          <label>
+            <span className="mb-1 block text-sm">{t('community.set.theme.logo')}</span>
+            <input className={field} type="url" placeholder="https://" value={s.theme.logo} onChange={(e) => setTheme({ logo: e.target.value.trim() })} />
+          </label>
+          <label>
+            <span className="mb-1 block text-sm">{t('community.set.theme.favicon')}</span>
+            <input className={field} type="url" placeholder="https://" value={s.theme.favicon} onChange={(e) => setTheme({ favicon: e.target.value.trim() })} />
+          </label>
+        </div>
+        <label className="mt-4 block">
+          <span className="mb-1 block text-sm">{t('community.set.theme.footer')}</span>
+          <input className={field} maxLength={300} value={s.theme.footer} onChange={(e) => setTheme({ footer: e.target.value })} />
+        </label>
+      </fieldset>
 
       <Mode name="publicChats" legend={t('community.set.public')} hint={t('community.set.public.hint')} value={s.publicChats} onChange={(publicChats) => set({ publicChats })} />
       <fieldset>
@@ -104,6 +149,10 @@ export function CommunitySettingsForm({ appId, settings, onSaved }: { appId: str
         }}
       />
 
+      <label className="sm:max-w-[360px]">
+        <span className={labelClass}>{t('community.set.team.name')}</span>
+        <input className={field} maxLength={40} placeholder="Team" value={s.teamName} onChange={(e) => set({ teamName: e.target.value })} />
+      </label>
       <div className="grid gap-4 sm:grid-cols-2">
         <label>
           <span className={labelClass}>{t('community.set.agent')}</span>

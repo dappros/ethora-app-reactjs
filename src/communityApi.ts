@@ -10,6 +10,44 @@ export interface FeedWeights {
   popularity: number;
 }
 
+export interface CommunityTheme {
+  primary: string;
+  accent: string;
+  headerBg: string;
+  headerInk: string;
+  logo: string;
+  wordmark: string;
+  favicon: string;
+  footer: string;
+  scheme: 'auto' | 'light' | 'dark';
+}
+
+export interface StaffMember {
+  id: string;
+  name: string;
+  email: string;
+}
+
+export interface InsightTopic {
+  number: number;
+  slug: string;
+  title: string;
+  forum: string;
+  asked: number;
+  replies: number;
+  views: number;
+  week: number;
+}
+
+export interface CommunityInsights {
+  totals: { topics: number; questions: number; replies: number; views: number };
+  answered: Record<'team' | 'member' | 'ai' | 'none', number>;
+  mostAsked: InsightTopic[];
+  unanswered: InsightTopic[];
+  active: InsightTopic[];
+  perForum: { forum: string; topics: number; replies: number; views: number; week: number; unanswered: number }[];
+}
+
 export interface CommunitySettings {
   enabled: boolean;
   title: string;
@@ -23,6 +61,9 @@ export interface CommunitySettings {
   pagesIndexed: boolean;
   feedWeights: FeedWeights;
   showHarvestAuthors: boolean;
+  theme: CommunityTheme;
+  teamName: string;
+  baseUrl: string;
   url: string | null;
 }
 
@@ -33,6 +74,7 @@ export interface CommunityForum {
   description: string;
   parentNumber: number | null;
   pinnedRoom: string | null;
+  teamOnly?: boolean;
   order: number;
   topics: number;
 }
@@ -115,6 +157,10 @@ export const communityApi = {
   reject: (appId: string, id: string) => httpV2.post(`${base(appId)}/candidates/${id}/reject`),
   merge: (appId: string, id: string, topic: number) => httpV2.post(`${base(appId)}/candidates/${id}/merge`, { topic }),
   run: (appId: string) => httpV2.post(`${base(appId)}/harvest/run`),
+  insights: (appId: string) => unwrap(httpV2.get<R<CommunityInsights>>(`${base(appId)}/insights`)),
+  staff: (appId: string) => unwrap(httpV2.get<R<StaffMember[]>>(`${base(appId)}/staff`)),
+  addStaff: (appId: string, email: string) => unwrap(httpV2.post<R<StaffMember[]>>(`${base(appId)}/staff`, { email })),
+  removeStaff: (appId: string, id: string) => unwrap(httpV2.delete<R<StaffMember[]>>(`${base(appId)}/staff/${id}`)),
   runs: (appId: string) => unwrap(httpV2.get<R<CommunityRun[]>>(`${base(appId)}/runs`)),
 
   // Whether the App of this session has a community, and where.

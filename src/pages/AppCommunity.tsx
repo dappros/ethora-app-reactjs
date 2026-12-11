@@ -5,12 +5,14 @@ import { useParams, useSearchParams } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import { CommunityRun, CommunitySettings, communityApi } from '../communityApi';
 import { CommunitySettingsForm } from '../components/Community/CommunitySettingsForm';
+import { InsightsPanel } from '../components/Community/InsightsPanel';
 import { ReviewQueue, primary, secondary } from '../components/Community/ReviewQueue';
+import { StaffPanel } from '../components/Community/StaffPanel';
 import { TopicsPanel } from '../components/Community/TopicsPanel';
 import { useTranslation } from '../i18n/useTranslation';
 import { apiError } from '../utils/apiError';
 
-const TABS = ['review', 'topics', 'settings'] as const;
+const TABS = ['review', 'topics', 'insights', 'settings'] as const;
 const POLL_MS = 3000;
 
 export default function AppCommunity() {
@@ -132,7 +134,13 @@ export default function AppCommunity() {
             </>
           )}
           {tab === 'topics' && <TopicsPanel appId={appId} url={settings.url} />}
-          {tab === 'settings' && <CommunitySettingsForm key={appId} appId={appId} settings={settings} onSaved={setSettings} />}
+          {tab === 'insights' && <InsightsPanel appId={appId} url={settings.url} />}
+          {tab === 'settings' && (
+            <div className="grid gap-8">
+              <CommunitySettingsForm key={appId} appId={appId} settings={settings} onSaved={setSettings} />
+              <StaffPanel appId={appId} />
+            </div>
+          )}
         </>
       )}
     </div>
