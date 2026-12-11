@@ -35,8 +35,6 @@ interface ChatComponentProps {
   // signed in (the /call/:slug route, pages/CallJoin.tsx).
   scheduledCallSlug?: string;
   roomJID?: string;
-  // Only `roomJID`, without the room list.
-  singleRoom?: boolean;
 }
 
 // Build a user-readable summary of an axios error from /v2/apps/:id/owner-session.
@@ -93,7 +91,6 @@ const MemoizedChat = React.memo(function ChatComponent({
   ownerSession,
   scheduledCallSlug,
   roomJID,
-  singleRoom,
 }: ChatComponentProps) {
   // The override path packs the target app's appToken + a freshly-minted
   // owner JWT and a refreshFunction that re-mints it on expiry. We DON'T
@@ -204,14 +201,9 @@ const MemoizedChat = React.memo(function ChatComponent({
     [chatConfig, serverConfig, refreshServerConfig]
   );
 
-  const singleRoomConfig = useMemo(
-    () => (singleRoom ? { ...finalConfig, disableRooms: true, defaultRooms: [], disableNewChatButton: true, pushNotifications: { ...finalConfig.pushNotifications, permissionBanner: { enabled: false } } } : null),
-    [singleRoom, finalConfig]
-  );
-
   if (appIdForConfig && serverConfig === null) return null;
 
-  return <Chat config={singleRoomConfig || finalConfig} roomJID={roomJID} {...callProps} />;
+  return <Chat config={finalConfig} roomJID={roomJID} {...callProps} />;
 });
 
 // Header App-switcher (Option A). For tenant admins with at least one
@@ -288,13 +280,6 @@ function ChatAppSwitcher({
       )}
     </div>
   );
-}
-
-// One room of the signed-in member's own App and nothing around it.
-export function SingleRoomChat({ roomJID }: { roomJID: string }) {
-  const config = useAppStore((s) => s.currentApp);
-  const currentUser = useAppStore((s) => s.currentUser);
-  return <MemoizedChat config={config} currentUser={currentUser} ownerSession={null} roomJID={roomJID} singleRoom />;
 }
 
 interface ChatPageProps {

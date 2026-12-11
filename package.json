@@ -10,7 +10,7 @@
   "scripts": {
     "dev": "vite",
     "prebuild": "node scripts/copy-widget.mjs",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && vite build -c vite.community.config.ts",
     "typecheck": "tsc -b --noEmit",
     "lint": "eslint .",
     "preview": "vite preview",

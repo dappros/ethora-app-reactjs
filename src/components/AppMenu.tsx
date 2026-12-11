@@ -99,10 +99,17 @@ export function AppMenu() {
         </div>
         {community && (
           <div className={ITEM_WRAP_CLASS}>
-            <NavLink to={community} className={ITEM_CLASS}>
-              <IconCommunity />
-              <div className={LABEL_CLASS}>{t('nav.community')}</div>
-            </NavLink>
+            {community.kind === 'public' ? (
+              <a href={community.to} className={ITEM_CLASS}>
+                <IconCommunity />
+                <div className={LABEL_CLASS}>{t('nav.community')}</div>
+              </a>
+            ) : (
+              <NavLink to={community.to} className={ITEM_CLASS}>
+                <IconCommunity />
+                <div className={LABEL_CLASS}>{t('nav.community')}</div>
+              </NavLink>
+            )}
           </div>
         )}
         {isAdmin && isBaseApp && !agentsOff && (

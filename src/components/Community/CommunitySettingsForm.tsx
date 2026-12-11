@@ -49,8 +49,8 @@ export function CommunitySettingsForm({ appId, settings, onSaved }: { appId: str
   const save = async () => {
     setSaving(true);
     try {
-      const { enabled, title, intro, publicChats, assistantChats, sourceRooms, answerAgentId, answerDelaySec, transcriptsIndexed, pagesIndexed, feedWeights } = s;
-      onSaved(await communityApi.saveSettings(appId, { enabled, title, intro, publicChats, assistantChats, sourceRooms, answerAgentId, answerDelaySec, transcriptsIndexed, pagesIndexed, feedWeights }));
+      const { enabled, title, intro, publicChats, assistantChats, sourceRooms, answerAgentId, answerDelaySec, transcriptsIndexed, pagesIndexed, feedWeights, showHarvestAuthors } = s;
+      onSaved(await communityApi.saveSettings(appId, { enabled, title, intro, publicChats, assistantChats, sourceRooms, answerAgentId, answerDelaySec, transcriptsIndexed, pagesIndexed, feedWeights, showHarvestAuthors }));
       toast.success(t('community.saved'));
     } catch (e) {
       toast.error(apiError(e).message);
@@ -78,6 +78,10 @@ export function CommunitySettingsForm({ appId, settings, onSaved }: { appId: str
         <legend className={labelClass}>{t('community.set.rooms')}</legend>
         <p className="mb-2 text-sm text-gray-600">{t('community.set.roomsNever')}</p>
         {choices && !choices.rooms.length && <p className="text-sm">{t('community.set.noRooms')}</p>}
+        <div className="mb-3">
+          <Check label={t('community.set.showAuthors')} checked={s.showHarvestAuthors} onChange={(showHarvestAuthors) => set({ showHarvestAuthors })} />
+          <p className="mt-1 text-sm text-gray-600">{t('community.set.showAuthors.hint')}</p>
+        </div>
         <div className="grid max-h-56 gap-2 overflow-y-auto">
           {choices?.rooms.map((r) => (
             <Check
