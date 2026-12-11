@@ -25,7 +25,7 @@ const TRY_PATH = /^\/try(\/[A-Za-z0-9.-]{1,253})?\/?$/;
 const CHAT_LINK_PATH = /^\/app\/chat\/?\?(?:[^#\s]*&)?(?:chatId|qrChatId)=[A-Za-z0-9_.@-]{3,300}(?:&[^#\s]*)?$/;
 
 // The community's member screens, which its public pages link to.
-const COMMUNITY_PATH = /^\/app\/community\/(?:new|(?:topic|room)\/\d{1,9})\/?(?:\?[^#\s]*)?$/;
+const COMMUNITY_PATH = /^\/app\/community(?:\/(?:new|(?:topic|room)\/\d{1,9}))?\/?(?:\?[^#\s]*)?$/;
 
 /** True when `path` is one this module is willing to park and return to. */
 export function isReturnablePath(path: unknown): path is string {

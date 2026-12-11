@@ -3,14 +3,12 @@ import { useLocation } from 'react-router-dom';
 import { communityApi } from '../communityApi';
 import { useAppStore } from '../store/useAppStore';
 
-type CommunityLink = { kind: 'public' | 'admin'; to: string };
-
 const LAST_KEY = 'communityApp-538';
 const APP_COMMUNITY = /^\/app\/admin\/apps\/([0-9a-f]{24})\/community\/?$/;
 
-// The sidebar's Community item. For a member of an App with a community, its
-// public pages; for an admin, the Community tab they last had open.
-export function useCommunityLink(): CommunityLink | null {
+// The sidebar's Community item. For a member of an App with a community, the
+// feed; for an admin, the Community tab they last had open.
+export function useCommunityLink(): string | null {
   const { pathname } = useLocation();
   const userAppId = useAppStore((s) => s.currentUser?.appId);
   const [isMember, setIsMember] = useState(false);
@@ -45,7 +43,7 @@ export function useCommunityLink(): CommunityLink | null {
     }
   }, [pathname]);
 
-  if (isMember) return { kind: 'public', to: '/community/' };
-  if (lastApp) return { kind: 'admin', to: `/app/admin/apps/${lastApp}/community` };
+  if (isMember) return '/app/community';
+  if (lastApp) return `/app/admin/apps/${lastApp}/community`;
   return null;
 }

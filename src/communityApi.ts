@@ -3,6 +3,36 @@ import { httpV2 } from './http';
 
 export type HarvestMode = 'off' | 'review' | 'auto';
 
+export interface FeedWeights {
+  member: number;
+  subject: number;
+  recency: number;
+  popularity: number;
+}
+
+export interface FeedItem {
+  number: number;
+  title: string;
+  path: string;
+  forum: string;
+  tags: string[];
+  text: string;
+  answered: boolean;
+  replies: number;
+  views: number;
+  askedCount: number;
+  unanswered: boolean;
+  lastActivityAt: string;
+  reason: { kind: string; text?: string; count?: number };
+}
+
+export interface CommunityFeedResult {
+  title: string;
+  personal: boolean;
+  hasHistory: boolean;
+  items: FeedItem[];
+}
+
 export interface CommunitySettings {
   enabled: boolean;
   title: string;
@@ -14,6 +44,7 @@ export interface CommunitySettings {
   answerDelaySec: number;
   transcriptsIndexed: boolean;
   pagesIndexed: boolean;
+  feedWeights: FeedWeights;
   url: string | null;
 }
 
@@ -110,6 +141,8 @@ export const communityApi = {
 
   // Members of the App the session belongs to.
   memberForums: () => unwrap(httpV2.get<R<{ enabled: boolean; title?: string; forums: { number: number; title: string; parentNumber: number | null }[] }>>('/community/forums')),
+  feed: () => unwrap(httpV2.get<R<CommunityFeedResult>>('/community/feed')),
+  setPersonalFeed: (personal: boolean) => unwrap(httpV2.put<R<{ personal: boolean }>>('/community/feed', { personal })),
   createTopic: (body: { title: string; body: string; forumNumber: number }) => unwrap(httpV2.post<R<{ number: number; path: string; room: string }>>('/community/topics', body)),
   joinTopic: (n: number) => unwrap(httpV2.post<R<{ number: number; title: string; path: string; room: string }>>(`/community/topics/${n}/join`)),
 };

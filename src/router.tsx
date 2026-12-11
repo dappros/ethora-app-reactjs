@@ -40,6 +40,7 @@ const AppUsers = lazy(() => import('./pages/AppUsers'));
 const AppModeration = lazy(() => import('./pages/AppModeration'));
 const AppCommunity = lazy(() => import('./pages/AppCommunity'));
 const CommunityNewTopic = lazy(() => import('./pages/Community/CommunityNewTopic'));
+const CommunityFeed = lazy(() => import('./pages/Community/CommunityFeed'));
 const CommunityRoom = lazy(() => import('./pages/Community/CommunityRoom'));
 const CommunityTopicRedirect = lazy(() =>
   import('./pages/Community/CommunityRoom').then((m) => ({ default: m.CommunityTopicRedirect }))
@@ -283,6 +284,7 @@ export const router = createBrowserRouter(
                     },
                   ],
                 },
+                { path: 'community', Component: CommunityFeed },
                 { path: 'community/new', Component: CommunityNewTopic },
                 { path: 'community/topic/:number', Component: CommunityTopicRedirect },
                 { path: 'community/room/:number', Component: CommunityRoom },

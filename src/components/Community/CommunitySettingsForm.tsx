@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
-import { CommunityChoices, CommunitySettings, HarvestMode, communityApi } from '../../communityApi';
+import { CommunityChoices, CommunitySettings, FeedWeights, HarvestMode, communityApi } from '../../communityApi';
 import { useTranslation } from '../../i18n/useTranslation';
 import { apiError } from '../../utils/apiError';
 import { field, labelClass, primary } from './ReviewQueue';
 
+const WEIGHTS: (keyof FeedWeights)[] = ['member', 'subject', 'recency', 'popularity'];
 const MODES: HarvestMode[] = ['off', 'review', 'auto'];
 
 function Check({ label, checked, onChange }: { label: string; checked: boolean; onChange: (v: boolean) => void }) {
@@ -48,8 +49,8 @@ export function CommunitySettingsForm({ appId, settings, onSaved }: { appId: str
   const save = async () => {
     setSaving(true);
     try {
-      const { enabled, title, intro, publicChats, assistantChats, sourceRooms, answerAgentId, answerDelaySec, transcriptsIndexed, pagesIndexed } = s;
-      onSaved(await communityApi.saveSettings(appId, { enabled, title, intro, publicChats, assistantChats, sourceRooms, answerAgentId, answerDelaySec, transcriptsIndexed, pagesIndexed }));
+      const { enabled, title, intro, publicChats, assistantChats, sourceRooms, answerAgentId, answerDelaySec, transcriptsIndexed, pagesIndexed, feedWeights } = s;
+      onSaved(await communityApi.saveSettings(appId, { enabled, title, intro, publicChats, assistantChats, sourceRooms, answerAgentId, answerDelaySec, transcriptsIndexed, pagesIndexed, feedWeights }));
       toast.success(t('community.saved'));
     } catch (e) {
       toast.error(apiError(e).message);
@@ -115,6 +116,19 @@ export function CommunitySettingsForm({ appId, settings, onSaved }: { appId: str
           <input className={field} type="number" min={5} max={86400} value={s.answerDelaySec} onChange={(e) => set({ answerDelaySec: Number(e.target.value) })} />
         </label>
       </div>
+      <fieldset>
+        <legend className={labelClass}>{t('community.set.feed')}</legend>
+        <p className="mb-2 text-sm text-gray-600">{t('community.set.feed.hint')}</p>
+        <div className="grid gap-2">
+          {WEIGHTS.map((w) => (
+            <label key={w} className="grid grid-cols-[minmax(0,1fr)_140px_2.5rem] items-center gap-3 text-sm">
+              {t(`community.set.feed.${w}`)}
+              <input type="range" min={0} max={3} step={0.5} value={s.feedWeights[w]} onChange={(e) => set({ feedWeights: { ...s.feedWeights, [w]: Number(e.target.value) } })} />
+              <span aria-hidden="true" className="text-right tabular-nums">{s.feedWeights[w]}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
       <Check label={t('community.set.pagesIndexed')} checked={s.pagesIndexed} onChange={(pagesIndexed) => set({ pagesIndexed })} />
       <Check label={t('community.set.transcripts')} checked={s.transcriptsIndexed} onChange={(transcriptsIndexed) => set({ transcriptsIndexed })} />
       <div>
