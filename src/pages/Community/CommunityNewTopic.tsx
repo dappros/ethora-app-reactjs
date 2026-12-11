@@ -24,8 +24,8 @@ export default function CommunityNewTopic() {
     clearReturnPath();
     communityApi
       .memberForums()
-      .then((r) => setForums(r.forums))
-      .catch((e) => setError(apiError(e).code === 'COMMUNITY_OFF' ? t('community.none') : apiError(e).message));
+      .then((r) => (r.enabled ? setForums(r.forums) : setError(t('community.none'))))
+      .catch((e) => setError(apiError(e).message));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

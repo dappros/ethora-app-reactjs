@@ -27,7 +27,7 @@ export function useCommunityLink(): CommunityLink | null {
     let cancelled = false;
     communityApi
       .memberForums()
-      .then(() => !cancelled && setIsMember(true))
+      .then((r) => !cancelled && setIsMember(r.enabled))
       .catch(() => !cancelled && setIsMember(false));
     return () => {
       cancelled = true;

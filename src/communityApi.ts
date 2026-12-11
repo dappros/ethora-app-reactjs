@@ -109,7 +109,7 @@ export const communityApi = {
   runs: (appId: string) => unwrap(httpV2.get<R<CommunityRun[]>>(`${base(appId)}/runs`)),
 
   // Members of the App the session belongs to.
-  memberForums: () => unwrap(httpV2.get<R<{ title: string; forums: { number: number; title: string; parentNumber: number | null }[] }>>('/community/forums')),
+  memberForums: () => unwrap(httpV2.get<R<{ enabled: boolean; title?: string; forums: { number: number; title: string; parentNumber: number | null }[] }>>('/community/forums')),
   createTopic: (body: { title: string; body: string; forumNumber: number }) => unwrap(httpV2.post<R<{ number: number; path: string; room: string }>>('/community/topics', body)),
   joinTopic: (n: number) => unwrap(httpV2.post<R<{ number: number; title: string; path: string; room: string }>>(`/community/topics/${n}/join`)),
 };
