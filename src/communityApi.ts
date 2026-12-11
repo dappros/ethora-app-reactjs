@@ -137,6 +137,53 @@ export interface CandidateMessage {
   at: string;
 }
 
+export type SurveyKind = 'single' | 'multiple' | 'rating' | 'text';
+
+export interface Survey {
+  number: number;
+  title: string;
+  intro: string;
+  anonymous: boolean;
+  forumNumber: number | null;
+  opensAt: string | null;
+  closesAt: string | null;
+  path: string;
+  questions: { id: string; kind: SurveyKind; text: string; required: boolean; options: { id: string; text: string }[] }[];
+  status: 'draft' | 'published' | 'closed';
+  state: 'draft' | 'scheduled' | 'open' | 'closed';
+  answers: number;
+}
+
+export interface SurveyBody {
+  title: string;
+  intro: string;
+  opensAt: string | null;
+  closesAt: string | null;
+  // Not once it is published.
+  anonymous?: boolean;
+  forumNumber?: number | null;
+  questions?: { kind: SurveyKind; text: string; required: boolean; options: string[] }[];
+}
+
+// Shares and the participation are in percent.
+export interface SurveyResults {
+  answers: number;
+  members: number;
+  participation: number | null;
+  // Too few answers to an anonymous survey: only their number is shown.
+  hidden: boolean;
+  questions: {
+    id: string;
+    kind: SurveyKind;
+    text: string;
+    answered: number;
+    options?: { id: string; text: string; count: number; share: number }[];
+    average?: number | null;
+    values?: { value: number; count: number; share: number }[];
+    texts?: { text: string; by?: string }[];
+  }[];
+}
+
 type R<T> = { result: T };
 const base = (appId: string) => `/apps/${encodeURIComponent(appId)}/community`;
 const unwrap = <T>(p: Promise<{ data: R<T> }>): Promise<T> => p.then((r) => r.data.result);
@@ -162,6 +209,14 @@ export const communityApi = {
   staff: (appId: string) => unwrap(httpV2.get<R<StaffMember[]>>(`${base(appId)}/staff`)),
   addStaff: (appId: string, email: string) => unwrap(httpV2.post<R<StaffMember[]>>(`${base(appId)}/staff`, { email })),
   removeStaff: (appId: string, id: string) => unwrap(httpV2.delete<R<StaffMember[]>>(`${base(appId)}/staff/${id}`)),
+  surveys: (appId: string) => unwrap(httpV2.get<R<Survey[]>>(`${base(appId)}/surveys`)),
+  addSurvey: (appId: string, body: SurveyBody) => unwrap(httpV2.post<R<Survey>>(`${base(appId)}/surveys`, body)),
+  saveSurvey: (appId: string, n: number, body: SurveyBody) => unwrap(httpV2.patch<R<Survey>>(`${base(appId)}/surveys/${n}`, body)),
+  publishSurvey: (appId: string, n: number) => unwrap(httpV2.post<R<Survey>>(`${base(appId)}/surveys/${n}/publish`)),
+  closeSurvey: (appId: string, n: number) => unwrap(httpV2.post<R<Survey>>(`${base(appId)}/surveys/${n}/close`)),
+  deleteSurvey: (appId: string, n: number) => httpV2.delete(`${base(appId)}/surveys/${n}`),
+  surveyResults: (appId: string, n: number) => unwrap(httpV2.get<R<SurveyResults>>(`${base(appId)}/surveys/${n}/results`)),
+  surveyCsv: (appId: string, n: number) => httpV2.get<Blob>(`${base(appId)}/surveys/${n}/results.csv`, { responseType: 'blob' }).then((r) => r.data),
   runs: (appId: string) => unwrap(httpV2.get<R<CommunityRun[]>>(`${base(appId)}/runs`)),
 
   // Whether the App of this session has a community, and where.

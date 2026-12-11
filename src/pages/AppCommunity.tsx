@@ -8,11 +8,12 @@ import { CommunitySettingsForm } from '../components/Community/CommunitySettings
 import { InsightsPanel } from '../components/Community/InsightsPanel';
 import { ReviewQueue, primary, secondary } from '../components/Community/ReviewQueue';
 import { StaffPanel } from '../components/Community/StaffPanel';
+import { SurveysPanel } from '../components/Community/SurveysPanel';
 import { TopicsPanel } from '../components/Community/TopicsPanel';
 import { useTranslation } from '../i18n/useTranslation';
 import { apiError } from '../utils/apiError';
 
-const TABS = ['review', 'topics', 'insights', 'settings'] as const;
+const TABS = ['review', 'topics', 'surveys', 'insights', 'settings'] as const;
 const POLL_MS = 3000;
 
 export default function AppCommunity() {
@@ -111,7 +112,7 @@ export default function AppCommunity() {
         </div>
       ) : (
         <>
-          <nav aria-label={t('community.title')} className="mb-4 flex gap-2">
+          <nav aria-label={t('community.title')} className="mb-4 flex flex-wrap gap-2">
             {TABS.map((x) => (
               <button
                 key={x}
@@ -134,6 +135,7 @@ export default function AppCommunity() {
             </>
           )}
           {tab === 'topics' && <TopicsPanel appId={appId} url={settings.url} />}
+          {tab === 'surveys' && <SurveysPanel appId={appId} url={settings.url} />}
           {tab === 'insights' && <InsightsPanel appId={appId} url={settings.url} />}
           {tab === 'settings' && (
             <div className="grid gap-8">
