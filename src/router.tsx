@@ -38,6 +38,12 @@ const AppTryWebsite = lazy(() => import('./pages/AppTryWebsite'));
 const AgentSettings = lazy(() => import('./pages/AgentSettings'));
 const AppUsers = lazy(() => import('./pages/AppUsers'));
 const AppModeration = lazy(() => import('./pages/AppModeration'));
+const AppCommunity = lazy(() => import('./pages/AppCommunity'));
+const CommunityNewTopic = lazy(() => import('./pages/Community/CommunityNewTopic'));
+const CommunityRoom = lazy(() => import('./pages/Community/CommunityRoom'));
+const CommunityTopicRedirect = lazy(() =>
+  import('./pages/Community/CommunityRoom').then((m) => ({ default: m.CommunityTopicRedirect }))
+);
 const Profile = lazy(() => import('./pages/Profile'));
 const UserSettings = lazy(() => import('./pages/UserSettings/UserSettings'));
 const ProfileEdit = lazy(() => import('./pages/ProfileEdit'));
@@ -256,6 +262,10 @@ export const router = createBrowserRouter(
                               path: 'moderation',
                               Component: AppModeration,
                             },
+                            {
+                              path: 'community',
+                              Component: AppCommunity,
+                            },
                           ],
                         },
                       ],
@@ -273,6 +283,9 @@ export const router = createBrowserRouter(
                     },
                   ],
                 },
+                { path: 'community/new', Component: CommunityNewTopic },
+                { path: 'community/topic/:number', Component: CommunityTopicRedirect },
+                { path: 'community/room/:number', Component: CommunityRoom },
                 {
                   path: 'profile',
                   Component: Profile,

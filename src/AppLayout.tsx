@@ -10,6 +10,8 @@ import { ServerNoticeBanner } from './components/ServerNoticeBanner';
 import { useAppStore } from './store/useAppStore';
 import { isReturnablePath, rememberReturnPath, signedOutEntryPath } from './utils/returnPath';
 
+const COMMUNITY_ROOM_PATH = /^\/app\/community\/room\/\d+\/?$/;
+
 export default function AppLayout() {
   useRememberSection();
   const location = useLocation();
@@ -43,6 +45,15 @@ export default function AppLayout() {
   // remembering it would send every later visit to / back into that call.
   if (location.pathname !== '/login' && !isReturnablePath(location.pathname)) {
     localStorage.setItem('lastPath', location.pathname + location.search);
+  }
+
+  // A topic's chat inside its public page (an iframe): the chat alone.
+  if (COMMUNITY_ROOM_PATH.test(location.pathname)) {
+    return (
+      <Suspense fallback={<Loading />}>
+        <Outlet />
+      </Suspense>
+    );
   }
 
   return (

@@ -11,6 +11,7 @@ import { authFlows } from './authFlows';
 import { authShared } from './authShared';
 import { callJoin } from './callJoin';
 import { common } from './common';
+import { community } from './community';
 import { evidence } from './evidence';
 import { license } from './license';
 import { miscComponents } from './miscComponents';
@@ -45,6 +46,7 @@ import { welcomeScreen } from './welcomeScreen';
 // verification script checks for cross-file duplicates.
 const dictionaries = [
   common,
+  community,
   adminCore,
   agentProducts,
   aiWidget,
