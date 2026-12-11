@@ -39,12 +39,23 @@ export interface InsightTopic {
   week: number;
 }
 
+export interface InsightPoll {
+  number: number;
+  slug: string;
+  title: string;
+  votes: number;
+  leading: string;
+  open: boolean;
+}
+
 export interface CommunityInsights {
   totals: { topics: number; questions: number; replies: number; views: number };
   answered: Record<'team' | 'member' | 'ai' | 'none', number>;
   mostAsked: InsightTopic[];
   unanswered: InsightTopic[];
   active: InsightTopic[];
+  // Not from a server older than polls.
+  polls?: InsightPoll[];
   perForum: { forum: string; members?: number; topics: number; replies: number; views: number; week: number; unanswered: number }[];
 }
 

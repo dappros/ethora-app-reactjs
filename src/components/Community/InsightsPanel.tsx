@@ -39,15 +39,21 @@ export function InsightsPanel({ appId, url }: { appId: string; url: string | nul
 
   const col = (k: string) => t(`community.ins.col.${k}`);
   type Table = { key: string; head: string[]; rows: { link?: string; cells: Cell[] }[] };
+  const topicLink = (x: { number: number; slug: string }) => (url ? `${url}topic/${x.number}-${x.slug}/` : undefined);
   const topicTable = (key: string, list: InsightTopic[], extra: 'asked' | 'week'): Table => ({
     key,
     head: [col('topic'), col('forum'), col(extra), col('replies'), col('views')],
-    rows: list.map((x) => ({ link: url ? `${url}topic/${x.number}-${x.slug}/` : undefined, cells: [x.title, x.forum, x[extra], x.replies, x.views] })),
+    rows: list.map((x) => ({ link: topicLink(x), cells: [x.title, x.forum, x[extra], x.replies, x.views] })),
   });
   const tables: Table[] = [
     topicTable('mostAsked', data.mostAsked, 'asked'),
     topicTable('unanswered', data.unanswered, 'asked'),
     topicTable('active', data.active, 'week'),
+    {
+      key: 'polls',
+      head: [col('topic'), col('votes'), col('leading'), col('state')],
+      rows: (data.polls ?? []).map((p) => ({ link: topicLink(p), cells: [p.title, p.votes, p.leading, t(`community.ins.${p.open ? 'open' : 'closed'}`)] })),
+    },
     {
       key: 'perForum',
       head: [col('forum'), col('members'), col('topics'), col('replies'), col('views'), col('week'), t('community.ins.unanswered')],
