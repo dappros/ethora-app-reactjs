@@ -205,7 +205,7 @@ const MemoizedChat = React.memo(function ChatComponent({
   );
 
   const singleRoomConfig = useMemo(
-    () => (singleRoom ? { ...finalConfig, disableRooms: true, defaultRooms: [], disableNewChatButton: true } : null),
+    () => (singleRoom ? { ...finalConfig, disableRooms: true, defaultRooms: [], disableNewChatButton: true, pushNotifications: { ...finalConfig.pushNotifications, permissionBanner: { enabled: false } } } : null),
     [singleRoom, finalConfig]
   );
 
