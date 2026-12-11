@@ -50,8 +50,8 @@ export function InsightsPanel({ appId, url }: { appId: string; url: string | nul
     topicTable('active', data.active, 'week'),
     {
       key: 'perForum',
-      head: [col('forum'), col('topics'), col('replies'), col('views'), col('week'), t('community.ins.unanswered')],
-      rows: data.perForum.map((f) => ({ cells: [f.forum, f.topics, f.replies, f.views, f.week, f.unanswered] })),
+      head: [col('forum'), col('members'), col('topics'), col('replies'), col('views'), col('week'), t('community.ins.unanswered')],
+      rows: data.perForum.map((f) => ({ cells: [f.forum, f.members ?? 0, f.topics, f.replies, f.views, f.week, f.unanswered] })),
     },
   ];
   const total = data.totals.questions || 1;

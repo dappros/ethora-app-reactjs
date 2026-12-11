@@ -58,7 +58,7 @@ export function TopicsPanel({ appId, url }: { appId: string; url: string | null 
           {ordered.map((f) => (
             <li key={f.number} className={`flex flex-wrap items-center gap-3 py-2 ${f.parentNumber ? 'pl-6' : ''}`}>
               <span className="min-w-0 flex-1">
-                <span className="font-semibold">{f.title}</span> <span className="text-sm text-gray-500">{t('community.forums.topics').replace('{n}', String(f.topics))}</span>
+                <span className="font-semibold">{f.title}</span> <span className="text-sm text-gray-500">{t('community.forums.topics').replace('{n}', String(f.topics))} · {t('community.forums.members').replace('{n}', String(f.members ?? 0))}</span>
               </span>
               <button type="button" className={secondary} onClick={() => setDraft({ number: f.number, title: f.title, description: f.description, parentNumber: f.parentNumber, pinnedRoom: f.pinnedRoom, teamOnly: Boolean(f.teamOnly) })}>{t('community.review.edit')}</button>
               {f.topics === 0 && !forums.some((x) => x.parentNumber === f.number) && (

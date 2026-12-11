@@ -45,7 +45,7 @@ export interface CommunityInsights {
   mostAsked: InsightTopic[];
   unanswered: InsightTopic[];
   active: InsightTopic[];
-  perForum: { forum: string; topics: number; replies: number; views: number; week: number; unanswered: number }[];
+  perForum: { forum: string; members?: number; topics: number; replies: number; views: number; week: number; unanswered: number }[];
 }
 
 export interface CommunitySettings {
@@ -77,6 +77,7 @@ export interface CommunityForum {
   teamOnly?: boolean;
   order: number;
   topics: number;
+  members?: number;
 }
 
 export interface CommunityTopic {
