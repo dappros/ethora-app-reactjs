@@ -76,6 +76,7 @@ export interface CommunitySettings {
   teamName: string;
   baseUrl: string;
   hosts?: string[];
+  publishAiAnswers?: boolean;
   url: string | null;
 }
 

@@ -158,6 +158,17 @@ const rows: Record<string, [string, string, string]> = {
     'Pone nombre y foto a las respuestas encontradas en estas salas. Lo que los miembros escriben en la comunidad siempre lleva su nombre. Los chats con el asistente del sitio, nunca.',
   ],
   'community.tab.insights': ['Insights', 'Analyses', 'Análisis'],
+  'community.set.publishAi': ['Also publish what only the assistant answered', 'Publier aussi ce à quoi seul l’assistant a répondu', 'Publicar también lo que solo respondió el asistente'],
+  'community.set.publishAi.hint': [
+    'Off: a person reads an AI answer before it is published. Questions without an answer always wait for a person.',
+    'Désactivé : une personne lit une réponse de l’IA avant sa publication. Les questions sans réponse attendent toujours une personne.',
+    'Desactivado: una persona lee una respuesta de la IA antes de publicarla. Las preguntas sin respuesta siempre esperan a una persona.',
+  ],
+  'community.set.publishAi.confirm': [
+    'Answers written by the AI will be published without anybody reading them first. Continue?',
+    'Les réponses écrites par l’IA seront publiées sans que personne ne les lise avant. Continuer ?',
+    'Las respuestas escritas por la IA se publicarán sin que nadie las lea antes. ¿Continuar?',
+  ],
   'community.set.hosts': ['Host names of its own', 'Noms d’hôte propres', 'Nombres de host propios'],
   'community.set.hosts.hint': [
     'Separated by commas. The server must send these names to the API: ask whoever runs it.',

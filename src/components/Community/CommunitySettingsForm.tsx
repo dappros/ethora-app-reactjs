@@ -50,8 +50,8 @@ export function CommunitySettingsForm({ appId, settings, onSaved }: { appId: str
   const save = async () => {
     setSaving(true);
     try {
-      const { enabled, title, intro, publicChats, assistantChats, sourceRooms, answerAgentId, answerDelaySec, transcriptsIndexed, pagesIndexed, feedWeights, showHarvestAuthors, theme, teamName, baseUrl, hosts } = s;
-      onSaved(await communityApi.saveSettings(appId, { enabled, title, intro, publicChats, assistantChats, sourceRooms, answerAgentId, answerDelaySec, transcriptsIndexed, pagesIndexed, feedWeights, showHarvestAuthors, theme, teamName, baseUrl, hosts }));
+      const { enabled, title, intro, publicChats, assistantChats, publishAiAnswers, sourceRooms, answerAgentId, answerDelaySec, transcriptsIndexed, pagesIndexed, feedWeights, showHarvestAuthors, theme, teamName, baseUrl, hosts } = s;
+      onSaved(await communityApi.saveSettings(appId, { enabled, title, intro, publicChats, assistantChats, publishAiAnswers, sourceRooms, answerAgentId, answerDelaySec, transcriptsIndexed, pagesIndexed, feedWeights, showHarvestAuthors, theme, teamName, baseUrl, hosts }));
       toast.success(t('community.saved'));
     } catch (e) {
       toast.error(apiError(e).message);
@@ -159,6 +159,19 @@ export function CommunitySettingsForm({ appId, settings, onSaved }: { appId: str
           set({ assistantChats });
         }}
       />
+      {s.assistantChats === 'auto' && (
+        <div className="-mt-3">
+          <Check
+            label={t('community.set.publishAi')}
+            checked={Boolean(s.publishAiAnswers)}
+            onChange={(publishAiAnswers) => {
+              if (publishAiAnswers && !window.confirm(t('community.set.publishAi.confirm'))) return;
+              set({ publishAiAnswers });
+            }}
+          />
+          <p className="mt-1 text-sm text-gray-600">{t('community.set.publishAi.hint')}</p>
+        </div>
+      )}
 
       <label className="sm:max-w-[360px]">
         <span className={labelClass}>{t('community.set.team.name')}</span>
