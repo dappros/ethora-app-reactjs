@@ -169,6 +169,12 @@ const rows: Record<string, [string, string, string]> = {
     'Les réponses écrites par l’IA seront publiées sans que personne ne les lise avant. Continuer ?',
     'Las respuestas escritas por la IA se publicarán sin que nadie las lea antes. ¿Continuar?',
   ],
+  'community.set.openQuestions': ['Also publish questions nobody has answered yet', 'Publier aussi les questions encore sans réponse', 'Publicar también las preguntas aún sin respuesta'],
+  'community.set.openQuestions.hint': [
+    'They appear as open questions, so that the team or a member can answer them. Off: they wait in the review queue.',
+    'Elles apparaissent comme questions ouvertes, pour que l’équipe ou un membre y réponde. Désactivé : elles attendent dans la file de validation.',
+    'Aparecen como preguntas abiertas, para que el equipo o un miembro las responda. Desactivado: esperan en la cola de revisión.',
+  ],
   'community.set.hosts': ['Host names of its own', 'Noms d’hôte propres', 'Nombres de host propios'],
   'community.set.hosts.hint': [
     'Separated by commas. The server must send these names to the API: ask whoever runs it.',
