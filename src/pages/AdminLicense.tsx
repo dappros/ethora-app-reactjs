@@ -19,7 +19,7 @@ const STATE_CLASS: Record<LicenseStatus['state'], string> = {
   unlicensed: 'bg-gray-100 text-gray-800',
 };
 
-const PACKAGE_KEYS = ['ai', 'b2b', 'compliance', 'analytics'] as const;
+const PACKAGE_KEYS = ['ai', 'b2b', 'compliance', 'analytics', 'community'] as const;
 const LICENSE_TEXT_URL = 'https://ethora.com/legal/ethora-core-license';
 const FEATURE_SCHEDULE_URL = 'https://ethora.com/legal/feature-schedule';
 

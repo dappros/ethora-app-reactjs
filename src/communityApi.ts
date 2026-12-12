@@ -75,6 +75,7 @@ export interface CommunitySettings {
   theme: CommunityTheme;
   teamName: string;
   baseUrl: string;
+  hosts?: string[];
   url: string | null;
 }
 

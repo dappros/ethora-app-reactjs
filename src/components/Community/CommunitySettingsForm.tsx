@@ -50,8 +50,8 @@ export function CommunitySettingsForm({ appId, settings, onSaved }: { appId: str
   const save = async () => {
     setSaving(true);
     try {
-      const { enabled, title, intro, publicChats, assistantChats, sourceRooms, answerAgentId, answerDelaySec, transcriptsIndexed, pagesIndexed, feedWeights, showHarvestAuthors, theme, teamName, baseUrl } = s;
-      onSaved(await communityApi.saveSettings(appId, { enabled, title, intro, publicChats, assistantChats, sourceRooms, answerAgentId, answerDelaySec, transcriptsIndexed, pagesIndexed, feedWeights, showHarvestAuthors, theme, teamName, baseUrl }));
+      const { enabled, title, intro, publicChats, assistantChats, sourceRooms, answerAgentId, answerDelaySec, transcriptsIndexed, pagesIndexed, feedWeights, showHarvestAuthors, theme, teamName, baseUrl, hosts } = s;
+      onSaved(await communityApi.saveSettings(appId, { enabled, title, intro, publicChats, assistantChats, sourceRooms, answerAgentId, answerDelaySec, transcriptsIndexed, pagesIndexed, feedWeights, showHarvestAuthors, theme, teamName, baseUrl, hosts }));
       toast.success(t('community.saved'));
     } catch (e) {
       toast.error(apiError(e).message);
@@ -78,6 +78,17 @@ export function CommunitySettingsForm({ appId, settings, onSaved }: { appId: str
       <label>
         <span className={labelClass}>{t('community.set.address')}</span>
         <input className={field} type="url" placeholder="https://" value={s.baseUrl} onChange={(e) => set({ baseUrl: e.target.value.trim() })} />
+      </label>
+
+      <label>
+        <span className={labelClass}>{t('community.set.hosts')}</span>
+        <input
+          className={field}
+          placeholder="forum.example.com"
+          value={(s.hosts || []).join(', ')}
+          onChange={(e) => set({ hosts: e.target.value.split(/[\s,]+/).map((h) => h.trim().toLowerCase()).filter(Boolean) })}
+        />
+        <span className="mt-1 block text-sm text-gray-600">{t('community.set.hosts.hint')}</span>
       </label>
 
       <fieldset data-testid="community-theme">
