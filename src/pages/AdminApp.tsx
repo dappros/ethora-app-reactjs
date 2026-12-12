@@ -13,6 +13,7 @@ import { PanelSkeleton } from '../components/PanelSkeleton';
 import { appGoal } from '../utils/appGoal';
 import { ScrollHint } from '../components/ScrollHint';
 import { ThemeToggle } from '../components/ThemeToggle';
+import { communityApi } from '../communityApi';
 import { httpGetApp, httpTryPreview } from '../http';
 import { useTranslation } from '../i18n/useTranslation';
 import { useAppStore } from '../store/useAppStore';
@@ -32,6 +33,8 @@ export default function AdminApp() {
   const [loadError, setLoadError] = useState<'notFound' | 'forbidden' | null>(null);
   // "Try on Website" only when the App has a website with indexed pages.
   const [canPreview, setCanPreview] = useState(false);
+  // The operator can turn the community module off for the whole server.
+  const [hasCommunity, setHasCommunity] = useState(false);
 
   const goBack = useCallback(() => {
     const backUrl = location.state?.from;
@@ -68,6 +71,18 @@ export default function AdminApp() {
     // Checked again when the App changes (a crawl finishing updates it).
   }, [appId, app?.milestones?.knowledge_added?.firstAt, app?.aiBot?.siteUrlsV2?.length]);
 
+  useEffect(() => {
+    if (!appId) return;
+    let cancelled = false;
+    communityApi
+      .settings(appId)
+      .then(() => !cancelled && setHasCommunity(true))
+      .catch(() => !cancelled && setHasCommunity(false));
+    return () => {
+      cancelled = true;
+    };
+  }, [appId]);
+
   // On a phone the tab row scrolls sideways: keep the active tab in view.
   useEffect(() => {
     document.querySelector('[data-app-tabs] a[aria-current="page"]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
@@ -101,6 +116,7 @@ export default function AdminApp() {
     { to: base, label: t('appTabs.home'), hint: t('appGuide.tab.home'), end: true },
     { to: `${base}/assistant`, label: t('appTabs.assistant'), hint: t('appGuide.tab.assistant') },
     { to: `${base}/conversations`, label: t('appTabs.conversations'), hint: t('appGuide.tab.conversations') },
+    ...(hasCommunity ? [{ to: `${base}/community`, label: t('appTabs.community'), hint: t('appGuide.tab.community') }] : []),
     { to: `${base}/users`, label: t('adminApp.tabUsers'), hint: t('appGuide.tab.users') },
     { to: `${base}/statistics`, label: t('adminApp.tabStatistics'), hint: t('appGuide.tab.statistics') },
     { to: `${base}/moderation`, label: t('trustSafetyModeration.tab'), hint: t('appGuide.tab.moderation') },

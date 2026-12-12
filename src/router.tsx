@@ -38,6 +38,7 @@ const AppTryWebsite = lazy(() => import('./pages/AppTryWebsite'));
 const AgentSettings = lazy(() => import('./pages/AgentSettings'));
 const AppUsers = lazy(() => import('./pages/AppUsers'));
 const AppModeration = lazy(() => import('./pages/AppModeration'));
+const AppCommunity = lazy(() => import('./pages/AppCommunity'));
 const Profile = lazy(() => import('./pages/Profile'));
 const UserSettings = lazy(() => import('./pages/UserSettings/UserSettings'));
 const ProfileEdit = lazy(() => import('./pages/ProfileEdit'));
@@ -255,6 +256,10 @@ export const router = createBrowserRouter(
                             {
                               path: 'moderation',
                               Component: AppModeration,
+                            },
+                            {
+                              path: 'community',
+                              Component: AppCommunity,
                             },
                           ],
                         },

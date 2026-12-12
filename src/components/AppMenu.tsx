@@ -9,6 +9,7 @@ import { IconAdmin } from './Icons/IconAdmin';
 import { IconAgents } from './Icons/IconAgents';
 import { IconBilling } from './Icons/IconBilling';
 import { IconChat } from './Icons/IconChat';
+import { IconCommunity } from './Icons/IconCommunity';
 import { IconHelp } from './Icons/IconHelp';
 import { IconLicense } from './Icons/IconLicense';
 import { IconMenuBurger } from './Icons/IconMenuBurger';
@@ -21,6 +22,7 @@ import { UnreadBadge } from './UnreadBadge';
 
 import { env } from '../config/env';
 import { useLicenseStatus } from '../hooks/useLicenseStatus';
+import { useCommunityLink } from '../hooks/useCommunityLink';
 import { useSectionLink } from '../hooks/useSectionMemory';
 const ITEM_CLASS =
   'flex group hover:bg-gray-100 flex-col items-center justify-center w-[80px] h-[64px] px-1 rounded-xl aria-[current=page]:bg-brand-150';
@@ -32,6 +34,7 @@ const ITEM_WRAP_CLASS = 'py-[3px] first:pt-0 last:pb-0';
 // (get-config billingEnabled: Stripe configured). Self-hosted installs never
 // see it; the route itself stays for deep links.
 export function AppMenu() {
+  const community = useCommunityLink();
   // Sidebar targets that bring back the last place in each section.
   const appsLink = useSectionLink('apps');
   const agentsLink = useSectionLink('agents');
@@ -94,6 +97,21 @@ export function AppMenu() {
             <div className={LABEL_CLASS}>{t('nav.chats')}</div>
           </NavLink>
         </div>
+        {community && (
+          <div className={ITEM_WRAP_CLASS}>
+            {community.kind === 'public' ? (
+              <a href={community.to} className={ITEM_CLASS}>
+                <IconCommunity />
+                <div className={LABEL_CLASS}>{t('nav.community')}</div>
+              </a>
+            ) : (
+              <NavLink to={community.to} className={ITEM_CLASS}>
+                <IconCommunity />
+                <div className={LABEL_CLASS}>{t('nav.community')}</div>
+              </NavLink>
+            )}
+          </div>
+        )}
         {isAdmin && isBaseApp && !agentsOff && (
           <div className={ITEM_WRAP_CLASS}>
             <NavLink
