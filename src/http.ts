@@ -479,6 +479,8 @@ export interface AppAiSettings {
   serverDefault: string;
   providersReachable: boolean;
   custom: { enabled: boolean; baseUrl: string; model: string; hasKey: boolean; updatedAt: string | null };
+  // Message translation in the App's chats (model '' = the server default).
+  translation?: { enabled: boolean; model: string };
   access: { premiumAllowed: boolean; customAllowed: boolean; gated: boolean; plan: string; multiTenantWarning: boolean };
   models: AiModelOption[];
 }
@@ -486,6 +488,7 @@ export interface AppAiSettingsUpdate {
   chatModel?: string;
   // apiKey: a string sets it, '' removes it, absent keeps it.
   custom?: { enabled?: boolean; baseUrl?: string; model?: string; apiKey?: string };
+  translation?: { enabled?: boolean; model?: string };
 }
 
 export function httpGetAppAiSettings(appId: string) {

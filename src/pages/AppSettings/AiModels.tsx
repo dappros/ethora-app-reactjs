@@ -30,6 +30,8 @@ export function AiModels({ appId }: { appId: string }) {
   const [baseUrl, setBaseUrl] = useState('');
   const [model, setModel] = useState('');
   const [apiKey, setApiKey] = useState('');
+  const [trEnabled, setTrEnabled] = useState(true);
+  const [trModel, setTrModel] = useState('');
   const [saving, setSaving] = useState(false);
 
   const apply = useCallback((s: AppAiSettings) => {
@@ -39,6 +41,8 @@ export function AiModels({ appId }: { appId: string }) {
     setBaseUrl(s.custom.baseUrl);
     setModel(s.custom.model);
     setApiKey('');
+    setTrEnabled(s.translation?.enabled !== false);
+    setTrModel(s.translation?.model || '');
   }, []);
 
   useEffect(() => {
@@ -79,6 +83,7 @@ export function AiModels({ appId }: { appId: string }) {
   };
 
   const premiumLocked = settings.models.some((m) => !m.available && m.unavailableReason === 'paid_plan');
+  const trDirty = trEnabled !== (settings.translation?.enabled !== false) || trModel !== (settings.translation?.model || '');
 
   return (
     <section className="max-w-2xl p-1 md:p-4 space-y-6" data-testid="app-ai-models">
@@ -120,6 +125,35 @@ export function AiModels({ appId }: { appId: string }) {
           disabled={saving || !modelDirty}
           onClick={() => save({ chatModel })}
           data-testid="app-ai-default-model-save"
+        >
+          {t('aiModels.save')}
+        </button>
+      </div>
+
+      <div className="space-y-2" data-testid="app-ai-translation">
+        <h3 className="text-sm font-semibold text-gray-700">{t('aiModels.translationTitle')}</h3>
+        <p className="text-xs text-gray-500">{t('aiModels.translationIntro')}</p>
+        <label className="flex items-center gap-2 text-sm">
+          <input type="checkbox" checked={trEnabled} disabled={saving} onChange={(e) => setTrEnabled(e.target.checked)} data-testid="app-ai-translation-enabled" />
+          {t('aiModels.translationEnabled')}
+        </label>
+        <select
+          className="w-full rounded-lg border px-3 py-2 text-sm"
+          value={trModel}
+          disabled={saving || !trEnabled}
+          onChange={(e) => setTrModel(e.target.value)}
+          aria-label={t('aiModels.translationModel')}
+          data-testid="app-ai-translation-model"
+        >
+          <option value="">{t('aiModels.translationServerDefault')}</option>
+          <ModelOptions models={settings.models.filter((m) => m.provider !== 'custom')} />
+        </select>
+        <button
+          type="button"
+          className="h-9 rounded-lg bg-brand-500 px-4 text-sm font-semibold text-white disabled:opacity-50"
+          disabled={saving || !trDirty}
+          onClick={() => save({ translation: { enabled: trEnabled, model: trModel } })}
+          data-testid="app-ai-translation-save"
         >
           {t('aiModels.save')}
         </button>
