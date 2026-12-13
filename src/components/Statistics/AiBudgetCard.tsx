@@ -75,7 +75,7 @@ export const AiBudgetCard: React.FC<{ appId: string }> = ({ appId }) => {
   // Dollars (APIs from 2612 on).
   const hasCost = typeof budget.costUsedTodayUsd === 'number';
   const costCap = budget.dailyCostCapUsd || 0;
-  const usd = (n: number | undefined) => `$${(n || 0).toFixed(2)}`;
+  const usd = (n: number | undefined) => (n && n > 0 && n < 0.01 ? '<$0.01' : `$${(n || 0).toFixed(2)}`);
   const costParsed = costDraft.trim() === '' ? null : Number(costDraft);
   const costValid = costParsed === null || (Number.isFinite(costParsed) && costParsed >= 0);
   const pausedText =
