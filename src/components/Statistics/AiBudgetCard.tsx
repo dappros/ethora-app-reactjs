@@ -25,12 +25,14 @@ export const AiBudgetCard: React.FC<{ appId: string }> = ({ appId }) => {
   const [failed, setFailed] = useState(false);
   const [draft, setDraft] = useState('');
   const [indexDraft, setIndexDraft] = useState('');
+  const [costDraft, setCostDraft] = useState('');
   const [saving, setSaving] = useState(false);
 
   const apply = useCallback((b: AppAiBudget | null) => {
     setBudget(b);
     setDraft(b?.appDailyTokenCap != null ? String(b.appDailyTokenCap) : '');
     setIndexDraft(b?.indexing?.appDailyTokenCap != null ? String(b.indexing.appDailyTokenCap) : '');
+    setCostDraft(b?.appDailyCostCapUsd != null ? String(b.appDailyCostCapUsd) : '');
   }, []);
 
   useEffect(() => {
@@ -43,7 +45,7 @@ export const AiBudgetCard: React.FC<{ appId: string }> = ({ appId }) => {
     return () => { cancelled = true; };
   }, [appId, apply]);
 
-  const save = async (caps: { dailyTokenCap?: number | null; dailyIndexingTokenCap?: number | null }) => {
+  const save = async (caps: { dailyTokenCap?: number | null; dailyIndexingTokenCap?: number | null; dailyCostCapUsd?: number | null }) => {
     setSaving(true);
     try {
       const r = await httpSetAppAiBudget(appId, caps);
@@ -70,12 +72,20 @@ export const AiBudgetCard: React.FC<{ appId: string }> = ({ appId }) => {
   const indexing = budget.indexing;
   const indexParsed = parse(indexDraft);
   const counted = budget.countedKinds.map((k) => aiUsageKindLabel(t, k)).join(', ');
+  // Dollars (APIs from 2612 on).
+  const hasCost = typeof budget.costUsedTodayUsd === 'number';
+  const costCap = budget.dailyCostCapUsd || 0;
+  const usd = (n: number | undefined) => (n && n > 0 && n < 0.01 ? '<$0.01' : `$${(n || 0).toFixed(2)}`);
+  const costParsed = costDraft.trim() === '' ? null : Number(costDraft);
+  const costValid = costParsed === null || (Number.isFinite(costParsed) && costParsed >= 0);
+  const pausedText =
+    budget.reason === 'server_cap' ? t('aiBudget.pausedServer') : budget.reason === 'cost_cap' ? t('aiBudget.pausedCost') : t('aiBudget.paused');
 
   return (
     <div className="mb-6 rounded-xl border p-4" data-testid="ai-budget-card">
       {budget.state === 'paused' && (
         <div className="mb-3 rounded-lg bg-red-50 border border-red-200 px-3 py-2 text-sm text-red-700" data-testid="ai-budget-paused">
-          {t('aiBudget.paused').replace('{time}', resets)}
+          {pausedText.replace('{time}', resets)}
         </div>
       )}
       <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -133,6 +143,43 @@ export const AiBudgetCard: React.FC<{ appId: string }> = ({ appId }) => {
         )}
       </div>
       <p className="text-[11px] text-gray-400 mt-1">{t('aiBudget.capHint')}</p>
+      {hasCost && (
+        <div className="mt-4 border-t pt-3" data-testid="ai-budget-cost">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <div className="text-sm font-semibold text-gray-700">{t('aiBudget.costTitle')}</div>
+            <div className="text-xs text-gray-500">
+              {costCap > 0
+                ? t('aiBudget.costUsedOfCap').replace('{used}', usd(budget.costUsedTodayUsd)).replace('{cap}', usd(costCap))
+                : t('aiBudget.costUsedNoCap').replace('{used}', usd(budget.costUsedTodayUsd))}
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center gap-2 mt-2">
+            <label className="text-xs text-gray-600" htmlFor="ai-budget-cost-cap">{t('aiBudget.costCapLabel')}</label>
+            <input
+              id="ai-budget-cost-cap"
+              type="number"
+              min={0}
+              step={0.5}
+              inputMode="decimal"
+              className="w-32 rounded-lg border px-2 py-1 text-sm"
+              placeholder={costCap > 0 && budget.costCapSource === 'server' ? String(costCap) : ''}
+              value={costDraft}
+              onChange={(e) => setCostDraft(e.target.value)}
+              data-testid="ai-budget-cost-input"
+            />
+            <button
+              type="button"
+              className="hover:bg-brand-darker py-[6px] px-4 rounded-xl bg-brand-500 text-white disabled:opacity-50 text-sm"
+              disabled={saving || !costValid || costParsed === (budget.appDailyCostCapUsd ?? null)}
+              onClick={() => save({ dailyCostCapUsd: costParsed })}
+              data-testid="ai-budget-cost-save"
+            >
+              {t('aiBudget.save')}
+            </button>
+          </div>
+          <p className="text-[11px] text-gray-400 mt-1">{t('aiBudget.costCapHint')}</p>
+        </div>
+      )}
       {indexing && (
         <div className="mt-4 border-t pt-3" data-testid="ai-budget-indexing">
           <div className="text-sm font-semibold text-gray-700">{t('aiBudget.indexingTitle')}</div>

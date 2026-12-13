@@ -36,6 +36,8 @@ import {
 import { AgentSetupChecklist } from '../components/Agents/AgentSetupChecklist';
 import { ProductsPanel } from '../components/Agents/panels/ProductsPanel';
 import { TryItPanel } from '../components/Agents/panels/TryItPanel';
+import { KnowledgeGapsPanel } from '../components/Agents/panels/KnowledgeGapsPanel';
+import { AnswerChecksPanel } from '../components/Agents/panels/AnswerChecksPanel';
 import { AgentBotInstanceRow, WebsiteWidgetPanel } from '../components/Agents/panels/WebsiteWidgetPanel';
 import { AgentAiUsage, httpGetAgentAiUsage, httpListAgentBotInstances } from '../http';
 import { aiUsageKindLabel } from '../components/Statistics/aiUsageKinds';
@@ -59,6 +61,8 @@ const TABS = [
   'Heartbeat',
   'Flows',
   'Try it',
+  'Unanswered',
+  'Answer checks',
   'Website widget',
   'Chats Index',
   'Visibility',
@@ -88,6 +92,8 @@ const TAB_LABEL_KEYS: Record<(typeof TABS)[number], string> = {
   Heartbeat: 'agentSettings.tabHeartbeat',
   Flows: 'agentSettings.tabFlows',
   'Try it': 'agentSettings.tabTryIt',
+  Unanswered: 'agentSettings.tabUnanswered',
+  'Answer checks': 'agentSettings.tabAnswerChecks',
   'Website widget': 'agentSettings.tabWebsiteWidget',
   'Chats Index': 'agentSettings.tabChatsIndex',
   Visibility: 'agentSettings.tabVisibility',
@@ -97,7 +103,7 @@ const SECTIONS: { labelKey: string; tabs: (typeof TABS[number])[] }[] = [
   { labelKey: 'agentSettings.sectionIdentity', tabs: ['Persona', 'Instructions'] },
   { labelKey: 'agentSettings.sectionKnowledge', tabs: ['Web Index', 'Docs Index', 'Products'] },
   { labelKey: 'agentSettings.sectionBehaviour', tabs: ['Memory', 'Heartbeat', 'Flows'] },
-  { labelKey: 'agentSettings.sectionActivity', tabs: ['Try it', 'Website widget', 'Chats Index'] },
+  { labelKey: 'agentSettings.sectionActivity', tabs: ['Try it', 'Unanswered', 'Answer checks', 'Website widget', 'Chats Index'] },
   { labelKey: 'agentSettings.sectionSharing', tabs: ['Visibility'] },
 ];
 
@@ -290,6 +296,12 @@ export default function AgentSettings() {
           </TabPanel>
           <TabPanel className="p-2">
             <TryItPanel agent={agent} />
+          </TabPanel>
+          <TabPanel className="p-2">
+            {readOnly ? <p className="text-sm text-gray-500">{t('agentQuality.ownerOnly')}</p> : <KnowledgeGapsPanel agent={agent} />}
+          </TabPanel>
+          <TabPanel className="p-2">
+            {readOnly ? <p className="text-sm text-gray-500">{t('agentQuality.ownerOnly')}</p> : <AnswerChecksPanel agent={agent} />}
           </TabPanel>
           <TabPanel className="p-2">
             <WebsiteWidgetPanel agent={agent} instances={instances} />

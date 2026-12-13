@@ -399,6 +399,7 @@ export interface AiUsageRow {
   totalTokens: number;
   cachedInputTokens: number;
   estimatedTokens: number;
+  costUsd?: number; // USD, 2612+
 }
 export interface AppAiUsage {
   from: string;
@@ -428,6 +429,16 @@ export interface AppAiBudget {
   warnAt: number;
   resetsAt: string;
   countedKinds: string[];
+  // Why the App is paused: tokens (`cap`), its dollar cap (`cost_cap`), the
+  // server's dollar cap (`server_cap`) or the App is archived.
+  reason?: 'cap' | 'cost_cap' | 'server_cap' | 'app_inactive' | null;
+  // Dollars (USD), 2612+: today's AI spend and the daily cost caps.
+  costUsedTodayUsd?: number;
+  dailyCostCapUsd?: number;
+  costCapSource?: 'app' | 'server';
+  appDailyCostCapUsd?: number | null;
+  serverDailyCostCapUsd?: number;
+  serverCostUsedTodayUsd?: number;
   // Daily Web Index embedding allowance: pages past it are indexed on a later
   // day. Absent from APIs before it existed.
   indexing?: {
@@ -442,9 +453,50 @@ export function httpGetAppAiBudget(appId: string) {
   return httpV2.get<{ ok: boolean; result: AppAiBudget }>(`/apps/${appId}/ai-budget`);
 }
 
-// Each cap: tokens, 0 for none, null for the server default; omitted = unchanged.
-export function httpSetAppAiBudget(appId: string, caps: { dailyTokenCap?: number | null; dailyIndexingTokenCap?: number | null }) {
+// Each token cap: tokens, 0 for none, null for the server default; the cost
+// cap: USD (an owner may only lower the server default). Omitted = unchanged.
+export function httpSetAppAiBudget(appId: string, caps: { dailyTokenCap?: number | null; dailyIndexingTokenCap?: number | null; dailyCostCapUsd?: number | null }) {
   return httpV2.patch<{ ok: boolean; result: AppAiBudget }>(`/apps/${appId}/ai-budget`, caps);
+}
+
+// AI model settings of an App (backend modules/aiModels). A model is named by
+// a "model ref": a bare id on the server's primary endpoint, or prefixed with
+// its provider (anthropic:, bedrock:, extra:, custom:).
+export type AiModelTier = 'economy' | 'standard' | 'premium';
+export interface AiModelOption {
+  ref: string;
+  label: string;
+  provider: 'openai' | 'anthropic' | 'bedrock' | 'extra' | 'custom';
+  tier: AiModelTier;
+  inputPrice: number; // USD per million tokens
+  outputPrice: number;
+  recommended: boolean;
+  available: boolean;
+  unavailableReason: 'paid_plan' | null;
+}
+export interface AppAiSettings {
+  chatModel: string; // '' = the server default
+  serverDefault: string;
+  providersReachable: boolean;
+  custom: { enabled: boolean; baseUrl: string; model: string; hasKey: boolean; updatedAt: string | null };
+  // Message translation in the App's chats (model '' = the server default).
+  translation?: { enabled: boolean; model: string };
+  access: { premiumAllowed: boolean; customAllowed: boolean; gated: boolean; plan: string; multiTenantWarning: boolean };
+  models: AiModelOption[];
+}
+export interface AppAiSettingsUpdate {
+  chatModel?: string;
+  // apiKey: a string sets it, '' removes it, absent keeps it.
+  custom?: { enabled?: boolean; baseUrl?: string; model?: string; apiKey?: string };
+  translation?: { enabled?: boolean; model?: string };
+}
+
+export function httpGetAppAiSettings(appId: string) {
+  return httpV2.get<{ ok: boolean; result: AppAiSettings }>(`/apps/${appId}/ai-settings`);
+}
+
+export function httpSetAppAiSettings(appId: string, body: AppAiSettingsUpdate) {
+  return httpV2.put<{ ok: boolean; result: AppAiSettings }>(`/apps/${appId}/ai-settings`, body);
 }
 
 // Hosted plans (backend modules/billing). `enabled` is false on self-hosted
@@ -1524,6 +1576,64 @@ export function httpDeleteProductFeed(idOrAddress: string, feedId: string, keepP
   return httpV2.delete<{ ok: boolean; productsDeleted: number }>(`${agentPath(idOrAddress)}/product-feeds/${encodeURIComponent(feedId)}`, {
     params: { keepProducts },
   });
+}
+
+// Agent quality: questions its knowledge did not answer (knowledge gaps) and
+// test questions with the answer the owner expects (answer checks).
+export type KnowledgeGapStatus = 'open' | 'dismissed' | 'resolved';
+export type KnowledgeGap = {
+  id: number;
+  question: string;
+  examples: string[];
+  asked: number;
+  coverage: 'no' | 'partly';
+  status: KnowledgeGapStatus;
+  firstAt: string;
+  lastAt: string;
+  statusAt: string | null;
+};
+
+export function httpListKnowledgeGaps(idOrAddress: string, status: KnowledgeGapStatus | 'all' = 'open') {
+  // `limited`: on the Free plan where plans apply, only the most-asked few are
+  // returned and the rest counted (upgrade prompt).
+  return httpV2.get<{ ok: boolean; gaps: KnowledgeGap[]; counts: Record<KnowledgeGapStatus, number>; limited?: { visible: number; hidden: number; plan: string } }>(`${agentPath(idOrAddress)}/knowledge-gaps`, {
+    params: { status },
+  });
+}
+
+export function httpSetKnowledgeGapStatus(idOrAddress: string, gapId: number, status: KnowledgeGapStatus) {
+  return httpV2.patch<{ ok: boolean }>(`${agentPath(idOrAddress)}/knowledge-gaps/${gapId}`, { status });
+}
+
+export function httpRecheckKnowledgeGaps(idOrAddress: string) {
+  return httpV2.post<{ ok: boolean; checked: number; resolved: number }>(`${agentPath(idOrAddress)}/knowledge-gaps/recheck`, {}, { timeout: 300000 });
+}
+
+export type AnswerCheckQuestion = { id?: string; question: string; expect: string };
+export type AnswerCheckVerdict = 'pass' | 'partial' | 'fail' | 'error';
+export type AnswerCheckResult = { id: string; question: string; expect: string; answer: string; verdict: AnswerCheckVerdict; reason: string; sources: string[] };
+export type AnswerCheckRun = { id: number; trigger: 'manual' | 'nightly'; startedAt: string; finishedAt: string | null; total: number; passed: number; partial: number; model: string | null };
+export type AnswerChecks = {
+  ok: boolean;
+  questions: (AnswerCheckQuestion & { id: string })[];
+  nightly: boolean;
+  runRequestedAt: string | null;
+  lastRunAt: string | null;
+  runs: AnswerCheckRun[];
+  lastRun: (AnswerCheckRun & { results: AnswerCheckResult[] }) | null;
+  limits: { questions: number; questionChars: number; expectChars: number };
+};
+
+export function httpGetAnswerChecks(idOrAddress: string) {
+  return httpV2.get<AnswerChecks>(`${agentPath(idOrAddress)}/answer-checks`);
+}
+
+export function httpSaveAnswerChecks(idOrAddress: string, body: { questions: AnswerCheckQuestion[]; nightly: boolean }) {
+  return httpV2.put<{ ok: boolean; questions: (AnswerCheckQuestion & { id: string })[] }>(`${agentPath(idOrAddress)}/answer-checks`, body);
+}
+
+export function httpRunAnswerChecks(idOrAddress: string) {
+  return httpV2.post<{ ok: boolean; result: 'queued' | 'already' }>(`${agentPath(idOrAddress)}/answer-checks/run`, {});
 }
 
 export type AgentTryTurn = { role: 'user' | 'assistant'; content: string };

@@ -40,7 +40,11 @@ import {
   FlowMapData,
   AgentHeartbeatStatus,
   httpGetAgentHeartbeat,
+  AppAiSettings,
+  httpGetAppAiSettings,
 } from '../../../http';
+import { ModelOptions } from '../../AiModelOptions';
+import { IndexingNotice } from '../../IndexingNotice';
 import { useSiteCrawlEvents, SiteCrawlEvent } from '../../../hooks/useSiteCrawlEvents';
 import { useTranslation } from '../../../i18n/useTranslation';
 import { ModelAgent, ModelAppDefaulRooom, ModelBotInstance } from '../../../models';
@@ -75,6 +79,10 @@ export const PersonaPanel: React.FC<{ agent: ModelAgent; isDisabled?: boolean }>
   // Unset on the agent = answers bots (the API default).
   const [respondToBots, setRespondToBots] = useState(agent.respondToBots !== false);
   const [llmModel, setLlmModel] = useState(agent.llmModel || '');
+  // The models the agent's App may choose (App settings > AI models); null
+  // until loaded or when they cannot be read (then the field is free text).
+  const [modelChoices, setModelChoices] = useState<AppAiSettings | null>(null);
+  const [otherModel, setOtherModel] = useState(false);
   const [categories, setCategories] = useState<AgentCategory[]>((agent.categories || []).filter(isAgentCategory));
 
   useEffect(() => {
@@ -88,6 +96,22 @@ export const PersonaPanel: React.FC<{ agent: ModelAgent; isDisabled?: boolean }>
     setLlmModel(agent.llmModel || '');
     setCategories((agent.categories || []).filter(isAgentCategory));
   }, [agent.id]);
+
+  useEffect(() => {
+    if (!agent.ownerAppId) return;
+    let alive = true;
+    httpGetAppAiSettings(agent.ownerAppId)
+      .then((r) => {
+        if (!alive) return;
+        setModelChoices(r.data.result);
+        const current = agent.llmModel || '';
+        setOtherModel(!!current && !r.data.result.models.some((m) => m.ref === current));
+      })
+      .catch(() => alive && setModelChoices(null));
+    return () => {
+      alive = false;
+    };
+  }, [agent.id, agent.ownerAppId]);
 
   async function save() {
     try {
@@ -248,27 +272,67 @@ export const PersonaPanel: React.FC<{ agent: ModelAgent; isDisabled?: boolean }>
           </span>
         </label>
       </details>
-      {/* Per-agent model override. Free text with suggestions: the model list moves
-          faster than releases, and the provider validates the ID anyway. Empty means
-          the platform default (AI_CHAT_MODEL on the AI service). */}
+      {/* Per-agent model override: a choice among the models the agent's App may
+          use (App settings > AI models), "App default", or a typed id for a model
+          the list does not show. Free text with suggestions when the list cannot
+          be read. Empty means the App default, then the server default. */}
       <Field label={t('agentPanels.llmModelLabel')}>
-        <input
-          list="agent-llm-model-suggestions"
-          className="border rounded px-2 py-1 w-full text-sm font-mono"
-          disabled={isDisabled}
-          value={llmModel}
-          placeholder="gpt-5.6-luna"
-          onChange={(e) => setLlmModel(e.target.value)}
-        />
-        <datalist id="agent-llm-model-suggestions">
-          <option value="gpt-5.6-luna" />
-          <option value="gpt-5.6-terra" />
-          <option value="gpt-5.4-mini" />
-          <option value="gpt-5-mini" />
-          <option value="gpt-4.1-mini" />
-          <option value="gpt-4.1" />
-        </datalist>
-        <span className="block text-xs text-gray-500 mt-1">{t('agentPanels.llmModelHint')}</span>
+        {modelChoices ? (
+          <>
+            <select
+              className="border rounded px-2 py-1 w-full text-sm"
+              disabled={isDisabled}
+              value={otherModel ? '__other__' : llmModel}
+              onChange={(e) => {
+                if (e.target.value === '__other__') {
+                  setOtherModel(true);
+                } else {
+                  setOtherModel(false);
+                  setLlmModel(e.target.value);
+                }
+              }}
+              data-testid="agent-llm-model-select"
+            >
+              <option value="">
+                {t('agentPanels.llmModelAppDefault')}
+                {modelChoices.chatModel || modelChoices.serverDefault
+                  ? ` (${modelChoices.models.find((m) => m.ref === (modelChoices.chatModel || modelChoices.serverDefault))?.label || modelChoices.chatModel || modelChoices.serverDefault})`
+                  : ''}
+              </option>
+              <ModelOptions models={modelChoices.models} />
+              <option value="__other__">{t('agentPanels.llmModelOther')}</option>
+            </select>
+            {otherModel && (
+              <input
+                className="border rounded px-2 py-1 w-full text-sm font-mono mt-1"
+                disabled={isDisabled}
+                value={llmModel}
+                placeholder="gpt-6-luna"
+                onChange={(e) => setLlmModel(e.target.value)}
+              />
+            )}
+            <span className="block text-xs text-gray-500 mt-1">{t('agentPanels.llmModelChoiceHint')}</span>
+          </>
+        ) : (
+          <>
+            <input
+              list="agent-llm-model-suggestions"
+              className="border rounded px-2 py-1 w-full text-sm font-mono"
+              disabled={isDisabled}
+              value={llmModel}
+              placeholder="gpt-6-luna"
+              onChange={(e) => setLlmModel(e.target.value)}
+            />
+            <datalist id="agent-llm-model-suggestions">
+              <option value="gpt-6-luna" />
+              <option value="gpt-6.1-terra" />
+              <option value="gpt-6.2-sol" />
+              <option value="anthropic:claude-haiku-5-5" />
+              <option value="anthropic:claude-sonnet-5-5" />
+            </datalist>
+            <span className="block text-xs text-gray-500 mt-1">{t('agentPanels.llmModelHint')}</span>
+          </>
+        )}
       </Field>
       <fieldset>
         <legend className="block text-xs font-semibold text-gray-600 mb-1">{t('agentPanels.categoriesLabel')}</legend>
@@ -1030,6 +1094,7 @@ export const WebIndexPanel: React.FC<{ agent: ModelAgent; appId: string; isDisab
       {/* Indexed URLs table - ported from the legacy AI Widget LinksTable. Shows the
           rows this agent owns in the scoped app; siteSource carries an agentId, so
           another agent's pages are not in this list even when they share the app. */}
+      <IndexingNotice appId={appId} pending={rows.filter((r) => r.indexStatus === 'pending').length} kind="pages" />
       <div className="border rounded">
         <table className="w-full text-xs">
           <thead className="bg-gray-50">
@@ -1336,6 +1401,7 @@ export const DocsIndexPanel: React.FC<{ agent: ModelAgent; appId: string; isDisa
       {/* Indexed files list - this used to be missing entirely, so users
           got a 'success' toast on upload but saw no confirmation that the
           file landed. Includes a delete affordance per row. */}
+      <IndexingNotice appId={appId} pending={rows.filter((r) => r.indexStatus === 'pending').length} kind="documents" />
       <div className="border rounded">
         <table className="w-full text-xs">
           <thead className="bg-gray-50">

@@ -43,6 +43,7 @@ import { isValidSupportContact, parseBlockedDomains } from '../../utils/suspensi
 import { TsOverrideDraft, draftToOverrides, invalidOverrides, overridesToDraft } from '../../utils/trustSafety';
 import { apiError } from '../../utils/apiError';
 import { hostedAppUrl } from '../../utils/appHost';
+import { AiModels } from './AiModels';
 
 // Lifecycle tab name: "Delete or Archive" replaces the old "Delete" label.
 // The page now exposes both reversible Archive and irreversible Hard delete
@@ -50,6 +51,8 @@ import { hostedAppUrl } from '../../utils/appHost';
 const LIFECYCLE_TAB = 'Delete or Archive';
 // Next to Sign-on options: the account-safety settings sit together.
 const TRUST_SAFETY_TAB = 'Trust & Safety';
+// The App's default chat model and its own AI endpoint (AiModels.tsx).
+const AI_MODELS_TAB = 'AI models';
 
 // 'AI Widget' moved to the App's AI assistant tab (/app/admin/apps/:id/assistant);
 // old ?tab=AI+Widget links are redirected there below.
@@ -64,6 +67,7 @@ const tabs = [
   'Home screen',
   'Menu',
   'Chats',
+  AI_MODELS_TAB,
   // Phase 1 follow-up: AI Bots tab moved out of per-App settings into a top-level
   // /app/admin/agents area (Agents are tenant-scoped, not app-scoped). The "Active Agent"
   // selector inside AI Widget below still handles per-App deployment.
@@ -80,7 +84,7 @@ const LEGACY_CHAT_COMPONENT_TAB = 'Chat component';
 const tabsNew = {
   Publish: ['Web App', 'Mobile App'],
   UI: ['Appearance', 'Sign-on options', TRUST_SAFETY_TAB, 'Home screen', 'Menu'],
-  System: ['Chats', 'Visibility & Privacy', 'API', 'Webhooks', 'Email reports', LIFECYCLE_TAB],
+  System: ['Chats', AI_MODELS_TAB, 'Visibility & Privacy', 'API', 'Webhooks', 'Email reports', LIFECYCLE_TAB],
 };
 
 // `tabs` / `tabsNew` above are internal identifiers (compared against the
@@ -96,6 +100,7 @@ const TAB_LABEL_KEYS: Record<string, string> = {
   'Home screen': 'appSettings.tab.homeScreen',
   Menu: 'appSettings.tab.menu',
   Chats: 'appSettings.tab.chats',
+  [AI_MODELS_TAB]: 'appSettings.tab.aiModels',
   'Visibility & Privacy': 'appSettings.tab.visibilityPrivacy',
   API: 'appSettings.tab.api',
   Webhooks: 'appSettings.tab.webhooks',
@@ -113,6 +118,7 @@ const TAB_INTRO_KEYS: Record<string, string> = {
   'Home screen': 'appGuide.settings.homeScreen',
   Menu: 'appGuide.settings.menu',
   Chats: 'appGuide.settings.chats',
+  [AI_MODELS_TAB]: 'appGuide.settings.aiModels',
   'Visibility & Privacy': 'appGuide.settings.visibility',
   API: 'appGuide.settings.api',
   Webhooks: 'appGuide.settings.webhooks',
@@ -1004,6 +1010,10 @@ export default function AppSettings() {
               broadcastSenderPhotoUrl={broadcastSenderPhotoUrl}
               setBroadcastSenderPhotoUrl={setBroadcastSenderPhotoUrl}
             />
+          </TabPanel>
+
+          <TabPanel key={AI_MODELS_TAB} className="grid grid-rows-1 lg:ml-4 h-full overflow-y-auto">
+            {appId && <AiModels appId={appId} />}
           </TabPanel>
 
           {/* Phase 1 follow-up: AI Bots tab removed (now lives at /app/admin/agents).
