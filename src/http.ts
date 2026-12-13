@@ -1594,7 +1594,9 @@ export type KnowledgeGap = {
 };
 
 export function httpListKnowledgeGaps(idOrAddress: string, status: KnowledgeGapStatus | 'all' = 'open') {
-  return httpV2.get<{ ok: boolean; gaps: KnowledgeGap[]; counts: Record<KnowledgeGapStatus, number> }>(`${agentPath(idOrAddress)}/knowledge-gaps`, {
+  // `limited`: on the Free plan where plans apply, only the most-asked few are
+  // returned and the rest counted (upgrade prompt).
+  return httpV2.get<{ ok: boolean; gaps: KnowledgeGap[]; counts: Record<KnowledgeGapStatus, number>; limited?: { visible: number; hidden: number; plan: string } }>(`${agentPath(idOrAddress)}/knowledge-gaps`, {
     params: { status },
   });
 }

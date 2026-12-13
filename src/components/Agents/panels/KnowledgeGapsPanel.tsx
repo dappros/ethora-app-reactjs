@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
+import { Link } from 'react-router-dom';
 import classNames from 'classnames';
 import { httpListKnowledgeGaps, httpRecheckKnowledgeGaps, httpSetKnowledgeGapStatus, KnowledgeGap, KnowledgeGapStatus } from '../../../http';
 import { useTranslation } from '../../../i18n/useTranslation';
 import { ModelAgent } from '../../../models';
 import { apiError } from '../../../utils/apiError';
+import { useAppStore } from '../../../store/useAppStore';
 
 const fmtDate = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) : '');
 
@@ -21,6 +23,8 @@ export const KnowledgeGapsPanel: React.FC<{ agent: ModelAgent; isDisabled?: bool
   const [busyId, setBusyId] = useState<number | null>(null);
   const [rechecking, setRechecking] = useState(false);
   const [expanded, setExpanded] = useState<number | null>(null);
+  const [limited, setLimited] = useState<{ visible: number; hidden: number } | null>(null);
+  const billingEnabled = useAppStore((s) => s.billingEnabled);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -28,6 +32,7 @@ export const KnowledgeGapsPanel: React.FC<{ agent: ModelAgent; isDisabled?: bool
       const { data } = await httpListKnowledgeGaps(agent.id, status);
       setGaps(data.gaps || []);
       setCounts(data.counts || { open: 0, dismissed: 0, resolved: 0 });
+      setLimited(data.limited && data.limited.hidden > 0 ? data.limited : null);
     } catch (e) {
       toast.error(`${t('agentQuality.loadFailed')} ${apiError(e).message}`);
     } finally {
@@ -159,6 +164,21 @@ export const KnowledgeGapsPanel: React.FC<{ agent: ModelAgent; isDisabled?: bool
             );
           })}
         </ul>
+      )}
+      {limited && (
+        <div className="rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900" data-testid="knowledge-gaps-limited">
+          <span className="font-semibold">
+            {(limited.hidden === 1 ? t('agentQuality.limitedOne') : t('agentQuality.limitedMany').replace('{n}', String(limited.hidden)))}
+          </span>{' '}
+          {t('agentQuality.limitedExplain').replace('{n}', String(limited.visible))}{' '}
+          {billingEnabled ? (
+            <Link to="/app/admin/billing" className="font-semibold underline" data-testid="knowledge-gaps-upgrade">
+              {t('agentQuality.limitedUpgrade')}
+            </Link>
+          ) : (
+            t('agentQuality.limitedPaid')
+          )}
+        </div>
       )}
       <p className="text-xs text-gray-400">{t('agentQuality.gapsPrivacy')}</p>
     </div>
