@@ -1578,6 +1578,62 @@ export function httpDeleteProductFeed(idOrAddress: string, feedId: string, keepP
   });
 }
 
+// Agent quality: questions its knowledge did not answer (knowledge gaps) and
+// test questions with the answer the owner expects (answer checks).
+export type KnowledgeGapStatus = 'open' | 'dismissed' | 'resolved';
+export type KnowledgeGap = {
+  id: number;
+  question: string;
+  examples: string[];
+  asked: number;
+  coverage: 'no' | 'partly';
+  status: KnowledgeGapStatus;
+  firstAt: string;
+  lastAt: string;
+  statusAt: string | null;
+};
+
+export function httpListKnowledgeGaps(idOrAddress: string, status: KnowledgeGapStatus | 'all' = 'open') {
+  return httpV2.get<{ ok: boolean; gaps: KnowledgeGap[]; counts: Record<KnowledgeGapStatus, number> }>(`${agentPath(idOrAddress)}/knowledge-gaps`, {
+    params: { status },
+  });
+}
+
+export function httpSetKnowledgeGapStatus(idOrAddress: string, gapId: number, status: KnowledgeGapStatus) {
+  return httpV2.patch<{ ok: boolean }>(`${agentPath(idOrAddress)}/knowledge-gaps/${gapId}`, { status });
+}
+
+export function httpRecheckKnowledgeGaps(idOrAddress: string) {
+  return httpV2.post<{ ok: boolean; checked: number; resolved: number }>(`${agentPath(idOrAddress)}/knowledge-gaps/recheck`, {}, { timeout: 300000 });
+}
+
+export type AnswerCheckQuestion = { id?: string; question: string; expect: string };
+export type AnswerCheckVerdict = 'pass' | 'partial' | 'fail' | 'error';
+export type AnswerCheckResult = { id: string; question: string; expect: string; answer: string; verdict: AnswerCheckVerdict; reason: string; sources: string[] };
+export type AnswerCheckRun = { id: number; trigger: 'manual' | 'nightly'; startedAt: string; finishedAt: string | null; total: number; passed: number; partial: number; model: string | null };
+export type AnswerChecks = {
+  ok: boolean;
+  questions: (AnswerCheckQuestion & { id: string })[];
+  nightly: boolean;
+  runRequestedAt: string | null;
+  lastRunAt: string | null;
+  runs: AnswerCheckRun[];
+  lastRun: (AnswerCheckRun & { results: AnswerCheckResult[] }) | null;
+  limits: { questions: number; questionChars: number; expectChars: number };
+};
+
+export function httpGetAnswerChecks(idOrAddress: string) {
+  return httpV2.get<AnswerChecks>(`${agentPath(idOrAddress)}/answer-checks`);
+}
+
+export function httpSaveAnswerChecks(idOrAddress: string, body: { questions: AnswerCheckQuestion[]; nightly: boolean }) {
+  return httpV2.put<{ ok: boolean; questions: (AnswerCheckQuestion & { id: string })[] }>(`${agentPath(idOrAddress)}/answer-checks`, body);
+}
+
+export function httpRunAnswerChecks(idOrAddress: string) {
+  return httpV2.post<{ ok: boolean; result: 'queued' | 'already' }>(`${agentPath(idOrAddress)}/answer-checks/run`, {});
+}
+
 export type AgentTryTurn = { role: 'user' | 'assistant'; content: string };
 
 // One turn of the Agent Settings "Try it" chat. Nothing is stored.

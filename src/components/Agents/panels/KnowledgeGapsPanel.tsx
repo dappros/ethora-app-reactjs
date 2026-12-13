@@ -1,0 +1,166 @@
+import { useCallback, useEffect, useState } from 'react';
+import { toast } from 'react-toastify';
+import classNames from 'classnames';
+import { httpListKnowledgeGaps, httpRecheckKnowledgeGaps, httpSetKnowledgeGapStatus, KnowledgeGap, KnowledgeGapStatus } from '../../../http';
+import { useTranslation } from '../../../i18n/useTranslation';
+import { ModelAgent } from '../../../models';
+import { apiError } from '../../../utils/apiError';
+
+const fmtDate = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) : '');
+
+// Questions people asked the agent that its knowledge did not answer (or
+// answered only partly), grouped by meaning, most asked first. The owner adds
+// a page or document that answers them, then checks again; or dismisses the
+// ones that do not matter.
+export const KnowledgeGapsPanel: React.FC<{ agent: ModelAgent; isDisabled?: boolean }> = ({ agent, isDisabled = false }) => {
+  const { t } = useTranslation();
+  const [status, setStatus] = useState<KnowledgeGapStatus>('open');
+  const [gaps, setGaps] = useState<KnowledgeGap[]>([]);
+  const [counts, setCounts] = useState<Record<KnowledgeGapStatus, number>>({ open: 0, dismissed: 0, resolved: 0 });
+  const [loading, setLoading] = useState(true);
+  const [busyId, setBusyId] = useState<number | null>(null);
+  const [rechecking, setRechecking] = useState(false);
+  const [expanded, setExpanded] = useState<number | null>(null);
+
+  const load = useCallback(async () => {
+    setLoading(true);
+    try {
+      const { data } = await httpListKnowledgeGaps(agent.id, status);
+      setGaps(data.gaps || []);
+      setCounts(data.counts || { open: 0, dismissed: 0, resolved: 0 });
+    } catch (e) {
+      toast.error(`${t('agentQuality.loadFailed')} ${apiError(e).message}`);
+    } finally {
+      setLoading(false);
+    }
+  }, [agent.id, status, t]);
+
+  useEffect(() => {
+    void load();
+  }, [load]);
+
+  const setGap = async (gap: KnowledgeGap, next: KnowledgeGapStatus) => {
+    setBusyId(gap.id);
+    try {
+      await httpSetKnowledgeGapStatus(agent.id, gap.id, next);
+      await load();
+    } catch (e) {
+      toast.error(`${t('agentQuality.failed')} ${apiError(e).message}`);
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  const recheck = async () => {
+    setRechecking(true);
+    try {
+      const { data } = await httpRecheckKnowledgeGaps(agent.id);
+      toast.success(t('agentQuality.recheckDone').replace('{resolved}', String(data.resolved)).replace('{checked}', String(data.checked)));
+      await load();
+    } catch (e) {
+      toast.error(`${t('agentQuality.failed')} ${apiError(e).message}`);
+    } finally {
+      setRechecking(false);
+    }
+  };
+
+  const tabs: KnowledgeGapStatus[] = ['open', 'resolved', 'dismissed'];
+
+  return (
+    <div className="space-y-3 max-w-3xl" data-testid="knowledge-gaps">
+      <p className="text-sm text-gray-600">{t('agentQuality.gapsIntro')}</p>
+      <div className="flex flex-wrap items-center gap-2">
+        {tabs.map((s) => (
+          <button
+            key={s}
+            type="button"
+            onClick={() => setStatus(s)}
+            className={classNames(
+              'px-3 py-1 rounded-full text-xs border',
+              status === s ? 'bg-brand-50 border-brand-200 text-brand-600 font-semibold' : 'border-gray-200 text-gray-600 hover:bg-gray-50',
+            )}
+          >
+            {t(`agentQuality.status.${s}`)} ({counts[s] || 0})
+          </button>
+        ))}
+        <div className="flex-1" />
+        {!isDisabled && status === 'open' && counts.open > 0 && (
+          <button
+            type="button"
+            onClick={recheck}
+            disabled={rechecking}
+            className="px-3 py-1.5 rounded bg-brand-500 text-white text-xs disabled:opacity-50"
+            title={t('agentQuality.recheckHint')}
+          >
+            {rechecking ? t('agentQuality.rechecking') : t('agentQuality.recheck')}
+          </button>
+        )}
+      </div>
+
+      {loading ? (
+        <p className="text-sm text-gray-400">{t('agentQuality.loading')}</p>
+      ) : gaps.length === 0 ? (
+        <p className="rounded border border-dashed p-4 text-sm text-gray-500" data-testid="knowledge-gaps-empty">
+          {status === 'open' ? t('agentQuality.gapsEmpty') : t('agentQuality.gapsEmptyOther')}
+        </p>
+      ) : (
+        <ul className="border rounded divide-y">
+          {gaps.map((g) => {
+            const others = g.examples.filter((e) => e.toLowerCase() !== g.question.toLowerCase());
+            return (
+              <li key={g.id} className="p-3 text-sm" data-testid={`knowledge-gap-${g.id}`}>
+                <div className="flex flex-wrap items-start gap-2">
+                  <div className="flex-1 min-w-[14rem]">
+                    <div className="font-medium text-gray-800 break-words">{g.question}</div>
+                    <div className="text-xs text-gray-500 mt-0.5">
+                      <span
+                        className={classNames(
+                          'inline-block rounded px-1.5 py-0.5 mr-2 text-[11px]',
+                          g.coverage === 'no' ? 'bg-red-50 text-red-700' : 'bg-amber-50 text-amber-800',
+                        )}
+                      >
+                        {g.coverage === 'no' ? t('agentQuality.notAnswered') : t('agentQuality.partlyAnswered')}
+                      </span>
+                      {(g.asked === 1 ? t('agentQuality.askedOnce') : t('agentQuality.askedTimes').replace('{n}', String(g.asked))).replace('{date}', fmtDate(g.lastAt))}
+                      {others.length > 0 && (
+                        <button type="button" className="ml-2 underline" onClick={() => setExpanded(expanded === g.id ? null : g.id)}>
+                          {t('agentQuality.alsoAsked').replace('{n}', String(others.length))}
+                        </button>
+                      )}
+                    </div>
+                    {expanded === g.id && (
+                      <ul className="mt-1 ml-3 list-disc text-xs text-gray-600">
+                        {others.map((e) => (
+                          <li key={e}>{e}</li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                  {!isDisabled && (
+                    <div className="flex gap-2 text-xs">
+                      {g.status === 'open' ? (
+                        <>
+                          <button type="button" disabled={busyId === g.id} onClick={() => setGap(g, 'resolved')} className="px-2 py-1 rounded border hover:bg-gray-50">
+                            {t('agentQuality.markFixed')}
+                          </button>
+                          <button type="button" disabled={busyId === g.id} onClick={() => setGap(g, 'dismissed')} className="px-2 py-1 rounded border text-gray-500 hover:bg-gray-50">
+                            {t('agentQuality.dismiss')}
+                          </button>
+                        </>
+                      ) : (
+                        <button type="button" disabled={busyId === g.id} onClick={() => setGap(g, 'open')} className="px-2 py-1 rounded border hover:bg-gray-50">
+                          {t('agentQuality.reopen')}
+                        </button>
+                      )}
+                    </div>
+                  )}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+      <p className="text-xs text-gray-400">{t('agentQuality.gapsPrivacy')}</p>
+    </div>
+  );
+};
