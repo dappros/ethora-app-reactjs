@@ -7,6 +7,7 @@ import { appGuide } from './appGuide';
 import { appSettings1 } from './appSettings1';
 import { appSettings2 } from './appSettings2';
 import { appWebhooks } from './appWebhooks';
+import { aiModels } from './aiModels';
 import { authFlows } from './authFlows';
 import { authShared } from './authShared';
 import { callJoin } from './callJoin';
@@ -55,6 +56,7 @@ const dictionaries = [
   appSettings1,
   appSettings2,
   appWebhooks,
+  aiModels,
   authFlows,
   authShared,
   callJoin,

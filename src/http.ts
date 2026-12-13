@@ -399,6 +399,7 @@ export interface AiUsageRow {
   totalTokens: number;
   cachedInputTokens: number;
   estimatedTokens: number;
+  costUsd?: number; // USD, 2612+
 }
 export interface AppAiUsage {
   from: string;
@@ -428,6 +429,16 @@ export interface AppAiBudget {
   warnAt: number;
   resetsAt: string;
   countedKinds: string[];
+  // Why the App is paused: tokens (`cap`), its dollar cap (`cost_cap`), the
+  // server's dollar cap (`server_cap`) or the App is archived.
+  reason?: 'cap' | 'cost_cap' | 'server_cap' | 'app_inactive' | null;
+  // Dollars (USD), 2612+: today's AI spend and the daily cost caps.
+  costUsedTodayUsd?: number;
+  dailyCostCapUsd?: number;
+  costCapSource?: 'app' | 'server';
+  appDailyCostCapUsd?: number | null;
+  serverDailyCostCapUsd?: number;
+  serverCostUsedTodayUsd?: number;
   // Daily Web Index embedding allowance: pages past it are indexed on a later
   // day. Absent from APIs before it existed.
   indexing?: {
@@ -442,9 +453,47 @@ export function httpGetAppAiBudget(appId: string) {
   return httpV2.get<{ ok: boolean; result: AppAiBudget }>(`/apps/${appId}/ai-budget`);
 }
 
-// Each cap: tokens, 0 for none, null for the server default; omitted = unchanged.
-export function httpSetAppAiBudget(appId: string, caps: { dailyTokenCap?: number | null; dailyIndexingTokenCap?: number | null }) {
+// Each token cap: tokens, 0 for none, null for the server default; the cost
+// cap: USD (an owner may only lower the server default). Omitted = unchanged.
+export function httpSetAppAiBudget(appId: string, caps: { dailyTokenCap?: number | null; dailyIndexingTokenCap?: number | null; dailyCostCapUsd?: number | null }) {
   return httpV2.patch<{ ok: boolean; result: AppAiBudget }>(`/apps/${appId}/ai-budget`, caps);
+}
+
+// AI model settings of an App (backend modules/aiModels). A model is named by
+// a "model ref": a bare id on the server's primary endpoint, or prefixed with
+// its provider (anthropic:, bedrock:, extra:, custom:).
+export type AiModelTier = 'economy' | 'standard' | 'premium';
+export interface AiModelOption {
+  ref: string;
+  label: string;
+  provider: 'openai' | 'anthropic' | 'bedrock' | 'extra' | 'custom';
+  tier: AiModelTier;
+  inputPrice: number; // USD per million tokens
+  outputPrice: number;
+  recommended: boolean;
+  available: boolean;
+  unavailableReason: 'paid_plan' | null;
+}
+export interface AppAiSettings {
+  chatModel: string; // '' = the server default
+  serverDefault: string;
+  providersReachable: boolean;
+  custom: { enabled: boolean; baseUrl: string; model: string; hasKey: boolean; updatedAt: string | null };
+  access: { premiumAllowed: boolean; customAllowed: boolean; gated: boolean; plan: string; multiTenantWarning: boolean };
+  models: AiModelOption[];
+}
+export interface AppAiSettingsUpdate {
+  chatModel?: string;
+  // apiKey: a string sets it, '' removes it, absent keeps it.
+  custom?: { enabled?: boolean; baseUrl?: string; model?: string; apiKey?: string };
+}
+
+export function httpGetAppAiSettings(appId: string) {
+  return httpV2.get<{ ok: boolean; result: AppAiSettings }>(`/apps/${appId}/ai-settings`);
+}
+
+export function httpSetAppAiSettings(appId: string, body: AppAiSettingsUpdate) {
+  return httpV2.put<{ ok: boolean; result: AppAiSettings }>(`/apps/${appId}/ai-settings`, body);
 }
 
 // Hosted plans (backend modules/billing). `enabled` is false on self-hosted
