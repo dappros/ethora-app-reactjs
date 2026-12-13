@@ -44,6 +44,7 @@ import {
   httpGetAppAiSettings,
 } from '../../../http';
 import { ModelOptions } from '../../AiModelOptions';
+import { IndexingNotice } from '../../IndexingNotice';
 import { useSiteCrawlEvents, SiteCrawlEvent } from '../../../hooks/useSiteCrawlEvents';
 import { useTranslation } from '../../../i18n/useTranslation';
 import { ModelAgent, ModelAppDefaulRooom, ModelBotInstance } from '../../../models';
@@ -1093,6 +1094,7 @@ export const WebIndexPanel: React.FC<{ agent: ModelAgent; appId: string; isDisab
       {/* Indexed URLs table - ported from the legacy AI Widget LinksTable. Shows the
           rows this agent owns in the scoped app; siteSource carries an agentId, so
           another agent's pages are not in this list even when they share the app. */}
+      <IndexingNotice appId={appId} pending={rows.filter((r) => r.indexStatus === 'pending').length} kind="pages" />
       <div className="border rounded">
         <table className="w-full text-xs">
           <thead className="bg-gray-50">
@@ -1399,6 +1401,7 @@ export const DocsIndexPanel: React.FC<{ agent: ModelAgent; appId: string; isDisa
       {/* Indexed files list - this used to be missing entirely, so users
           got a 'success' toast on upload but saw no confirmation that the
           file landed. Includes a delete affordance per row. */}
+      <IndexingNotice appId={appId} pending={rows.filter((r) => r.indexStatus === 'pending').length} kind="documents" />
       <div className="border rounded">
         <table className="w-full text-xs">
           <thead className="bg-gray-50">
