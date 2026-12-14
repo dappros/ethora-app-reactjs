@@ -334,6 +334,144 @@ const rows: Record<string, [string, string, string]> = {
   'community.sv.res.several': ['More than one choice possible', 'Plusieurs choix possibles', 'Se puede elegir más de una'],
   'community.sv.rating.poor': ['Poor', 'Mauvais', 'Malo'],
   'community.sv.rating.excellent': ['Excellent', 'Excellent', 'Excelente'],
+
+  'community.set.analytics': ['Analytics', 'Mesure d’audience', 'Analítica'],
+  'community.set.analytics.hint': [
+    'The pages load a tag only when its ID is set, and tell it when someone opens a chat, writes, votes, answers a survey, joins a forum or starts a topic.',
+    'Les pages ne chargent une balise que si son identifiant est renseigné, et lui signalent quand quelqu’un ouvre une discussion, écrit, vote, répond à un sondage, rejoint un forum ou crée un sujet.',
+    'Las páginas solo cargan una etiqueta si su ID está puesto, y le avisan cuando alguien abre un chat, escribe, vota, responde una encuesta, se une a un foro o inicia un tema.',
+  ],
+  'community.set.googleTagId': ['Google tag ID', 'Identifiant de balise Google', 'ID de etiqueta de Google'],
+  'community.set.clarityId': ['Microsoft Clarity project ID', 'Identifiant de projet Microsoft Clarity', 'ID de proyecto de Microsoft Clarity'],
+
+  'community.set.website': ['Your website', 'Votre site web', 'Tu sitio web'],
+  'community.set.website.hint': [
+    'Its name before the community’s in the top bar, and your links in the top bar and the footer. They open in the same tab. Not shown when the community is inside an app.',
+    'Son nom avant celui de la communauté dans la barre du haut, et vos liens dans la barre du haut et le pied de page. Ils s’ouvrent dans le même onglet. Rien de cela quand la communauté est dans une application.',
+    'Su nombre antes del de la comunidad en la barra superior, y tus enlaces en la barra superior y el pie de página. Se abren en la misma pestaña. No se muestran cuando la comunidad está dentro de una app.',
+  ],
+  'community.set.siteLink.label': ['Name of your site', 'Nom de votre site', 'Nombre de tu sitio'],
+  'community.set.siteLink.url': ['Its address (https)', 'Son adresse (https)', 'Su dirección (https)'],
+  'community.set.links': ['Links, up to 6', 'Liens, 6 au plus', 'Enlaces, hasta 6'],
+  'community.set.link.label': ['Label', 'Libellé', 'Texto'],
+  'community.set.link.url': ['Address (https)', 'Adresse (https)', 'Dirección (https)'],
+  'community.set.link.up': ['Move up', 'Monter', 'Subir'],
+  'community.set.link.down': ['Move down', 'Descendre', 'Bajar'],
+  'community.set.link.remove': ['Remove', 'Retirer', 'Quitar'],
+  'community.set.link.add': ['Add a link', 'Ajouter un lien', 'Añadir un enlace'],
+
+  'community.guide.title': ['Put the community on your website', 'Mettre la communauté sur votre site web', 'Poner la comunidad en tu sitio web'],
+  'community.guide.intro': [
+    'There are two ways. Either way, search engines list the pages only at the public address.',
+    'Il y a deux façons de faire. Dans les deux cas, les moteurs de recherche ne référencent les pages qu’à l’adresse publique.',
+    'Hay dos maneras. En las dos, los buscadores solo muestran las páginas en la dirección pública.',
+  ],
+  'community.guide.sub.title': ['1. A subdomain of its own (community.example.com)', '1. Un sous-domaine à elle (community.example.com)', '1. Un subdominio propio (community.example.com)'],
+  'community.guide.sub.dns': ['Create this DNS record where your domain is managed:', 'Créez cet enregistrement DNS là où votre domaine est géré :', 'Crea este registro DNS donde se gestiona tu dominio:'],
+  'community.guide.dns': ['DNS record', 'Enregistrement DNS', 'Registro DNS'],
+  'community.guide.sub.cloud': [
+    'On a hosted service, its operator has to add the host name to the server and issues the certificate: ask them.',
+    'Sur un service hébergé, son opérateur doit ajouter le nom d’hôte au serveur et émet le certificat : demandez-le-lui.',
+    'En un servicio alojado, su operador tiene que añadir el nombre de host al servidor y emite el certificado: pídeselo.',
+  ],
+  'community.guide.sub.self': [
+    'On your own server: add the name to community.hosts in deploy.yml (host install) or pass --community-hosts to configure.sh (compose). The certificate comes from Let’s Encrypt within minutes.',
+    'Sur votre propre serveur : ajoutez le nom à community.hosts dans deploy.yml (installation sur l’hôte) ou passez --community-hosts à configure.sh (compose). Le certificat vient de Let’s Encrypt en quelques minutes.',
+    'En tu propio servidor: añade el nombre a community.hosts en deploy.yml (instalación en el host) o pasa --community-hosts a configure.sh (compose). El certificado llega de Let’s Encrypt en pocos minutos.',
+  ],
+  'community.guide.sub.then': [
+    'Then put {name} in “Host names of its own” and {url} in “Public address”.',
+    'Puis indiquez {name} dans « Noms d’hôte propres » et {url} dans « Adresse publique ».',
+    'Después pon {name} en «Nombres de host propios» y {url} en «Dirección pública».',
+  ],
+  'community.guide.path.title': ['2. A path on your site (example.com/community)', '2. Un chemin de votre site (example.com/community)', '2. Una ruta de tu sitio (example.com/community)'],
+  'community.guide.path.text': [
+    'Your site’s proxy passes /community/ unchanged to the API, with the two headers below. It does not pass on your site’s cookies, and it keeps X-Forwarded-Host. Put the lines inside your site’s server block, or deploy the Worker on the route example.com/community*.',
+    'Le proxy de votre site transmet /community/ tel quel à l’API, avec les deux en-têtes ci-dessous. Il ne transmet pas les cookies de votre site et conserve X-Forwarded-Host. Placez les lignes dans le bloc serveur de votre site, ou déployez le Worker sur la route example.com/community*.',
+    'El proxy de tu sitio pasa /community/ sin cambios a la API, con las dos cabeceras de abajo. No pasa las cookies de tu sitio y conserva X-Forwarded-Host. Pon las líneas dentro del bloque de servidor de tu sitio, o despliega el Worker en la ruta example.com/community*.',
+  ],
+  'community.guide.nginx': ['nginx', 'nginx', 'nginx'],
+  'community.guide.caddy': ['Caddy', 'Caddy', 'Caddy'],
+  'community.guide.apache': ['Apache (mod_proxy, mod_headers)', 'Apache (mod_proxy, mod_headers)', 'Apache (mod_proxy, mod_headers)'],
+  'community.guide.worker': ['Cloudflare Worker, for a site with no server of its own', 'Cloudflare Worker, pour un site sans serveur à lui', 'Cloudflare Worker, para un sitio sin servidor propio'],
+  'community.guide.path.then': [
+    'Then put {url} in “Public address” and turn on “Let search engines list the pages”.',
+    'Puis indiquez {url} dans « Adresse publique » et activez « Autoriser les moteurs de recherche à référencer les pages ».',
+    'Después pon {url} en «Dirección pública» y activa «Permitir que los buscadores muestren las páginas».',
+  ],
+  'community.guide.lessons': ['Good to know', 'Bon à savoir', 'Conviene saber'],
+  'community.guide.lesson.cache': [
+    'A CDN must not cache the HTML of this path. On Cloudflare: a Cache Rule that bypasses the cache for the path, then purge the path once.',
+    'Un CDN ne doit pas mettre en cache le HTML de ce chemin. Sur Cloudflare : une Cache Rule qui contourne le cache pour le chemin, puis une purge du chemin, une fois.',
+    'Una CDN no debe guardar en caché el HTML de esta ruta. En Cloudflare: una Cache Rule que omite la caché para la ruta y, una vez, una purga de la ruta.',
+  ],
+  'community.guide.lesson.inject': [
+    'Turn off what rewrites the HTML or adds scripts on this path (Cloudflare Rocket Loader, Email Address Obfuscation and the like). On Cloudflare, a Configuration Rule for the path does it.',
+    'Désactivez ce qui réécrit le HTML ou ajoute des scripts sur ce chemin (Cloudflare Rocket Loader, Email Address Obfuscation et autres). Sur Cloudflare, une Configuration Rule pour le chemin s’en charge.',
+    'Desactiva lo que reescribe el HTML o añade scripts en esta ruta (Cloudflare Rocket Loader, Email Address Obfuscation y similares). En Cloudflare lo hace una Configuration Rule para la ruta.',
+  ],
+  'community.guide.lesson.slash': ['Keep the slash at the end: /community/.', 'Gardez la barre oblique finale : /community/.', 'Mantén la barra final: /community/.'],
+  'community.guide.lesson.old': [
+    'Files of an older forum on the same path, such as images, can stay on the old server: leave their sub-paths out of the proxy.',
+    'Les fichiers d’un ancien forum sur le même chemin, comme les images, peuvent rester sur l’ancien serveur : excluez leurs sous-chemins du proxy.',
+    'Los archivos de un foro anterior en la misma ruta, como las imágenes, pueden quedarse en el servidor antiguo: deja sus subrutas fuera del proxy.',
+  ],
+  'community.guide.copy': ['Copy', 'Copier', 'Copiar'],
+  'community.guide.copied': ['Copied', 'Copié', 'Copiado'],
+
+  'community.check.button': ['Check my address', 'Vérifier mon adresse', 'Comprobar mi dirección'],
+  'community.check.running': ['Checking...', 'Vérification...', 'Comprobando...'],
+  'community.check.hint': [
+    'Fetches the saved public address from the server, as a visitor would. Save first.',
+    'Récupère l’adresse publique enregistrée depuis le serveur, comme le ferait un visiteur. Enregistrez d’abord.',
+    'Abre la dirección pública guardada desde el servidor, como lo haría un visitante. Guarda primero.',
+  ],
+  'community.check.at': ['Checked {address}', '{address} vérifiée', 'Comprobada {address}'],
+  'community.check.ok': [
+    'All good: the community answers at this address, nothing caches it or adds to it, and search engines may list it.',
+    'Tout va bien : la communauté répond à cette adresse, rien ne la met en cache ni n’y ajoute quoi que ce soit, et les moteurs de recherche peuvent la référencer.',
+    'Todo bien: la comunidad responde en esta dirección, nada la guarda en caché ni le añade nada, y los buscadores pueden mostrarla.',
+  ],
+  'community.check.unreachable': [
+    'The server could not reach this address.',
+    'Le serveur n’a pas pu joindre cette adresse.',
+    'El servidor no pudo llegar a esta dirección.',
+  ],
+  'community.check.redirected': [
+    'The address sends visitors on to another one. Put the final address in “Public address”.',
+    'L’adresse renvoie les visiteurs vers une autre. Indiquez l’adresse finale dans « Adresse publique ».',
+    'La dirección envía a los visitantes a otra. Pon la dirección final en «Dirección pública».',
+  ],
+  'community.check.not_ours': [
+    'Something else answers at this address, not this community. Check the proxy and the X-Community-App header.',
+    'Autre chose répond à cette adresse, pas cette communauté. Vérifiez le proxy et l’en-tête X-Community-App.',
+    'En esta dirección responde otra cosa, no esta comunidad. Revisa el proxy y la cabecera X-Community-App.',
+  ],
+  'community.check.base_missing': [
+    'The community answers, but its links do not start with the public path: the X-Community-Base header is missing or wrong.',
+    'La communauté répond, mais ses liens ne commencent pas par le chemin public : l’en-tête X-Community-Base manque ou est faux.',
+    'La comunidad responde, pero sus enlaces no empiezan por la ruta pública: falta la cabecera X-Community-Base o es incorrecta.',
+  ],
+  'community.check.cached': [
+    'A CDN keeps copies of the pages, so people see old ones. Bypass the cache for this path.',
+    'Un CDN garde des copies des pages, et l’on voit d’anciennes versions. Contournez le cache pour ce chemin.',
+    'Una CDN guarda copias de las páginas y se ven versiones antiguas. Omite la caché para esta ruta.',
+  ],
+  'community.check.noindex': [
+    'The pages tell search engines not to list them, although they may. Check that the proxy keeps X-Forwarded-Host and that the public address is right.',
+    'Les pages demandent aux moteurs de recherche de ne pas les référencer, alors qu’ils le peuvent. Vérifiez que le proxy conserve X-Forwarded-Host et que l’adresse publique est juste.',
+    'Las páginas piden a los buscadores que no las muestren, aunque pueden. Revisa que el proxy conserve X-Forwarded-Host y que la dirección pública sea correcta.',
+  ],
+  'community.check.injected': [
+    'Something adds or rewrites scripts on the way, and the page blocks them. Turn it off for this path (Rocket Loader, email obfuscation).',
+    'Quelque chose ajoute ou réécrit des scripts en chemin, et la page les bloque. Désactivez-le pour ce chemin (Rocket Loader, masquage des e-mails).',
+    'Algo añade o reescribe scripts por el camino y la página los bloquea. Desactívalo para esta ruta (Rocket Loader, ocultación de correos).',
+  ],
+  'community.check.sitemap_missing': [
+    'The sitemap does not answer at this address (sitemap.xml).',
+    'Le plan du site ne répond pas à cette adresse (sitemap.xml).',
+    'El mapa del sitio no responde en esta dirección (sitemap.xml).',
+  ],
 };
 
 const column = (i: 0 | 1 | 2) => Object.fromEntries(Object.entries(rows).map(([k, v]) => [k, v[i]]));

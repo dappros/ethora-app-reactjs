@@ -25,6 +25,8 @@ interface MountOptions {
   // What the member has typed by the time the chat is there.
   draft?: () => string;
   refresh: () => Promise<{ accessToken: string; refreshToken?: string; xmppPassword?: string; fileToken?: string } | null>;
+  // Told when the member has sent a message (the page's analytics).
+  onSent?: () => void;
 }
 
 // React reads a text field through its own value setter; assigning .value
@@ -61,6 +63,15 @@ function mount(el: HTMLElement, o: MountOptions): Promise<void> {
     chatHeaderSettings: { hide: true, disableCreate: true, hideSearch: true },
     colors: { primary: o.primary, secondary: o.dark ? '#1b2436' : '#f3f6fc' },
     colorScheme: o.dark ? 'dark' : 'light',
+    eventHandlers: {
+      onMessageSent: () => {
+        try {
+          o.onSent?.();
+        } catch {
+          // The page's own business; the chat goes on.
+        }
+      },
+    },
   } as unknown as ChatConfig;
 
   createRoot(el).render(

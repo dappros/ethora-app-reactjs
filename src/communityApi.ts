@@ -59,6 +59,20 @@ export interface CommunityInsights {
   perForum: { forum: string; members?: number; topics: number; replies: number; views: number; week: number; unanswered: number }[];
 }
 
+export interface WebsiteLink {
+  label: string;
+  url: string;
+}
+
+// What "Check my address" found (backend community/addressCheck.js).
+export type AddressFindingCode = 'ok' | 'unreachable' | 'redirected' | 'not_ours' | 'base_missing' | 'cached' | 'noindex' | 'injected' | 'sitemap_missing';
+
+export interface AddressCheck {
+  address: string;
+  checkedAt: string;
+  findings: { code: AddressFindingCode; detail?: string }[];
+}
+
 export interface CommunitySettings {
   enabled: boolean;
   title: string;
@@ -79,6 +93,11 @@ export interface CommunitySettings {
   publishAiAnswers?: boolean;
   publishOpenQuestions?: boolean;
   answerOpenQuestions?: boolean;
+  // Not from a server older than these.
+  googleTagId?: string;
+  clarityId?: string;
+  siteLink?: WebsiteLink;
+  links?: WebsiteLink[];
   url: string | null;
 }
 
@@ -203,6 +222,11 @@ export interface SurveyResults {
   }[];
 }
 
+// This install's API, where a website's proxy sends the community's pages.
+export function apiOrigin(): string {
+  return new URL(String(httpV2.defaults.baseURL || '/v2'), window.location.origin).origin;
+}
+
 type R<T> = { result: T };
 const base = (appId: string) => `/apps/${encodeURIComponent(appId)}/community`;
 const unwrap = <T>(p: Promise<{ data: R<T> }>): Promise<T> => p.then((r) => r.data.result);
@@ -210,6 +234,7 @@ const unwrap = <T>(p: Promise<{ data: R<T> }>): Promise<T> => p.then((r) => r.da
 export const communityApi = {
   settings: (appId: string) => unwrap(httpV2.get<R<CommunitySettings>>(`${base(appId)}/settings`)),
   saveSettings: (appId: string, patch: Partial<CommunitySettings>) => unwrap(httpV2.put<R<CommunitySettings>>(`${base(appId)}/settings`, patch)),
+  checkAddress: (appId: string) => unwrap(httpV2.post<R<AddressCheck>>(`${base(appId)}/check-address`)),
   choices: (appId: string) => unwrap(httpV2.get<R<CommunityChoices>>(`${base(appId)}/choices`)),
   forums: (appId: string) => unwrap(httpV2.get<R<CommunityForum[]>>(`${base(appId)}/forums`)),
   addForum: (appId: string, body: Partial<CommunityForum>) => unwrap(httpV2.post<R<CommunityForum>>(`${base(appId)}/forums`, body)),
