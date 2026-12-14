@@ -4,7 +4,7 @@ import { SITE_PATH, siteSnippets } from '../../src/components/Community/siteSnip
 
 // Community > Settings > "Put the community on your website": every snippet
 // names this App and this install's API, passes the path unchanged with the
-// two headers, keeps the visitor's host and drops the site's cookies.
+// three headers (App, path, the visitor's host) and drops the site's cookies.
 
 const appId = '0123456789abcdef01234567';
 const s = siteSnippets(appId, 'https://api.example.net/v2');
