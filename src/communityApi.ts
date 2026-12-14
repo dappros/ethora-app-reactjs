@@ -78,6 +78,7 @@ export interface CommunitySettings {
   hosts?: string[];
   publishAiAnswers?: boolean;
   publishOpenQuestions?: boolean;
+  answerOpenQuestions?: boolean;
   url: string | null;
 }
 

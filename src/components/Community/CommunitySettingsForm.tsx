@@ -50,8 +50,8 @@ export function CommunitySettingsForm({ appId, settings, onSaved }: { appId: str
   const save = async () => {
     setSaving(true);
     try {
-      const { enabled, title, intro, publicChats, assistantChats, publishAiAnswers, publishOpenQuestions, sourceRooms, answerAgentId, answerDelaySec, transcriptsIndexed, pagesIndexed, feedWeights, showHarvestAuthors, theme, teamName, baseUrl, hosts } = s;
-      onSaved(await communityApi.saveSettings(appId, { enabled, title, intro, publicChats, assistantChats, publishAiAnswers, publishOpenQuestions, sourceRooms, answerAgentId, answerDelaySec, transcriptsIndexed, pagesIndexed, feedWeights, showHarvestAuthors, theme, teamName, baseUrl, hosts }));
+      const { enabled, title, intro, publicChats, assistantChats, publishAiAnswers, publishOpenQuestions, answerOpenQuestions, sourceRooms, answerAgentId, answerDelaySec, transcriptsIndexed, pagesIndexed, feedWeights, showHarvestAuthors, theme, teamName, baseUrl, hosts } = s;
+      onSaved(await communityApi.saveSettings(appId, { enabled, title, intro, publicChats, assistantChats, publishAiAnswers, publishOpenQuestions, answerOpenQuestions, sourceRooms, answerAgentId, answerDelaySec, transcriptsIndexed, pagesIndexed, feedWeights, showHarvestAuthors, theme, teamName, baseUrl, hosts }));
       toast.success(t('community.saved'));
     } catch (e) {
       toast.error(apiError(e).message);
@@ -176,6 +176,12 @@ export function CommunitySettingsForm({ appId, settings, onSaved }: { appId: str
         <div className={s.assistantChats === 'auto' ? '' : '-mt-3'}>
           <Check label={t('community.set.openQuestions')} checked={Boolean(s.publishOpenQuestions)} onChange={(publishOpenQuestions) => set({ publishOpenQuestions })} />
           <p className="mt-1 text-sm text-gray-600">{t('community.set.openQuestions.hint')}</p>
+          {s.publishOpenQuestions && s.answerAgentId && (
+            <div className="mt-2">
+              <Check label={t('community.set.answerOpen')} checked={Boolean(s.answerOpenQuestions)} onChange={(answerOpenQuestions) => set({ answerOpenQuestions })} />
+              <p className="mt-1 text-sm text-gray-600">{t('community.set.answerOpen.hint')}</p>
+            </div>
+          )}
         </div>
       )}
 
