@@ -180,6 +180,12 @@ const rows: Record<string, [string, string, string]> = {
     'Elles apparaissent comme questions ouvertes, pour que l’équipe ou un membre y réponde. Désactivé : elles attendent dans la file de validation.',
     'Aparecen como preguntas abiertas, para que el equipo o un miembro las responda. Desactivado: esperan en la cola de revisión.',
   ],
+  'community.set.answerOpen': ['Let the assistant try them first', 'Laisser l’assistant y répondre d’abord', 'Dejar que el asistente las intente primero'],
+  'community.set.answerOpen.hint': [
+    'When an open question is published, the assistant answers it once in its chat, with its AI mark. People can still answer.',
+    'Quand une question ouverte est publiée, l’assistant y répond une fois dans sa discussion, avec sa marque IA. Les membres peuvent toujours répondre.',
+    'Cuando se publica una pregunta abierta, el asistente la responde una vez en su chat, con su marca de IA. Las personas pueden seguir respondiendo.',
+  ],
   'community.set.hosts': ['Host names of its own', 'Noms d’hôte propres', 'Nombres de host propios'],
   'community.set.hosts.hint': [
     'Separated by commas. The server must send these names to the API: ask whoever runs it.',
