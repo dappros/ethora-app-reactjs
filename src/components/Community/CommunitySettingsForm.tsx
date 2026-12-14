@@ -4,6 +4,8 @@ import { CommunityChoices, CommunitySettings, CommunityTheme, FeedWeights, Harve
 import { useTranslation } from '../../i18n/useTranslation';
 import { apiError } from '../../utils/apiError';
 import { field, labelClass, primary } from './ReviewQueue';
+import { AddressCheckButton, SiteGuide } from './SiteGuide';
+import { WebsiteLinks } from './WebsiteLinks';
 
 const WEIGHTS: (keyof FeedWeights)[] = ['member', 'subject', 'recency', 'popularity'];
 const COLORS: ('primary' | 'accent' | 'headerBg' | 'headerInk')[] = ['primary', 'accent', 'headerBg', 'headerInk'];
@@ -50,8 +52,8 @@ export function CommunitySettingsForm({ appId, settings, onSaved }: { appId: str
   const save = async () => {
     setSaving(true);
     try {
-      const { enabled, title, intro, publicChats, assistantChats, publishAiAnswers, publishOpenQuestions, answerOpenQuestions, sourceRooms, answerAgentId, answerDelaySec, transcriptsIndexed, pagesIndexed, feedWeights, showHarvestAuthors, theme, teamName, baseUrl, hosts } = s;
-      onSaved(await communityApi.saveSettings(appId, { enabled, title, intro, publicChats, assistantChats, publishAiAnswers, publishOpenQuestions, answerOpenQuestions, sourceRooms, answerAgentId, answerDelaySec, transcriptsIndexed, pagesIndexed, feedWeights, showHarvestAuthors, theme, teamName, baseUrl, hosts }));
+      const { enabled, title, intro, publicChats, assistantChats, publishAiAnswers, publishOpenQuestions, answerOpenQuestions, sourceRooms, answerAgentId, answerDelaySec, transcriptsIndexed, pagesIndexed, feedWeights, showHarvestAuthors, theme, teamName, baseUrl, hosts, googleTagId, clarityId, siteLink, links } = s;
+      onSaved(await communityApi.saveSettings(appId, { enabled, title, intro, publicChats, assistantChats, publishAiAnswers, publishOpenQuestions, answerOpenQuestions, sourceRooms, answerAgentId, answerDelaySec, transcriptsIndexed, pagesIndexed, feedWeights, showHarvestAuthors, theme, teamName, baseUrl, hosts, googleTagId, clarityId, siteLink, links }));
       toast.success(t('community.saved'));
     } catch (e) {
       toast.error(apiError(e).message);
@@ -90,6 +92,13 @@ export function CommunitySettingsForm({ appId, settings, onSaved }: { appId: str
         />
         <span className="mt-1 block text-sm text-gray-600">{t('community.set.hosts.hint')}</span>
       </label>
+
+      <SiteGuide appId={appId} />
+      <AddressCheckButton appId={appId} />
+
+      {s.siteLink !== undefined && (
+        <WebsiteLinks siteLink={s.siteLink} links={s.links || []} onChange={(patch) => set(patch)} />
+      )}
 
       <fieldset data-testid="community-theme">
         <legend className={labelClass}>{t('community.set.theme')}</legend>
@@ -220,6 +229,22 @@ export function CommunitySettingsForm({ appId, settings, onSaved }: { appId: str
       </fieldset>
       <Check label={t('community.set.pagesIndexed')} checked={s.pagesIndexed} onChange={(pagesIndexed) => set({ pagesIndexed })} />
       <Check label={t('community.set.transcripts')} checked={s.transcriptsIndexed} onChange={(transcriptsIndexed) => set({ transcriptsIndexed })} />
+      {s.googleTagId !== undefined && (
+        <fieldset data-testid="community-analytics">
+          <legend className={labelClass}>{t('community.set.analytics')}</legend>
+          <p className="mb-2 text-sm text-gray-600">{t('community.set.analytics.hint')}</p>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <label>
+              <span className="mb-1 block text-sm">{t('community.set.googleTagId')}</span>
+              <input className={field} placeholder="G-XXXXXXXXXX" pattern="[Gg]-[A-Za-z0-9]{4,20}" maxLength={22} value={s.googleTagId} onChange={(e) => set({ googleTagId: e.target.value.trim() })} />
+            </label>
+            <label>
+              <span className="mb-1 block text-sm">{t('community.set.clarityId')}</span>
+              <input className={field} placeholder="abcdef1234" pattern="[A-Za-z0-9]{6,20}" maxLength={20} value={s.clarityId || ''} onChange={(e) => set({ clarityId: e.target.value.trim() })} />
+            </label>
+          </div>
+        </fieldset>
+      )}
       <div>
         <button type="submit" className={primary} disabled={saving}>{t('community.save')}</button>
       </div>
