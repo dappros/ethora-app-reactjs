@@ -386,9 +386,9 @@ const rows: Record<string, [string, string, string]> = {
   ],
   'community.guide.path.title': ['2. A path on your site (example.com/community)', '2. Un chemin de votre site (example.com/community)', '2. Una ruta de tu sitio (example.com/community)'],
   'community.guide.path.text': [
-    'Your site’s proxy passes /community/ unchanged to the API, with the two headers below. It does not pass on your site’s cookies, and it keeps X-Forwarded-Host. Put the lines inside your site’s server block, or deploy the Worker on the route example.com/community*.',
-    'Le proxy de votre site transmet /community/ tel quel à l’API, avec les deux en-têtes ci-dessous. Il ne transmet pas les cookies de votre site et conserve X-Forwarded-Host. Placez les lignes dans le bloc serveur de votre site, ou déployez le Worker sur la route example.com/community*.',
-    'El proxy de tu sitio pasa /community/ sin cambios a la API, con las dos cabeceras de abajo. No pasa las cookies de tu sitio y conserva X-Forwarded-Host. Pon las líneas dentro del bloque de servidor de tu sitio, o despliega el Worker en la ruta example.com/community*.',
+    'Your site’s proxy passes /community/ unchanged to the API, with the three headers below. It does not pass on your site’s cookies. Put the lines inside your site’s server block, or deploy the Worker on the route example.com/community*.',
+    'Le proxy de votre site transmet /community/ tel quel à l’API, avec les trois en-têtes ci-dessous. Il ne transmet pas les cookies de votre site. Placez les lignes dans le bloc serveur de votre site, ou déployez le Worker sur la route example.com/community*.',
+    'El proxy de tu sitio pasa /community/ sin cambios a la API, con las tres cabeceras de abajo. No pasa las cookies de tu sitio. Pon las líneas dentro del bloque de servidor de tu sitio, o despliega el Worker en la ruta example.com/community*.',
   ],
   'community.guide.nginx': ['nginx', 'nginx', 'nginx'],
   'community.guide.caddy': ['Caddy', 'Caddy', 'Caddy'],
@@ -458,9 +458,9 @@ const rows: Record<string, [string, string, string]> = {
     'Una CDN guarda copias de las páginas y se ven versiones antiguas. Omite la caché para esta ruta.',
   ],
   'community.check.noindex': [
-    'The pages tell search engines not to list them, although they may. Check that the proxy keeps X-Forwarded-Host and that the public address is right.',
-    'Les pages demandent aux moteurs de recherche de ne pas les référencer, alors qu’ils le peuvent. Vérifiez que le proxy conserve X-Forwarded-Host et que l’adresse publique est juste.',
-    'Las páginas piden a los buscadores que no las muestren, aunque pueden. Revisa que el proxy conserve X-Forwarded-Host y que la dirección pública sea correcta.',
+    'The pages tell search engines not to list them, although they may. Check that the proxy sends X-Community-Host and that the public address is right.',
+    'Les pages demandent aux moteurs de recherche de ne pas les référencer, alors qu’ils le peuvent. Vérifiez que le proxy envoie X-Community-Host et que l’adresse publique est juste.',
+    'Las páginas piden a los buscadores que no las muestren, aunque pueden. Revisa que el proxy envíe X-Community-Host y que la dirección pública sea correcta.',
   ],
   'community.check.injected': [
     'Something adds or rewrites scripts on the way, and the page blocks them. Turn it off for this path (Rocket Loader, email obfuscation).',
