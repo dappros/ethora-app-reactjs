@@ -1,4 +1,4 @@
-// Diagnostic probe for an agent's Unanswered and Answer checks tabs
+// Diagnostic probe for an agent's Knowledge gaps and Answer checks tabs
 // (Agent settings). API part: saves a few answer check questions, runs them,
 // waits for the graded run, lists knowledge gaps and dismisses / reopens one.
 // UI part: logs in and screenshots both tabs.
@@ -103,9 +103,9 @@ await page.click('button[type="submit"]');
 await page.waitForURL(/\/app\//, { timeout: 15000 }).catch(() => {});
 
 const settingsUrl = `${QA_BASE}/app/admin/agents/${AGENT_ID}/settings`;
-await page.goto(`${settingsUrl}?tab=Unanswered`, { waitUntil: 'domcontentloaded' });
+await page.goto(`${settingsUrl}?tab=${encodeURIComponent('Knowledge gaps')}`, { waitUntil: 'domcontentloaded' });
 const gapsPanel = page.getByTestId('knowledge-gaps');
-check('Unanswered tab renders', await gapsPanel.waitFor({ timeout: 15000 }).then(() => true).catch(() => false));
+check('Knowledge gaps tab renders', await gapsPanel.waitFor({ timeout: 15000 }).then(() => true).catch(() => false));
 await page.waitForTimeout(1500);
 await page.screenshot({ path: `${OUT_DIR}/agent-unanswered.png`, fullPage: true });
 

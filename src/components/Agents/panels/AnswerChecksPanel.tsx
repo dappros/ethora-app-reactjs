@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { toast } from 'react-toastify';
 import classNames from 'classnames';
-import { AnswerCheckQuestion, AnswerChecks, AnswerCheckVerdict, httpGetAnswerChecks, httpRunAnswerChecks, httpSaveAnswerChecks } from '../../../http';
+import { AnswerCheckQuestion, AnswerChecks, AnswerCheckSuggestion, AnswerCheckVerdict, httpAnswerCheckSuggestions, httpGetAnswerChecks, httpRunAnswerChecks, httpSaveAnswerChecks } from '../../../http';
 import { useTranslation } from '../../../i18n/useTranslation';
 import { ModelAgent } from '../../../models';
 import { apiError } from '../../../utils/apiError';
@@ -33,6 +33,8 @@ export const AnswerChecksPanel: React.FC<{ agent: ModelAgent; isDisabled?: boole
   const [starting, setStarting] = useState(false);
   const [open, setOpen] = useState<string | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // Answered community topics to add as checks (only when the App has a community).
+  const [suggestions, setSuggestions] = useState<AnswerCheckSuggestion[]>([]);
 
   const load = useCallback(
     async (keepEdits = false) => {
@@ -54,6 +56,12 @@ export const AnswerChecksPanel: React.FC<{ agent: ModelAgent; isDisabled?: boole
   useEffect(() => {
     void load();
   }, [load]);
+
+  useEffect(() => {
+    httpAnswerCheckSuggestions(agent.id)
+      .then((r) => setSuggestions(r.data.items || []))
+      .catch(() => setSuggestions([]));
+  }, [agent.id, data?.questions?.length]);
 
   // While a run is queued or running, look again every few seconds.
   const running = Boolean(data?.runRequestedAt) || Boolean(data?.runs?.[0] && !data.runs[0].finishedAt);
@@ -251,6 +259,44 @@ export const AnswerChecksPanel: React.FC<{ agent: ModelAgent; isDisabled?: boole
         )}
         <p className="text-xs text-gray-400">{t('agentQuality.nightlyNote')}</p>
       </div>
+
+      {!isDisabled && suggestions.filter((sg) => !questions.some((q) => q.question.trim().toLowerCase() === sg.question.trim().toLowerCase())).length > 0 && (
+        <div className="rounded border border-dashed p-3 space-y-2" data-testid="answer-check-suggestions">
+          <div className="text-sm font-semibold text-gray-700">{t('agentQuality.suggestionsTitle')}</div>
+          <p className="text-xs text-gray-500">{t('agentQuality.suggestionsIntro')}</p>
+          <ul className="space-y-2">
+            {suggestions
+              .filter((sg) => !questions.some((q) => q.question.trim().toLowerCase() === sg.question.trim().toLowerCase()))
+              .map((sg) => (
+                <li key={sg.question} className="flex items-start gap-2 text-sm">
+                  <div className="flex-1 min-w-0">
+                    <div className="font-medium break-words">
+                      {sg.url ? (
+                        <a href={sg.url} target="_blank" rel="noreferrer" className="hover:underline">
+                          {sg.question}
+                        </a>
+                      ) : (
+                        sg.question
+                      )}
+                    </div>
+                    <div className="text-xs text-gray-500 line-clamp-2">{sg.expect}</div>
+                  </div>
+                  <button
+                    type="button"
+                    className="shrink-0 px-2 py-1 rounded border text-xs disabled:opacity-50"
+                    disabled={questions.filter((q) => q.question.trim()).length >= limit}
+                    onClick={() => {
+                      setQuestions((qs) => [...qs.filter((q) => q.question.trim() || q.expect.trim()), { question: sg.question, expect: sg.expect }]);
+                      setDirty(true);
+                    }}
+                  >
+                    {t('agentQuality.addSuggestion')}
+                  </button>
+                </li>
+              ))}
+          </ul>
+        </div>
+      )}
     </div>
   );
 };

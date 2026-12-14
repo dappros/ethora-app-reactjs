@@ -1591,18 +1591,26 @@ export type KnowledgeGap = {
   firstAt: string;
   lastAt: string;
   statusAt: string | null;
+  // The community topic it was asked in or answered by; who resolved it.
+  communityUrl?: string | null;
+  resolvedBy?: 'owner' | 'recheck' | 'community' | null;
 };
 
 export function httpListKnowledgeGaps(idOrAddress: string, status: KnowledgeGapStatus | 'all' = 'open') {
   // `limited`: on the Free plan where plans apply, only the most-asked few are
   // returned and the rest counted (upgrade prompt).
-  return httpV2.get<{ ok: boolean; gaps: KnowledgeGap[]; counts: Record<KnowledgeGapStatus, number>; limited?: { visible: number; hidden: number; plan: string } }>(`${agentPath(idOrAddress)}/knowledge-gaps`, {
+  return httpV2.get<{ ok: boolean; gaps: KnowledgeGap[]; counts: Record<KnowledgeGapStatus, number>; limited?: { visible: number; hidden: number; plan: string }; community?: { enabled: boolean; answering: boolean } }>(`${agentPath(idOrAddress)}/knowledge-gaps`, {
     params: { status },
   });
 }
 
 export function httpSetKnowledgeGapStatus(idOrAddress: string, gapId: number, status: KnowledgeGapStatus) {
   return httpV2.patch<{ ok: boolean }>(`${agentPath(idOrAddress)}/knowledge-gaps/${gapId}`, { status });
+}
+
+// Sends a gap to the App's community: published at once, or queued for review.
+export function httpAskCommunity(idOrAddress: string, gapId: number) {
+  return httpV2.post<{ ok: boolean; published: boolean; already?: boolean; url: string | null; queued: boolean; reason: string | null }>(`${agentPath(idOrAddress)}/knowledge-gaps/${gapId}/ask-community`, {});
 }
 
 export function httpRecheckKnowledgeGaps(idOrAddress: string) {
@@ -1630,6 +1638,13 @@ export function httpGetAnswerChecks(idOrAddress: string) {
 
 export function httpSaveAnswerChecks(idOrAddress: string, body: { questions: AnswerCheckQuestion[]; nightly: boolean }) {
   return httpV2.put<{ ok: boolean; questions: (AnswerCheckQuestion & { id: string })[] }>(`${agentPath(idOrAddress)}/answer-checks`, body);
+}
+
+export type AnswerCheckSuggestion = { question: string; expect: string; url: string | null; official: boolean };
+
+// Answered community topics as ready-made checks (empty without a community).
+export function httpAnswerCheckSuggestions(idOrAddress: string) {
+  return httpV2.get<{ ok: boolean; community: boolean; items: AnswerCheckSuggestion[] }>(`${agentPath(idOrAddress)}/answer-checks/suggestions`);
 }
 
 export function httpRunAnswerChecks(idOrAddress: string) {

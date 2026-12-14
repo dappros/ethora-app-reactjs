@@ -61,7 +61,7 @@ const TABS = [
   'Heartbeat',
   'Flows',
   'Try it',
-  'Unanswered',
+  'Knowledge gaps',
   'Answer checks',
   'Website widget',
   'Chats Index',
@@ -74,6 +74,8 @@ const TAB_ALIASES: Record<string, (typeof TABS)[number]> = {
   'SOUL.MD': 'Memory',
   // Appearance moved to the App's AI Widget tab; this one points there.
   'Widget Appearance': 'Website widget',
+  // Renamed so it is not confused with the community pages' Unanswered filter.
+  Unanswered: 'Knowledge gaps',
 };
 
 function resolveTab(tab: string | null): number {
@@ -92,7 +94,7 @@ const TAB_LABEL_KEYS: Record<(typeof TABS)[number], string> = {
   Heartbeat: 'agentSettings.tabHeartbeat',
   Flows: 'agentSettings.tabFlows',
   'Try it': 'agentSettings.tabTryIt',
-  Unanswered: 'agentSettings.tabUnanswered',
+  'Knowledge gaps': 'agentSettings.tabKnowledgeGaps',
   'Answer checks': 'agentSettings.tabAnswerChecks',
   'Website widget': 'agentSettings.tabWebsiteWidget',
   'Chats Index': 'agentSettings.tabChatsIndex',
@@ -103,7 +105,7 @@ const SECTIONS: { labelKey: string; tabs: (typeof TABS[number])[] }[] = [
   { labelKey: 'agentSettings.sectionIdentity', tabs: ['Persona', 'Instructions'] },
   { labelKey: 'agentSettings.sectionKnowledge', tabs: ['Web Index', 'Docs Index', 'Products'] },
   { labelKey: 'agentSettings.sectionBehaviour', tabs: ['Memory', 'Heartbeat', 'Flows'] },
-  { labelKey: 'agentSettings.sectionActivity', tabs: ['Try it', 'Unanswered', 'Answer checks', 'Website widget', 'Chats Index'] },
+  { labelKey: 'agentSettings.sectionActivity', tabs: ['Try it', 'Knowledge gaps', 'Answer checks', 'Website widget', 'Chats Index'] },
   { labelKey: 'agentSettings.sectionSharing', tabs: ['Visibility'] },
 ];
 
