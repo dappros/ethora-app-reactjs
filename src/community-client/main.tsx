@@ -10,6 +10,7 @@ import '@ethora/chat-component/main.css';
 import './community.css';
 import type { ComponentProps } from 'react';
 import { createRoot } from 'react-dom/client';
+import type { GoogleConfig, GoogleSignIn } from './google';
 
 type ChatConfig = NonNullable<ComponentProps<typeof Chat>['config']>;
 
@@ -96,11 +97,43 @@ function mount(el: HTMLElement, o: MountOptions): Promise<void> {
   });
 }
 
+// "Continue with Google" (./google.ts), loaded only when a page asks for it.
+type Google = typeof import('./google');
+let google: Google | null = null;
+let googleLoading: Promise<Google> | null = null;
+function loadGoogle(): Promise<Google> {
+  if (!googleLoading) {
+    googleLoading = import('./google').then(
+      (m) => (google = m),
+      (e) => {
+        googleLoading = null;
+        throw e;
+      }
+    );
+  }
+  return googleLoading;
+}
+
+// Loads the Firebase code and sets it up, so that googleSignIn can open the
+// popup at once when the button is clicked.
+function prepareGoogle(config: GoogleConfig): Promise<void> {
+  return loadGoogle().then((m) => {
+    m.prepare(config);
+  });
+}
+
+// The Google popup: { idToken, accessToken, email }, or Firebase's error.
+// Prepared, the popup opens in the click itself; otherwise after loading,
+// which a browser may block.
+function googleSignIn(config: GoogleConfig): Promise<GoogleSignIn> {
+  return google ? google.signIn(config) : loadGoogle().then((m) => m.signIn(config));
+}
+
 declare global {
   interface Window {
-    EthoraCommunityChat?: { mount: typeof mount };
+    EthoraCommunityChat?: { mount: typeof mount; googleSignIn: typeof googleSignIn; prepareGoogle: typeof prepareGoogle };
   }
 }
 
-window.EthoraCommunityChat = { mount };
+window.EthoraCommunityChat = { mount, googleSignIn, prepareGoogle };
 window.dispatchEvent(new Event('ethora-community-chat'));
