@@ -109,7 +109,7 @@ export interface CommunityTopic {
 
 export interface CommunityCandidate {
   _id: string;
-  sourceKind: 'public' | 'assistant';
+  sourceKind: 'public' | 'assistant' | 'gap';
   kind: 'new' | 'addition';
   targetTopic: number | null;
   target: { number: number; title: string; slug: string } | null;
@@ -124,6 +124,10 @@ export interface CommunityCandidate {
   removed?: { type: string; value: string }[];
   blockers: string[];
   createdAt: string;
+  // What the answering agent already knows about it ('' = not checked), and
+  // the knowledge gap it would answer.
+  knowledge?: 'new' | 'partly' | 'known' | '';
+  gap?: { agentId: string; id: number } | null;
 }
 
 export interface CommunityRun {

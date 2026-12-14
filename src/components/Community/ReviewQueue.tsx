@@ -69,7 +69,16 @@ function CandidateCard({ appId, candidate, forums, topics, onDone }: CardProps) 
         <span className="rounded-full bg-brand-150 px-2 py-0.5 text-xs font-semibold text-brand-600">
           {c.kind === 'addition' ? t('community.review.addition').replace('{title}', c.target?.title || String(c.targetTopic)) : t('community.review.new')}
         </span>
-        <span className={tag}>{t(c.sourceKind === 'assistant' ? 'community.review.fromAssistant' : 'community.review.fromPublic')}</span>
+        <span className={tag}>{t(c.sourceKind === 'assistant' ? 'community.review.fromAssistant' : c.sourceKind === 'gap' ? 'community.review.fromGap' : 'community.review.fromPublic')}</span>
+        {c.gap ? (
+          <span className="rounded-full bg-green-100 px-2 py-0.5 text-xs font-semibold text-green-800" data-testid="candidate-fills-gap">
+            {t('community.review.fillsGap')}
+          </span>
+        ) : c.knowledge ? (
+          <span className={c.knowledge === 'known' ? tag : 'rounded-full bg-green-50 px-2 py-0.5 text-xs text-green-800'} data-testid="candidate-knowledge">
+            {t(`community.review.knowledge.${c.knowledge}`)}
+          </span>
+        ) : null}
         {c.askedCount > 1 && <span className={tag}>{t('community.review.asked').replace('{n}', String(c.askedCount))}</span>}
         <span className={c.answerBy === 'ai' || c.answerBy === 'none' ? 'rounded-full bg-amber-100 px-2 py-0.5 text-xs text-amber-900 dark:bg-amber-950/60 dark:text-amber-200' : tag}>
           {t(`community.review.by.${c.answerBy}`)}
