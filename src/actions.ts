@@ -43,11 +43,22 @@ import { ModelAgent, ModelApp, ModelCurrentUser, ModelOwnerSession, ModelSuspens
 import { clarityIdentify } from './clarity';
 import { phCapture, phIdentify, phReset } from './posthog';
 import { useAppStore } from './store/useAppStore';
+import { isBaseAppHost } from './utils/appHost';
 import { getFirebaseConfigFromString } from './utils/getFbConfig';
+import { siteAccountCookie } from './utils/siteAccountCookie';
 import { ACCOUNT_SUSPENDED_PATH, rememberSuspension } from './utils/suspension';
 import { resolveSessionUiLanguage } from './utils/uiLanguage';
 
 const getState = useAppStore.getState;
+
+function markSiteAccount() {
+  if (typeof document === 'undefined') return;
+  try {
+    const cookie = siteAccountCookie(window.location.hostname, isBaseAppHost());
+    if (cookie) document.cookie = cookie;
+  } catch {
+  }
+}
 
 export async function actionGetConfig(domainName?: string) {
   const state = getState();
@@ -266,6 +277,7 @@ export async function actionAfterLogin(data: any) {
     created_at: data.user.createdAt,
   });
   clarityIdentify(data.user._id, data.user.appId);
+  markSiteAccount();
 
   state.doSetUser(user);
   applySessionLanguages(data);
