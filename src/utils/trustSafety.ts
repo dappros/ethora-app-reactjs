@@ -96,6 +96,8 @@ export const TS_PRESET_VALUES: Record<TsPresetName, Record<string, string>> = {
     TS_PII_TYPES: CONTACT_PII,
     TS_PHI_ACTION: 'blur',
     TS_PHI_THRESHOLD: '70',
+    // AI agents: sexual content (section 20); only Adult allows it.
+    TS_AGENT_SEXUAL_CONTENT: 'refuse',
   },
   education: {
     TS_IMAGE_LEVEL: 'strict',
@@ -110,6 +112,7 @@ export const TS_PRESET_VALUES: Record<TsPresetName, Record<string, string>> = {
     TS_PII_TYPES: `${CONTACT_PII},LOCATION`,
     TS_PHI_ACTION: 'flag',
     TS_PHI_THRESHOLD: '70',
+    TS_AGENT_SEXUAL_CONTENT: 'refuse',
   },
   community: {
     TS_IMAGE_LEVEL: 'standard',
@@ -124,6 +127,7 @@ export const TS_PRESET_VALUES: Record<TsPresetName, Record<string, string>> = {
     TS_PII_TYPES: BASIC_PII,
     TS_PHI_ACTION: 'allow',
     TS_PHI_THRESHOLD: '70',
+    TS_AGENT_SEXUAL_CONTENT: 'refuse',
   },
   adult: {
     TS_IMAGE_LEVEL: 'relaxed',
@@ -138,6 +142,7 @@ export const TS_PRESET_VALUES: Record<TsPresetName, Record<string, string>> = {
     TS_PII_TYPES: BASIC_PII,
     TS_PHI_ACTION: 'allow',
     TS_PHI_THRESHOLD: '70',
+    TS_AGENT_SEXUAL_CONTENT: 'allow',
   },
 };
 
@@ -207,6 +212,7 @@ export const TS_OVERRIDE_KEYS: Array<keyof TrustSafetyOverrides> = [
   'piiAction',
   'phiAction',
   'phiThreshold',
+  'agentSexualContent',
 ];
 
 // Form state of the overrides: '' = follow the install value.
@@ -223,7 +229,7 @@ export function overridesToDraft(o?: TrustSafetyOverrides | null): TsOverrideDra
 
 // Overrides an older API does not know: sent only when set now or before,
 // so saving an App there does not fail on an unknown key.
-const NEWER_OVERRIDE_KEYS: Array<keyof TrustSafetyOverrides> = ['imageLevel'];
+const NEWER_OVERRIDE_KEYS: Array<keyof TrustSafetyOverrides> = ['imageLevel', 'agentSexualContent'];
 
 /**
  * The API body of the overrides (null = follow the install value). `initial`
@@ -251,6 +257,9 @@ export function invalidOverrides(d: TsOverrideDraft, install?: TrustSafetyPolicy
   // install on custom any level only adds rules.
   const lvl = (d.imageLevel || '').trim();
   if (lvl && (levelRank(lvl) < 0 || (install?.imageLevel && levelRank(install.imageLevel) > levelRank(lvl)))) bad.push('imageLevel');
+  // 'allow' never loosens anything (the server decides), only 'refuse' is a choice.
+  const sexual = (d.agentSexualContent || '').trim();
+  if (sexual && sexual !== 'refuse' && sexual !== 'allow') bad.push('agentSexualContent');
   for (const row of TS_OVERRIDE_ROWS) {
     const a = d[row.action];
     if (a && install && actionRank(a) < actionRank(install[row.action])) bad.push(row.action);

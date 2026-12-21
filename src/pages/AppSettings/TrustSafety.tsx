@@ -94,6 +94,33 @@ export function TrustSafety({ info, loadError, draft, setDraft, disabled }: Prop
             )}
           </div>
         )}
+        {/* AI agents and sexual content (section 20): only on servers that
+            report it; an App can refuse it, never allow more than the server. */}
+        {install?.agentSexualContent && (
+          <div className="rounded-2xl bg-gray-50 p-4">
+            <div className="font-sans text-sm font-semibold">{t('trustSafetyApp.row.agentSexualContent')}</div>
+            <div className="font-sans text-[12px] text-gray-500 mb-3">{t('trustSafetyApp.row.agentSexualContent.desc')}</div>
+            <label className="block min-w-0">
+              <span className="block text-gray-500 text-[12px] font-sans mb-1">{t('trustSafetyApp.actionLabel')}</span>
+              <select
+                className={selectClass}
+                value={draft.agentSexualContent === 'refuse' ? 'refuse' : ''}
+                disabled={disabled}
+                onChange={(e) => set('agentSexualContent', e.target.value)}
+              >
+                <option value="">
+                  {t('trustSafetyApp.followServer').replace('{value}', t(`trustSafety.agentSexual.${install.agentSexualContent}`))}
+                </option>
+                <option value="refuse">{t('trustSafety.agentSexual.refuse')}</option>
+              </select>
+            </label>
+            {effective?.agentSexualContent && (
+              <div className="mt-2 font-sans text-[12px] text-gray-500">
+                {t('trustSafetyApp.inEffect').replace('{value}', t(`trustSafety.agentSexual.${effective.agentSexualContent}`))}
+              </div>
+            )}
+          </div>
+        )}
         {TS_OVERRIDE_ROWS.map((row) => {
           const serverAction = install?.[row.action];
           const serverThreshold = row.threshold && install ? install[row.threshold] : undefined;
