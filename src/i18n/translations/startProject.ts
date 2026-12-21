@@ -18,6 +18,8 @@ export const startProject = {
     'startProject.signup.messenger': 'Create your own messenger',
     'startProject.signup.selfHost': 'Set up your own Ethora server',
     'startProject.signupHint': 'After sign up, we will take you straight to the right setup.',
+    'startProject.video.title': 'Your first steps with Ethora',
+    'startProject.video.sub': 'A one-minute walkthrough of the app, from creating your first app to adding the SDK.',
     'selfHosted.title': 'Set up Ethora on your server',
   },
   fr: {

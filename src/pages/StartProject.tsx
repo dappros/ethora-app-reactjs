@@ -43,6 +43,20 @@ function finishOnboarding() {
   setOnboardingIntent(null);
 }
 
+function IntroVideo() {
+  const { t } = useTranslation();
+  return (
+    <section className="mt-6 grid overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm md:grid-cols-5" data-testid="get-started-video">
+      <video className="aspect-video w-full bg-black md:col-span-3" src="/video/get-started.mp4" poster="/video/get-started-poster.jpg" controls preload="metadata" playsInline />
+      <div className="flex flex-col justify-center p-6 md:col-span-2">
+        <p className="text-xs font-semibold uppercase tracking-wide text-brand-500">1:07</p>
+        <h2 className="mt-1 text-xl font-semibold">{t('startProject.video.title')}</h2>
+        <p className="mt-2 text-sm leading-6 text-gray-600">{t('startProject.video.sub')}</p>
+      </div>
+    </section>
+  );
+}
+
 export default function StartProject() {
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -340,6 +354,7 @@ export default function StartProject() {
           );
         })}
       </div>
+      <IntroVideo />
       <p className="mt-6 text-sm text-gray-600">
         {t('onboarding.choose.mcpPrefix')}{' '}
         <Link className="text-brand-500 underline" to="/app/account?tab=AI+Assistants" onClick={() => phCapture('onboarding_intent_selected', { intent: 'mcp' })}>
