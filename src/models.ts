@@ -418,7 +418,13 @@ export interface TrustSafetyOverrides {
   piiAction?: TsTextAction | null;
   phiAction?: TsTextAction | null;
   phiThreshold?: number | null;
+  // AI agents and sexual content: 'refuse' tightens a server that allows it;
+  // 'allow' changes nothing. Older APIs do not know it.
+  agentSexualContent?: TsAgentSexualContent | null;
 }
+
+// AI agents and sexual content (Trust & Safety section 20).
+export type TsAgentSexualContent = 'refuse' | 'allow';
 
 // The install policy (and the effective one, install tightened by the App).
 export interface TrustSafetyPolicy {
@@ -443,6 +449,8 @@ export interface TrustSafetyPolicy {
   phiAction: TsTextAction;
   phiThreshold: number;
   evidenceRetentionDays?: number;
+  // AI agents and sexual content; older APIs omit it.
+  agentSexualContent?: TsAgentSexualContent;
 }
 
 // GET /v2/apps/:appId/trust-safety. `install` and `app` only for admins.

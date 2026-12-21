@@ -123,3 +123,22 @@ test('flagged media: dismiss, hide or delete; no approve', () => {
   const item = { _id: '1', appId: 'a', kind: 'media', action: 'flag', category: 'revealing', status: 'open', createdAt: '' };
   assert.deepEqual(moderationActionsFor(item), ['dismiss', 'hide', 'delete']);
 });
+
+test('AI agents and sexual content: only the Adult preset allows it', () => {
+  assert.deepEqual(
+    Object.fromEntries(Object.entries(TS_PRESET_VALUES).map(([n, v]) => [n, v.TS_AGENT_SEXUAL_CONTENT])),
+    { business: 'refuse', education: 'refuse', community: 'refuse', adult: 'allow' }
+  );
+  const { TS_AGENT_SEXUAL_CONTENT: _s, ...olderServer } = TS_PRESET_VALUES.adult;
+  assert.equal(matchingPreset(olderServer, (k) => k !== 'TS_AGENT_SEXUAL_CONTENT'), 'adult');
+});
+
+test('App agentSexualContent: refuse is sent, cleared is null, untouched is left out (older APIs)', () => {
+  const empty = overridesToDraft({});
+  assert.equal('agentSexualContent' in draftToOverrides(empty, empty), false);
+  assert.equal(draftToOverrides({ ...empty, agentSexualContent: 'refuse' }, empty).agentSexualContent, 'refuse');
+  const was = overridesToDraft({ agentSexualContent: 'refuse' });
+  assert.equal(draftToOverrides({ ...was, agentSexualContent: '' }, was).agentSexualContent, null);
+  assert.deepEqual(invalidOverrides({ ...empty, agentSexualContent: 'refuse' }, install), []);
+  assert.deepEqual(invalidOverrides({ ...empty, agentSexualContent: 'maybe' }, install), ['agentSexualContent']);
+});

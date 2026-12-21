@@ -80,6 +80,16 @@ const en: Record<string, string> = {
     'Percent of the AdamCodd score from which Standard sends a revealing image to the moderation queue.',
   'serverSettings.key.TS_IMAGE_REVEALING_BLUR': 'Revealing: blur from (Strict)',
   'serverSettings.desc.TS_IMAGE_REVEALING_BLUR': 'Percent of the AdamCodd score from which Strict blurs a revealing image.',
+  'serverSettings.key.TS_AGENT_SEXUAL_CONTENT': 'AI agents: sexual content',
+  'serverSettings.desc.TS_AGENT_SEXUAL_CONTENT':
+    'Refuse: every AI agent declines sexual content. Allow: an agent whose instructions provide for adult content may write it, only in a private chat with a user who declared 18+. Group and visitor rooms, scheduled posts and anything involving minors stay refused. Apps can still refuse it. Applies whether or not automatic moderation is on.',
+  'serverSettings.option.TS_AGENT_SEXUAL_CONTENT.refuse': 'Refuse',
+  'serverSettings.option.TS_AGENT_SEXUAL_CONTENT.allow': 'Allow for 18+ in private chats',
+  'trustSafety.agentSexual.refuse': 'Refuse',
+  'trustSafety.agentSexual.allow': 'Allow for 18+ in private chats',
+  'trustSafetyApp.row.agentSexualContent': 'AI agents: sexual content',
+  'trustSafetyApp.row.agentSexualContent.desc':
+    'What the agents of this app do with sexual content. Refuse keeps it out even when the server allows it. Applies whether or not automatic moderation is on.',
   'serverSettings.key.TS_AGE_GATE': 'Age gate',
   'serverSettings.desc.TS_AGE_GATE':
     'Blurred media opens only for users who declared they are 18 or older. The sender always sees their own file.',
@@ -457,6 +467,16 @@ const fr: Record<string, string> = {
     'Pourcentage du score AdamCodd à partir duquel Standard envoie une image suggestive à la file de modération.',
   'serverSettings.key.TS_IMAGE_REVEALING_BLUR': 'Suggestif : flouter à partir de (Strict)',
   'serverSettings.desc.TS_IMAGE_REVEALING_BLUR': 'Pourcentage du score AdamCodd à partir duquel Strict floute une image suggestive.',
+  'serverSettings.key.TS_AGENT_SEXUAL_CONTENT': 'Agents IA : contenu sexuel',
+  'serverSettings.desc.TS_AGENT_SEXUAL_CONTENT':
+    'Refuser : tous les agents IA refusent le contenu sexuel. Autoriser : un agent dont les instructions prévoient du contenu pour adultes peut en écrire, uniquement dans une discussion privée avec un utilisateur ayant déclaré avoir 18 ans ou plus. Les salons de groupe et de visiteurs, les messages programmés et tout ce qui concerne des mineurs restent refusés. Les applications peuvent toujours le refuser. S’applique que la modération automatique soit activée ou non.',
+  'serverSettings.option.TS_AGENT_SEXUAL_CONTENT.refuse': 'Refuser',
+  'serverSettings.option.TS_AGENT_SEXUAL_CONTENT.allow': 'Autoriser pour les 18+ en discussion privée',
+  'trustSafety.agentSexual.refuse': 'Refuser',
+  'trustSafety.agentSexual.allow': 'Autoriser pour les 18+ en discussion privée',
+  'trustSafetyApp.row.agentSexualContent': 'Agents IA : contenu sexuel',
+  'trustSafetyApp.row.agentSexualContent.desc':
+    'Ce que les agents de cette application font du contenu sexuel. Refuser l’exclut même si le serveur l’autorise. S’applique que la modération automatique soit activée ou non.',
   'serverSettings.key.TS_AGE_GATE': 'Contrôle de l’âge',
   'serverSettings.desc.TS_AGE_GATE':
     'Les médias floutés ne s’ouvrent que pour les utilisateurs ayant déclaré avoir 18 ans ou plus. L’expéditeur voit toujours son propre fichier.',
@@ -833,6 +853,16 @@ const es: Record<string, string> = {
     'Porcentaje de la puntuación de AdamCodd a partir del cual Estándar envía una imagen sugerente a la cola de moderación.',
   'serverSettings.key.TS_IMAGE_REVEALING_BLUR': 'Sugerente: difuminar desde (Estricto)',
   'serverSettings.desc.TS_IMAGE_REVEALING_BLUR': 'Porcentaje de la puntuación de AdamCodd a partir del cual Estricto difumina una imagen sugerente.',
+  'serverSettings.key.TS_AGENT_SEXUAL_CONTENT': 'Agentes de IA: contenido sexual',
+  'serverSettings.desc.TS_AGENT_SEXUAL_CONTENT':
+    'Rechazar: todos los agentes de IA rechazan el contenido sexual. Permitir: un agente cuyas instrucciones prevean contenido para adultos puede escribirlo, solo en un chat privado con un usuario que declaró tener 18 años o más. Las salas de grupo y de visitantes, las publicaciones programadas y todo lo que implique a menores siguen rechazados. Las aplicaciones aún pueden rechazarlo. Se aplica esté o no activada la moderación automática.',
+  'serverSettings.option.TS_AGENT_SEXUAL_CONTENT.refuse': 'Rechazar',
+  'serverSettings.option.TS_AGENT_SEXUAL_CONTENT.allow': 'Permitir para mayores de 18 en chats privados',
+  'trustSafety.agentSexual.refuse': 'Rechazar',
+  'trustSafety.agentSexual.allow': 'Permitir para mayores de 18 en chats privados',
+  'trustSafetyApp.row.agentSexualContent': 'Agentes de IA: contenido sexual',
+  'trustSafetyApp.row.agentSexualContent.desc':
+    'Qué hacen los agentes de esta aplicación con el contenido sexual. Rechazar lo excluye aunque el servidor lo permita. Se aplica esté o no activada la moderación automática.',
   'serverSettings.key.TS_AGE_GATE': 'Verificación de edad',
   'serverSettings.desc.TS_AGE_GATE':
     'El contenido multimedia difuminado solo se abre para usuarios que declararon tener 18 años o más. El remitente siempre ve su propio archivo.',
