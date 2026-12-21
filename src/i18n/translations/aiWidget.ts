@@ -217,6 +217,9 @@ export const aiWidget = {
     'agentPanels.groundingLabel': 'Answer business facts only from instructions and knowledge',
     'agentPanels.groundingHint':
       "Prices, delivery terms, policies, contact details, health information and links come only from these instructions and the agent's knowledge. When something is not there, the agent says so instead of guessing, and links that are not in its sources are removed from replies. Turn off for persona agents that should talk from general knowledge.",
+    'agentPanels.safetyLabel': 'Neutral content defaults',
+    'agentPanels.safetyHint':
+      'The agent stays neutral on politics and other contested topics and adds no slogans, does not promote products, courses or links it was not given, does not name the AI model it runs on, and gives only general information on health, legal and money questions. Your instructions can set a different policy on any of these. Turn off for persona agents that should take positions. Sexual content is refused either way.',
     'agentPanels.webIndexDescription':
       "Crawl a website and store content as embeddings under this agent's RAG namespace.",
     'agentPanels.failedToLoadUrlsPrefix': 'Failed to load indexed URLs:',
@@ -769,6 +772,9 @@ export const aiWidget = {
     'agentPanels.groundingLabel': "Faits sur l'activité uniquement à partir des instructions et des connaissances",
     'agentPanels.groundingHint':
       "Les prix, conditions de livraison, politiques, coordonnées, informations de santé et liens proviennent uniquement de ces instructions et des connaissances de l'agent. Si une information n'y figure pas, l'agent le dit au lieu de deviner, et les liens absents de ses sources sont retirés des réponses. À désactiver pour les agents de personnage qui doivent s'appuyer sur des connaissances générales.",
+    'agentPanels.safetyLabel': 'Règles de contenu neutres par défaut',
+    'agentPanels.safetyHint':
+      "L'agent reste neutre sur la politique et les autres sujets controversés et n'ajoute aucun slogan, ne fait pas la promotion de produits, formations ou liens qui ne lui ont pas été fournis, ne nomme pas le modèle d'IA qu'il utilise et ne donne que des informations générales sur les questions de santé, de droit et d'argent. Vos instructions peuvent fixer une autre règle sur chacun de ces points. À désactiver pour les agents de personnage qui doivent prendre position. Le contenu sexuel est refusé dans tous les cas.",
     'agentPanels.webIndexDescription':
       "Explorez un site web et stockez son contenu sous forme d'embeddings dans l'espace RAG de cet agent.",
     'agentPanels.failedToLoadUrlsPrefix':
@@ -1331,6 +1337,9 @@ export const aiWidget = {
     'agentPanels.groundingLabel': 'Datos del negocio solo a partir de las instrucciones y el conocimiento',
     'agentPanels.groundingHint':
       'Los precios, condiciones de envío, políticas, datos de contacto, información de salud y enlaces provienen solo de estas instrucciones y del conocimiento del agente. Si algo no está ahí, el agente lo dice en lugar de adivinar, y los enlaces que no están en sus fuentes se eliminan de las respuestas. Desactívalo para agentes de personaje que deben hablar desde el conocimiento general.',
+    'agentPanels.safetyLabel': 'Reglas de contenido neutras por defecto',
+    'agentPanels.safetyHint':
+      'El agente se mantiene neutral en política y otros temas polémicos y no añade consignas, no promociona productos, cursos ni enlaces que no se le hayan dado, no nombra el modelo de IA que usa y solo da información general sobre salud, cuestiones legales y dinero. Tus instrucciones pueden fijar otra política en cualquiera de estos puntos. Desactívalo para agentes de personaje que deben tomar postura. El contenido sexual se rechaza en cualquier caso.',
     'agentPanels.webIndexDescription':
       'Rastrea un sitio web y almacena su contenido como embeddings en el espacio RAG de este agente.',
     'agentPanels.failedToLoadUrlsPrefix':

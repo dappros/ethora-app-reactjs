@@ -855,6 +855,10 @@ export interface ModelAgent {
   // links not in them are removed. 'off' for persona agents. Absent from
   // older APIs, which means 'on'.
   grounding?: 'on' | 'off';
+  // 'on' (default): neutral on politics, no unprompted promotion, model not
+  // named, general information only on health/legal/money. Sexual content is
+  // refused either way. Absent from older APIs, which means 'on'.
+  safety?: 'on' | 'off';
   // Directory categories, a fixed list (lib/agentCategories.ts).
   categories?: string[];
   soulMd: string;

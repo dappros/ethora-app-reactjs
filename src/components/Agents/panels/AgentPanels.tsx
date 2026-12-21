@@ -295,47 +295,78 @@ export const PersonaPanel: React.FC<{ agent: ModelAgent; isDisabled?: boolean }>
   );
 };
 
-export const ContextPanel: React.FC<{ agent: ModelAgent; isDisabled?: boolean }> = ({ agent, isDisabled }) => {
+// An 'on' | 'off' agent setting shown as a checkbox that saves on change.
+// On unless the agent says 'off'; older APIs do not send the field, which
+// also means on.
+const AgentOnOffSetting: React.FC<{
+  agent: ModelAgent;
+  field: 'grounding' | 'safety';
+  label: string;
+  hint: string;
+  isDisabled?: boolean;
+}> = ({ agent, field, label, hint, isDisabled }) => {
   const { t } = useTranslation();
-  const [prompt, setPrompt] = useState(agent.prompt);
-  useEffect(() => setPrompt(agent.prompt), [agent.id]);
-  // Grounding: business facts (prices, delivery, policies, links) only from
-  // these instructions and the agent's knowledge. On unless turned off; older
-  // APIs do not send the field, which also means on.
-  const [grounded, setGrounded] = useState(agent.grounding !== 'off');
-  const [groundingBusy, setGroundingBusy] = useState(false);
-  useEffect(() => setGrounded(agent.grounding !== 'off'), [agent.id]);
+  const [on, setOn] = useState(agent[field] !== 'off');
+  const [busy, setBusy] = useState(false);
+  useEffect(() => setOn(agent[field] !== 'off'), [agent.id]);
 
-  async function toggleGrounding(next: boolean) {
-    setGroundingBusy(true);
-    setGrounded(next);
+  async function toggle(next: boolean) {
+    setBusy(true);
+    setOn(next);
     try {
-      await actionUpdateAgent(agent.id, { grounding: next ? 'on' : 'off' });
+      await actionUpdateAgent(agent.id, { [field]: next ? 'on' : 'off' });
       toast.success(t('agentPanels.saved'));
     } catch (e) {
-      setGrounded(!next);
+      setOn(!next);
       const err = e as { response?: { data?: { error?: string } }; message?: string };
       toast.error(`${t('agentPanels.saveFailedPrefix')} ${err?.response?.data?.error || err?.message}`);
     } finally {
-      setGroundingBusy(false);
+      setBusy(false);
     }
   }
 
   return (
+    <label className="flex items-start gap-2">
+      <input
+        type="checkbox"
+        className="mt-1"
+        disabled={isDisabled || busy}
+        checked={on}
+        onChange={(e) => toggle(e.target.checked)}
+      />
+      <span>
+        <span className="block text-sm font-semibold text-gray-700">{label}</span>
+        <span className="block text-xs text-gray-500">{hint}</span>
+      </span>
+    </label>
+  );
+};
+
+export const ContextPanel: React.FC<{ agent: ModelAgent; isDisabled?: boolean }> = ({ agent, isDisabled }) => {
+  const { t } = useTranslation();
+  const [prompt, setPrompt] = useState(agent.prompt);
+  useEffect(() => setPrompt(agent.prompt), [agent.id]);
+
+  return (
     <div className="space-y-3 max-w-3xl">
-      <label className="flex items-start gap-2">
-        <input
-          type="checkbox"
-          className="mt-1"
-          disabled={isDisabled || groundingBusy}
-          checked={grounded}
-          onChange={(e) => toggleGrounding(e.target.checked)}
-        />
-        <span>
-          <span className="block text-sm font-semibold text-gray-700">{t('agentPanels.groundingLabel')}</span>
-          <span className="block text-xs text-gray-500">{t('agentPanels.groundingHint')}</span>
-        </span>
-      </label>
+      {/* Grounding: business facts (prices, delivery, policies, links) only
+          from these instructions and the agent's knowledge. */}
+      <AgentOnOffSetting
+        agent={agent}
+        field="grounding"
+        label={t('agentPanels.groundingLabel')}
+        hint={t('agentPanels.groundingHint')}
+        isDisabled={isDisabled}
+      />
+      {/* Content defaults on top of the rule against sexual content, which
+          every agent gets whatever this says. */}
+      <AgentOnOffSetting
+        agent={agent}
+        field="safety"
+        label={t('agentPanels.safetyLabel')}
+        hint={t('agentPanels.safetyHint')}
+        isDisabled={isDisabled}
+      />
       <div className="flex items-center gap-2 flex-wrap">
         <span className="text-sm text-gray-500">{t('agentPanels.templatesLabel')}</span>
         {agentPromptTemplates.map((tpl) => (
