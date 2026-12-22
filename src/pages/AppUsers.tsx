@@ -1,3 +1,4 @@
+import { dayFormat } from '../utils/dateLocale';
 import {
   Checkbox,
   Field,
@@ -798,7 +799,7 @@ export default function AppUsers() {
   const formatSuspensionDate = (iso?: string | null) => {
     if (!iso) return '';
     const d = DateTime.fromISO(iso);
-    return d.isValid ? d.toFormat('dd LLL yyyy t') : '';
+    return d.isValid ? d.toFormat(dayFormat(' t')) : '';
   };
 
   // Native tooltip on the "Suspended" badge: reason, dates, scope and the
@@ -838,7 +839,7 @@ export default function AppUsers() {
     if (state === 'unknown') return <span className="text-xs text-gray-400">{t('trustSafetyUsers.unknown')}</span>;
     const lines: string[] = [];
     if (u.age?.birthYear || u.age?.declaredAt) {
-      const date = u.age?.declaredAt ? DateTime.fromISO(u.age.declaredAt).toFormat('dd LLL yyyy') : '-';
+      const date = u.age?.declaredAt ? DateTime.fromISO(u.age.declaredAt).toFormat(dayFormat()) : '-';
       lines.push(t('trustSafetyUsers.tooltip').replace('{year}', String(u.age?.birthYear ?? '-')).replace('{date}', date));
     }
     if (u.age?.source === 'admin') lines.push(t('trustSafetyUsers.tooltipAdmin'));
@@ -1051,7 +1052,7 @@ export default function AppUsers() {
                 onClick={() => setShowArchive(true)}
                 title={t('appUsers.archiveTitle')}
               >
-                <div className="mr-2">
+                <div className="me-2">
                   <IconDelete />
                 </div>
                 {t('appUsers.archive')}
@@ -1095,7 +1096,7 @@ export default function AppUsers() {
     // overflow-hidden
     <div className="admin-app-users h-full w-full grid grid-rows-[minmax(97px,auto),_1fr] lg:grid-rows-[minmax(57px,auto),_1fr] gap-y-[16px]">
       <div className="md:row-start-1 flex flex-wrap gap-y-2 w-full md:justify-between items-center border-b border-b-gray-200">
-        <div className="ml-4 hidden md:flex items-center gap-4">
+        <div className="ms-4 hidden md:flex items-center gap-4">
           <div className="font-varela text-[24px]">{t('appUsers.title')}</div>
           {/* Active / Archived filter, mirrors the Apps page. */}
           {!visitorsTab && <div className="inline-flex rounded-xl border border-gray-200 p-1 bg-gray-50 text-sm">
@@ -1205,7 +1206,7 @@ export default function AppUsers() {
               onClick={() => setShowNewUserModal(true)}
               className="flex hover:bg-brand-darker items-center justify-center sm:w-[184px] p-2 h-[40px] w-[40px] bg-brand-500 rounded-xl text-white text-sm font-varela"
             >
-              <IconAdd color="white" className="sm:mr-2" />
+              <IconAdd color="white" className="sm:me-2" />
               <span className="hidden sm:block">{t('appUsers.addUser')}</span>
             </button>
           </div>
@@ -1244,7 +1245,7 @@ export default function AppUsers() {
               <table className="border-collapse w-full min-w-[1200px] table-auto">
                 <thead>
                   <tr className="bg-gray-50">
-                    <th className="pl-4 py-2 w-[32px] rounded-l-lg">
+                    <th className="ps-4 py-2 w-[32px] rounded-s-lg">
                       <Field className="flex items-center cursor-pointer">
                         <Checkbox
                           className="group size-4 rounded-[4px] border border-brand-500 data-[checked]:bg-brand-500 flex justify-center items-center"
@@ -1263,7 +1264,7 @@ export default function AppUsers() {
                     {th('mfa', t('appUsers.colMfa'))}
                     {th('age', t('trustSafetyUsers.col'))}
                     {th('auth', t('appUsers.colAuthMethod'))}
-                    {th('actions', t('appUsers.colActions'), 'center', 'rounded-r-lg')}
+                    {th('actions', t('appUsers.colActions'), 'center', 'rounded-e-lg')}
                   </tr>
                 </thead>
                 <tbody>
@@ -1276,7 +1277,7 @@ export default function AppUsers() {
                           'hover:!bg-gray-100': !rowsSelected[index],
                         })}
                       >
-                        <td className="pl-4 py-2 w-[32px] rounded-l-lg">
+                        <td className="ps-4 py-2 w-[32px] rounded-s-lg">
                           <Field className="flex items-center cursor-pointer">
                             <Checkbox
                               className="group size-4 rounded-[4px] border border-brand-500 data-[checked]:bg-brand-500 flex justify-center items-center"
@@ -1287,7 +1288,7 @@ export default function AppUsers() {
                             </Checkbox>
                           </Field>
                         </td>
-                        <td className="px-3 py-2 text-left font-sans font-normal text-[13px] whitespace-nowrap">
+                        <td className="px-3 py-2 text-start font-sans font-normal text-[13px] whitespace-nowrap">
                           <div className="flex items-center gap-2">
                             <span>{`${el.firstName || ''} ${el.lastName || ''}`.trim() || '-'}</span>
                             {el.suspension && (
@@ -1301,10 +1302,10 @@ export default function AppUsers() {
                             )}
                           </div>
                         </td>
-                        <td className="px-3 py-2 font-sans font-normal text-[13px] text-left whitespace-nowrap">
+                        <td className="px-3 py-2 font-sans font-normal text-[13px] text-start whitespace-nowrap">
                           {el.email}
                         </td>
-                        <td className="px-3 py-2 font-sans font-normal text-[13px] text-left">
+                        <td className="px-3 py-2 font-sans font-normal text-[13px] text-start">
                           <div className="flex flex-wrap items-center gap-1">
                             {(el.tags || []).slice(0, 4).map((raw, i) => {
                               // Legacy tags may carry whitespace / case from the old form.
@@ -1333,8 +1334,8 @@ export default function AppUsers() {
                           </div>
                         </td>
                         <td className="px-3 py-2 font-sans font-normal text-[12px] text-center whitespace-nowrap text-gray-700">
-                          <div>{DateTime.fromISO(el.createdAt).toFormat('dd LLL yyyy t')}</div>
-                          <div className="text-gray-400">{el.lastSeen ? DateTime.fromISO(el.lastSeen).toFormat('dd LLL yyyy t') : '-'}</div>
+                          <div>{DateTime.fromISO(el.createdAt).toFormat(dayFormat(' t'))}</div>
+                          <div className="text-gray-400">{el.lastSeen ? DateTime.fromISO(el.lastSeen).toFormat(dayFormat(' t')) : '-'}</div>
                         </td>
                         <td className="px-3 py-2 font-sans font-normal text-[13px] text-center whitespace-nowrap">
                           {el.role ? (
@@ -1367,7 +1368,7 @@ export default function AppUsers() {
                             {renderAuthMethodIcon(el.authMethod)}
                           </div>
                         </td>
-                        <td className="px-3 py-2 rounded-r-lg font-sans font-normal text-[13px] text-center whitespace-nowrap">
+                        <td className="px-3 py-2 rounded-e-lg font-sans font-normal text-[13px] text-center whitespace-nowrap">
                           <div className="flex items-center justify-center gap-3">
                             {lifecycleTab === 'archived' && (
                               <button
@@ -1447,14 +1448,14 @@ export default function AppUsers() {
             </div>
             <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between mx-8 my-[12px]">
               <div className="flex justify-between lg:justify-start items-center">
-                <div className="text-gray-500 text-xs mr-8 whitespace-nowrap">
+                <div className="text-gray-500 text-xs me-8 whitespace-nowrap">
                   {renderFrom()} {t('appUsers.paginationTo')} {renderTo()} {t('appUsers.paginationOf')} {total}
                 </div>
                 <div className="flex">
-                  <div className="text-gray-500 mr-8">{t('appUsers.showLabel')}</div>
+                  <div className="text-gray-500 me-8">{t('appUsers.showLabel')}</div>
                   <Menu>
-                    <MenuButton className="flex mr-4">
-                      <span className="text-brand-500 mr-4 font-semibold">
+                    <MenuButton className="flex me-4">
+                      <span className="text-brand-500 me-4 font-semibold">
                         {itemsPerTable}
                       </span>
                       <IconArrowDown />
@@ -1577,7 +1578,7 @@ export default function AppUsers() {
           </div>
           {resetResults.failed.length > 0 && <div role="alert" className="mb-6 text-red-700 text-sm">
             <p>{t('appUsers.passwordResetFailedUsers')}</p>
-            <ul className="list-disc pl-5">{resetResults.failed.map((user) => <li key={user.userId}>{user.email}</li>)}</ul>
+            <ul className="list-disc ps-5">{resetResults.failed.map((user) => <li key={user.userId}>{user.email}</li>)}</ul>
           </div>}
           <button
             onClick={() => setResetResults(null)}

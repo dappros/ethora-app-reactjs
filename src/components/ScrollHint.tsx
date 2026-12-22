@@ -17,8 +17,11 @@ export function ScrollHint({ children, className, on = 'surface' }: Props) {
     const el = strip();
     if (!el) return;
     const update = () => {
-      const left = el.scrollLeft > 4;
-      const right = el.scrollLeft < el.scrollWidth - el.clientWidth - 4;
+      const max = el.scrollWidth - el.clientWidth;
+      // Right to left, scrollLeft runs from 0 (the start, on the right) to -max.
+      const fromLeft = getComputedStyle(el).direction === 'rtl' ? max + el.scrollLeft : el.scrollLeft;
+      const left = fromLeft > 4;
+      const right = fromLeft < max - 4;
       setMore((prev) => (prev.left === left && prev.right === right ? prev : { left, right }));
     };
     update();

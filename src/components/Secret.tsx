@@ -21,7 +21,7 @@ export function Secret({ value, className }: Props) {
       )}
       {show && (
         <div>
-          <span className="mr-2">{value}</span>{' '}
+          <span className="me-2">{value}</span>{' '}
           <a
             className="text-brand-500 underline cursor-pointer"
             onClick={() => setShow(false)}

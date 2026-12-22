@@ -382,7 +382,7 @@ function HomeLayout({ steps, side, intro, goalBar }: { steps: StepDef[]; side: R
                     ) : null}
                   </div>
                 </div>
-                {s.body && <div className="mt-3 sm:pl-10">{s.body}</div>}
+                {s.body && <div className="mt-3 sm:ps-10">{s.body}</div>}
               </li>
             );
           })}
@@ -529,7 +529,7 @@ function QuickTour({ app, justCreated }: { app: ModelApp; justCreated: boolean }
         <h3 className="font-semibold">{t('appGuide.tour.title')}</h3>
         <button type="button" onClick={dismiss} className="text-brand-500 underline">{t('appGuide.tour.dismiss')}</button>
       </div>
-      <ul className="mt-2 list-disc space-y-1 pl-5 text-gray-700">
+      <ul className="mt-2 list-disc space-y-1 ps-5 text-gray-700">
         {['home', 'settings', 'try', 'open'].map((k) => <li key={k}>{t(`appGuide.tour.${k}`)}</li>)}
       </ul>
     </section>
@@ -572,7 +572,7 @@ export function Messenger() {
       <p className="text-xs text-gray-500">{t('appHome.sdk.secretNote')}</p>
       <div className="relative">
         <pre className="max-h-80 overflow-auto rounded-lg bg-gray-900 p-3 text-xs leading-5 text-gray-100"><code>{snippet}</code></pre>
-        <div className="absolute right-2 top-2 rounded bg-white/90"><CopyButton value={snippet} /></div>
+        <div className="absolute end-2 top-2 rounded bg-white/90"><CopyButton value={snippet} /></div>
       </div>
       <p className="text-xs text-gray-500">
         {t('appHome.sdk.more')}{' '}
@@ -625,7 +625,7 @@ function ChooseGoal({
       <p className="mt-1 text-sm text-gray-600">{t('appHome.choose.text')}</p>
       <div className="mt-4 grid gap-3 sm:grid-cols-3">
         {(['website', 'sdk', 'messenger'] as Goal[]).map((g) => (
-          <button key={g} type="button" disabled={busy} aria-pressed={current === g} onClick={() => void pick(g)} className={`flex h-full flex-col rounded-xl border bg-white p-4 text-left hover:border-brand-500 disabled:opacity-50 ${current === g ? 'border-brand-500 ring-2 ring-brand-100' : 'border-gray-200'}`}>
+          <button key={g} type="button" disabled={busy} aria-pressed={current === g} onClick={() => void pick(g)} className={`flex h-full flex-col rounded-xl border bg-white p-4 text-start hover:border-brand-500 disabled:opacity-50 ${current === g ? 'border-brand-500 ring-2 ring-brand-100' : 'border-gray-200'}`}>
             <GoalIllustration goal={g} />
             <span className="block font-semibold">{t(`onboarding.goal.${g}`)}</span>
             <span className="mt-1 block text-sm text-gray-600">{t(`onboarding.goal.${g}Desc`)}</span>

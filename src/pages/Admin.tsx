@@ -39,7 +39,7 @@ export default function Admin() {
           {t('adminShell.bookACall')}
         </button>
         </p>
-        <EditionFooter className="md:justify-self-end md:text-right md:pr-2" />
+        <EditionFooter className="md:justify-self-end md:text-end md:pe-2" />
       </div>
       {showBookACall && (
         <BookACallModal onClose={() => setShowBookACall(false)} />

@@ -209,7 +209,7 @@ export function SuspendUserModal({ users, busy, onClose, onSubmit }: Props) {
                 />
                 <span>{t('userSuspension.modal.tenantLabel')}</span>
               </label>
-              <p className="font-sans text-[12px] text-gray-500 mt-1 ml-6">{t('userSuspension.modal.tenantHelp')}</p>
+              <p className="font-sans text-[12px] text-gray-500 mt-1 ms-6">{t('userSuspension.modal.tenantHelp')}</p>
             </div>
             <div className="flex gap-4 mt-2">
               <button

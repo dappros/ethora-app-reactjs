@@ -1,3 +1,4 @@
+import { dayFormat } from '../utils/dateLocale';
 import { DateTime } from 'luxon';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from '../i18n/useTranslation';
@@ -76,7 +77,7 @@ export function ApplicationPreview({ app, primaryColor, onChanged }: Props) {
           height="22"
           viewBox="0 0 24 24"
           fill="none"
-          className="absolute bottom-2 right-2 opacity-50"
+          className="absolute bottom-2 end-2 opacity-50"
           aria-hidden
         >
           <rect x="3" y="5" width="18" height="14" rx="2" stroke="#ffffff" strokeWidth="1.5" />
@@ -106,21 +107,21 @@ export function ApplicationPreview({ app, primaryColor, onChanged }: Props) {
       <div className="flex flex-col gap-8">
         {/* app title */}
         <div className="flex justify-center md:justify-between items-center">
-          <div className="md:ml-[40px]">
+          <div className="md:ms-[40px]">
             <div
               onClick={onClick}
-              className="font-varela text-[18px] text-brand-500 hover:text-brand-darker text-center md:text-left cursor-pointer"
+              className="font-varela text-[18px] text-brand-500 hover:text-brand-darker text-center md:text-start cursor-pointer"
             >
               {app.displayName}
             </div>
             <div className="font-sans text-[12px] text-gray-500">
-              {t('applicationPreview.createdPrefix')} {DateTime.fromISO(app.createdAt).toFormat('dd LLL yyyy')}
+              {t('applicationPreview.createdPrefix')} {DateTime.fromISO(app.createdAt).toFormat(dayFormat())}
             </div>
           </div>
           <div className="hidden md:flex items-ceter justify-center">
             <button
               onClick={onExternalClick}
-              className="mr-2 h-[40px] px-3 rounded-xl flex items-center justify-center gap-2 whitespace-nowrap hover:bg-brand-hover"
+              className="me-2 h-[40px] px-3 rounded-xl flex items-center justify-center gap-2 whitespace-nowrap hover:bg-brand-hover"
             >
               <IconExternalLink color={primaryColor} />
               <span className="text-brand-500 font-varela text-sm">{t('appGuide.openApp')}</span>
@@ -128,9 +129,9 @@ export function ApplicationPreview({ app, primaryColor, onChanged }: Props) {
             <AppActionsMenu app={app} onChanged={onChanged} />
             <button
               onClick={onClick}
-              className="ml-2 flex justify-center hover:bg-brand-hover items-center p-2 rounded-xl w-[134px] h-[40px] border border-brand-500"
+              className="ms-2 flex justify-center hover:bg-brand-hover items-center p-2 rounded-xl w-[134px] h-[40px] border border-brand-500"
             >
-              <span className="text-brand-500 font-varela text-sm mr-2">
+              <span className="text-brand-500 font-varela text-sm me-2">
                 {app.status === 'archived' ? t('applicationPreview.archived') : t('applicationPreview.details')}
               </span>
               <IconArrowRight stroke={primaryColor} />
@@ -141,7 +142,7 @@ export function ApplicationPreview({ app, primaryColor, onChanged }: Props) {
         <div className="grid grid-cols-2 gap-x-4 gap-y-4 md:grid-cols-4 md:gap-x-[33px] 2xl:grid-cols-9">
           <div className="flex flex-col justify-center items-center">
             <div className="text-gray-500 font-sans text-xs flex items-center">
-              <span className="mr-2">{t('applicationPreview.stats.users')}</span>
+              <span className="me-2">{t('applicationPreview.stats.users')}</span>
               <Tooltip
                 title={t('applicationPreview.stats.usersTooltip')}
                 className="relative"
@@ -161,7 +162,7 @@ export function ApplicationPreview({ app, primaryColor, onChanged }: Props) {
           </div>
           <div className="flex flex-col justify-center items-center" data-testid="app-mau">
             <div className="text-gray-500 font-sans text-xs flex items-center">
-              <span className="mr-2">{t('applicationPreview.stats.mau')}</span>
+              <span className="me-2">{t('applicationPreview.stats.mau')}</span>
               <Tooltip
                 title={t('applicationPreview.stats.mauTooltip')}
                 className="relative"
@@ -179,7 +180,7 @@ export function ApplicationPreview({ app, primaryColor, onChanged }: Props) {
           </div>
           <div className="flex flex-col justify-center items-center">
             <div className="text-gray-500 font-sans text-xs flex items-center">
-              <span className="mr-2">{t('applicationPreview.stats.sessions')}</span>
+              <span className="me-2">{t('applicationPreview.stats.sessions')}</span>
               <Tooltip
                 title={t('applicationPreview.stats.sessionsTooltip')}
                 className="relative"
@@ -199,7 +200,7 @@ export function ApplicationPreview({ app, primaryColor, onChanged }: Props) {
           </div>
           <div className="flex flex-col justify-center items-center">
             <div className="text-gray-500 font-sans text-xs flex items-center">
-              <span className="mr-2">{t('applicationPreview.stats.chats')}</span>
+              <span className="me-2">{t('applicationPreview.stats.chats')}</span>
               <Tooltip
                 title={t('applicationPreview.stats.chatsTooltip')}
                 className="relative"
@@ -219,7 +220,7 @@ export function ApplicationPreview({ app, primaryColor, onChanged }: Props) {
           </div>
           <div className="flex flex-col justify-center items-center">
             <div className="text-gray-500 font-sans text-xs flex items-center">
-              <span className="mr-2">{t('applicationPreview.stats.api')}</span>
+              <span className="me-2">{t('applicationPreview.stats.api')}</span>
               <Tooltip title={t('applicationPreview.stats.apiTooltip')} className="relative">
                 <IconInfo />
               </Tooltip>
@@ -237,7 +238,7 @@ export function ApplicationPreview({ app, primaryColor, onChanged }: Props) {
 
           <div className="flex flex-col justify-center items-center">
             <div className="text-gray-500 font-sans text-xs flex items-center">
-              <span className="mr-2">{t('applicationPreview.stats.ai')}</span>
+              <span className="me-2">{t('applicationPreview.stats.ai')}</span>
               <Tooltip title={t('applicationPreview.stats.apiTooltip')} className="relative">
                 <IconInfo />
               </Tooltip>
@@ -255,7 +256,7 @@ export function ApplicationPreview({ app, primaryColor, onChanged }: Props) {
 
           <div className="flex flex-col justify-center items-center">
             <div className="text-gray-500 font-sans text-xs flex items-center">
-              <span className="mr-2">{t('applicationPreview.stats.files')}</span>
+              <span className="me-2">{t('applicationPreview.stats.files')}</span>
               <Tooltip title={t('applicationPreview.stats.filesTooltip')} className="relative">
                 <IconInfo />
               </Tooltip>
@@ -272,7 +273,7 @@ export function ApplicationPreview({ app, primaryColor, onChanged }: Props) {
           </div>
           <div className="flex flex-col justify-center items-center">
             <div className="text-gray-500 font-sans text-xs flex items-center">
-              <span className="mr-2">{t('applicationPreview.stats.web3')}</span>
+              <span className="me-2">{t('applicationPreview.stats.web3')}</span>
               <Tooltip
                 title={t('applicationPreview.stats.web3Tooltip')}
                 className="relative"
@@ -293,7 +294,7 @@ export function ApplicationPreview({ app, primaryColor, onChanged }: Props) {
           <AppInactiveStat lastActivityAt={app.stats.lastActivityAt} />
         </div>
         <div className="flex md:hidden">
-          <button onClick={onExternalClick} className="mr-4 flex items-center gap-2 whitespace-nowrap">
+          <button onClick={onExternalClick} className="me-4 flex items-center gap-2 whitespace-nowrap">
             <IconExternalLink color={primaryColor} />
             <span className="text-brand-500 font-varela text-sm">{t('appGuide.openApp')}</span>
           </button>
@@ -301,7 +302,7 @@ export function ApplicationPreview({ app, primaryColor, onChanged }: Props) {
             onClick={onClick}
             className="flex justify-center items-center p-2 rounded-xl w-full h-[40px] border border-brand-500"
           >
-            <span className="text-brand-500 font-varela text-sm mr-2">
+            <span className="text-brand-500 font-varela text-sm me-2">
               {t('applicationPreview.details')}
             </span>
             <IconArrowRight stroke={primaryColor} />

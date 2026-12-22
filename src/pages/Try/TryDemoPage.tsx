@@ -4,6 +4,7 @@ import { httpTryList, httpTryView, TryDemo, TryDemoView } from '../../http';
 import { useTranslation } from '../../i18n/useTranslation';
 import { TrySiteView } from './TrySiteView';
 import { useNoIndexNoReferrer } from './useNoIndexNoReferrer';
+import { dateLocale } from '../../utils/dateLocale';
 
 // Public demo page /try/<site>/<token>: the named website with the App's
 // assistant widget on top (TrySiteView), under a bar. The page is noindex and
@@ -64,7 +65,7 @@ export default function TryDemoPage() {
   }
   if (state === 'loading' || !view) return <main className="min-h-screen bg-gray-50" />;
 
-  const date = new Date(view.expiresAt).toLocaleDateString(undefined, { dateStyle: 'medium' });
+  const date = new Date(view.expiresAt).toLocaleDateString(dateLocale(), { dateStyle: 'medium' });
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(window.location.href);
@@ -79,7 +80,7 @@ export default function TryDemoPage() {
     <main className="flex h-[100dvh] flex-col bg-white" data-testid="try-demo">
       <header className="flex min-h-10 flex-wrap items-center gap-x-3 gap-y-1 border-b border-gray-200 bg-gray-900 px-3 py-1.5 text-sm text-white">
         <span className="min-w-0 truncate font-semibold" data-testid="try-bar-title">{t('tryDemo.bar.title').replace('{site}', view.site)}</span>
-        <span className="ml-auto flex flex-wrap items-center gap-x-3">
+        <span className="ms-auto flex flex-wrap items-center gap-x-3">
           {mine && (
             <>
               <button type="button" className="underline" onClick={() => void copy()} data-testid="try-copy">

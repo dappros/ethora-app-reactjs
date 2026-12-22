@@ -5,6 +5,7 @@ import { initFirebase } from '../utils/firebase';
 import { actionAfterLogin } from '../actions';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
+import { translate } from '../i18n/translate';
 import { useAppStore } from '../store/useAppStore';
 import { navigateToUserPage } from '../utils/navigateToUserPage';
 import { showSuspendedLogin } from '../utils/suspension';
@@ -43,7 +44,7 @@ export const useHandleRedirectLogin = () => {
       } catch (err) {
         if (showSuspendedLogin(err, navigate)) return;
         console.error('Redirect login error:', err);
-        toast.error('Login failed after redirect');
+        toast.error(translate('uiLabels.redirectLoginFailed'));
       }
     };
   

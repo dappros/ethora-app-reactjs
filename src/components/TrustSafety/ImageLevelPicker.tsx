@@ -43,7 +43,7 @@ export function ImageLevelPicker({ value, disabled, error, onChange, customRows,
               disabled={disabled}
               onClick={() => onChange(level)}
               className={cn(
-                'text-left rounded-xl border p-3 bg-white min-w-0 transition-colors disabled:opacity-60 disabled:cursor-not-allowed',
+                'text-start rounded-xl border p-3 bg-white min-w-0 transition-colors disabled:opacity-60 disabled:cursor-not-allowed',
                 active ? 'border-brand-500 ring-1 ring-brand-500' : 'border-gray-200 hover:border-brand-500'
               )}
             >
@@ -67,9 +67,9 @@ export function ImageLevelPicker({ value, disabled, error, onChange, customRows,
       <div className="mt-4 overflow-x-auto">
         <table className="w-full min-w-[420px] text-xs">
           <thead>
-            <tr className="text-left text-gray-500">
-              <th className="py-1 pr-3 font-semibold">{t('trustSafety.level.col.level')}</th>
-              <th className="py-1 pr-3 font-semibold">{t('trustSafety.level.col.explicit')}</th>
+            <tr className="text-start text-gray-500">
+              <th className="py-1 pe-3 font-semibold">{t('trustSafety.level.col.level')}</th>
+              <th className="py-1 pe-3 font-semibold">{t('trustSafety.level.col.explicit')}</th>
               <th className="py-1 font-semibold">{t('trustSafety.level.col.revealing')}</th>
             </tr>
           </thead>
@@ -78,8 +78,8 @@ export function ImageLevelPicker({ value, disabled, error, onChange, customRows,
               const rule = TS_IMAGE_LEVEL_RULES[level as Exclude<TsImageLevel, 'custom'>];
               return (
                 <tr key={level} className={cn('border-t border-gray-100', current === level && 'bg-gray-50 font-semibold')}>
-                  <td className="py-1 pr-3">{t(`trustSafety.level.${level}`)}</td>
-                  <td className="py-1 pr-3">{t(`trustSafety.levelRule.${rule.explicit}`)}</td>
+                  <td className="py-1 pe-3">{t(`trustSafety.level.${level}`)}</td>
+                  <td className="py-1 pe-3">{t(`trustSafety.levelRule.${rule.explicit}`)}</td>
                   <td className="py-1">{t(`trustSafety.levelRule.${rule.revealing}`)}</td>
                 </tr>
               );

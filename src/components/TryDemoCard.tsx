@@ -3,6 +3,7 @@ import { httpTryCreate, httpTryEnd, httpTryExtend, httpTryList, TryDemo } from '
 import { useTranslation } from '../i18n/useTranslation';
 import { ModelApp } from '../models';
 import { CopyButton } from './CopyButton';
+import { dateLocale } from '../utils/dateLocale';
 
 const apiError = (e: unknown, fallback: string) =>
   (e as { response?: { data?: { error?: string } } })?.response?.data?.error || fallback;
@@ -42,7 +43,7 @@ export function TryDemoCard({ app }: { app: ModelApp }) {
     }
   };
 
-  const date = demo ? new Date(demo.expiresAt).toLocaleDateString(undefined, { dateStyle: 'medium' }) : '';
+  const date = demo ? new Date(demo.expiresAt).toLocaleDateString(dateLocale(), { dateStyle: 'medium' }) : '';
   const link = demo ? `${window.location.origin}${demo.link}` : '';
   return (
     <div className="mt-4 rounded-lg border border-gray-200 bg-gray-50 p-3" data-testid="try-card">

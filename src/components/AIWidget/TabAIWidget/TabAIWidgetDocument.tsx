@@ -154,7 +154,7 @@ export const TabAIWidgetDocument = ({
           <span>{t('aiWidgetDocuments.ragFeature')}</span> <InfoOutlinedIcon fontSize="small" />
         </button>
         <span>)</span>
-        <span className="text-xs text-gray-600 ml-2 p-2 border rounded-sm">
+        <span className="text-xs text-gray-600 ms-2 p-2 border rounded-sm">
           {t('aiWidgetDocuments.paidPlansOnly')}
         </span>
       </div>

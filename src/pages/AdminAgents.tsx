@@ -39,6 +39,7 @@ import { AGENT_CATEGORIES, AGENT_CATEGORY_LABEL_KEYS, AgentCategory, isAgentCate
 import { ModelAgent } from '../models';
 import { useAppStore } from '../store/useAppStore';
 import { clearAgentsOnboarding, isAgentsOnboarding } from '../utils/agentsOnboarding';
+import { DisplayControls } from '../components/DisplayControls';
 
 function fmtDate(iso?: string | null) {
   if (!iso) return '';
@@ -230,7 +231,7 @@ export default function AdminAgents() {
               <div className="text-xs text-gray-500 mt-2">
                 {t('adminAgents.showing')} {visible.length} {t('adminAgents.of')} {rows.length}
                 {!showAll && (
-                  <button onClick={() => setShowAll(true)} className="ml-2 text-brand-500 hover:underline">
+                  <button onClick={() => setShowAll(true)} className="ms-2 text-brand-500 hover:underline">
                     {t('adminAgents.showAll')}
                   </button>
                 )}
@@ -248,8 +249,11 @@ export default function AdminAgents() {
           phone the title is the top bar's, but the filter, Import and New
           Agent stay reachable. */}
       <div className="px-4 pt-2 md:px-8 md:pt-0 flex flex-col justify-between items-stretch md:items-center md:flex-row md:min-h-[40px] gap-3 md:gap-4">
-        <div className="hidden md:block font-varela text-[24px] md:text-[34px] leading-none">
-          {t('adminAgents.title')}
+        <div className="flex items-center gap-4">
+          <div className="hidden md:block font-varela text-[24px] md:text-[34px] leading-none">
+            {t('adminAgents.title')}
+          </div>
+          <DisplayControls />
         </div>
         <div className="flex items-center gap-2 flex-wrap" data-testid="agents-toolbar">
           <input
@@ -269,7 +273,7 @@ export default function AdminAgents() {
             onClick={() => setShowCreate(true)}
             className="flex-1 sm:flex-none flex items-center justify-center h-[40px] bg-brand-500 rounded-xl hover:bg-brand-darker text-white text-sm font-varela px-4"
           >
-            <IconAdd color="white" className="mr-2" />
+            <IconAdd color="white" className="me-2" />
             <span>{t('adminAgents.newAgent')}</span>
           </button>
         </div>
@@ -419,7 +423,7 @@ const AgentCard: React.FC<{
             {(agent.displayName || 'AI').slice(0, 2).toUpperCase()}
           </div>
         )}
-        <button onClick={onOpen} className="flex-1 min-w-0 text-left">
+        <button onClick={onOpen} className="flex-1 min-w-0 text-start">
           <div className="font-semibold truncate">{agent.displayName || 'AI Bot'}</div>
           <div className="text-[10px] text-gray-400 break-all">{agent.address}</div>
         </button>
@@ -801,7 +805,7 @@ const CreateAgentModal: React.FC<{
       <DialogPanel className="relative bg-white rounded-xl w-[560px] max-w-[92%] max-h-[90vh] flex flex-col overflow-hidden">
         <button
           type="button"
-          className="absolute top-[15px] right-[15px] z-10"
+          className="absolute top-[15px] end-[15px] z-10"
           onClick={onCancel}
           disabled={busy}
           aria-label={t('adminAgents.cancel')}
@@ -809,7 +813,7 @@ const CreateAgentModal: React.FC<{
           <IconClose />
         </button>
         <div className="flex-1 min-h-0 overflow-y-auto p-5 space-y-3">
-          <h3 className="text-lg font-semibold pr-8">{t('adminAgents.createModalTitle')}</h3>
+          <h3 className="text-lg font-semibold pe-8">{t('adminAgents.createModalTitle')}</h3>
 
           <fieldset className="space-y-1">
             <legend className="block text-xs font-semibold text-gray-600 mb-1">{t('adminAgents.startFromLabel')}</legend>

@@ -16,6 +16,7 @@ import { ModelApp } from '../../models';
 import './Api.scss';
 
 import { env } from '../../config/env';
+import { dateLocale } from '../../utils/dateLocale';
 interface Props {
   app: ModelApp;
 }
@@ -42,14 +43,14 @@ const TTL_OPTIONS = [30, 90, 365] as const;
 function formatDate(value?: string) {
   if (!value) return '-';
   const d = new Date(value);
-  return Number.isNaN(d.getTime()) ? '-' : d.toLocaleDateString();
+  return Number.isNaN(d.getTime()) ? '-' : d.toLocaleDateString(dateLocale());
 }
 
 const sectionTitle = 'font-semibold font-sans text-normal mb-2';
 const body = 'text-gray-500 text-sm font-sans';
 const card = 'p-4 border border-gray-200 rounded-xl mb-8';
 const th =
-  'px-4 py-2 text-gray-500 font-normal font-inter text-xs text-left whitespace-nowrap';
+  'px-4 py-2 text-gray-500 font-normal font-inter text-xs text-start whitespace-nowrap';
 
 export const Api = ({ app }: Props) => {
   const { t } = useTranslation();
@@ -142,25 +143,25 @@ export const Api = ({ app }: Props) => {
           <table className="w-full border-collapse">
             <thead>
               <tr className="bg-gray-50">
-                <th className={cn(th, 'w-1/2 r-delimiter rounded-l-lg')}>
+                <th className={cn(th, 'w-1/2 r-delimiter rounded-s-lg')}>
                   {t('appSettingsApi.keyColumn')}
                 </th>
-                <th className={cn(th, 'w-1/2 rounded-r-lg')}>
+                <th className={cn(th, 'w-1/2 rounded-e-lg')}>
                   {t('appSettingsApi.secretColumn')}
                 </th>
               </tr>
             </thead>
             <tbody>
               <tr className={cn('hover:!bg-gray-100')}>
-                <td className="r-delimiter px-4 py-[20px] font-sans font-normal text-sm rounded-l-lg">
+                <td className="r-delimiter px-4 py-[20px] font-sans font-normal text-sm rounded-s-lg">
                   <div className="flex justify-items-center">
-                    <span className="mr-2">{app._id}</span>
+                    <span className="me-2">{app._id}</span>
                     <CopyButton value={app._id} />
                   </div>
                 </td>
-                <td className=" px-4 font-sans font-normal text-sm text-center rounded-r-lg whitespace-nowrap">
+                <td className=" px-4 font-sans font-normal text-sm text-center rounded-e-lg whitespace-nowrap">
                   <div className="flex justify-items-center">
-                    <Secret className="mr-2" value={app.appSecret} />
+                    <Secret className="me-2" value={app.appSecret} />
                     <CopyButton value={app.appSecret} />
                   </div>
                 </td>
@@ -181,13 +182,13 @@ export const Api = ({ app }: Props) => {
           <table className="w-full border-collapse">
             <thead>
               <tr className="bg-gray-50">
-                <th className={cn(th, 'rounded-l-lg')}>
+                <th className={cn(th, 'rounded-s-lg')}>
                   {t('appSettingsApi.credColKind')}
                 </th>
                 <th className={cn(th, 'whitespace-normal')}>
                   {t('appSettingsApi.credColWhen')}
                 </th>
-                <th className={cn(th, 'rounded-r-lg')}>
+                <th className={cn(th, 'rounded-e-lg')}>
                   {t('appSettingsApi.credColHow')}
                 </th>
               </tr>
@@ -226,7 +227,7 @@ export const Api = ({ app }: Props) => {
                   {t('appSettingsApi.stCreatedWarning')}
                 </div>
                 <div className="flex items-center mb-3">
-                  <Secret className="mr-2" value={stCreated.token} />
+                  <Secret className="me-2" value={stCreated.token} />
                   <CopyButton value={stCreated.token} />
                 </div>
                 <div className="text-gray-500 font-sans text-[12px] mb-1">
@@ -292,10 +293,10 @@ export const Api = ({ app }: Props) => {
                 <table className="w-full border-collapse">
                   <thead>
                     <tr className="bg-gray-50">
-                      <th className={cn(th, 'rounded-l-lg')}>{t('appSettingsApi.stColName')}</th>
+                      <th className={cn(th, 'rounded-s-lg')}>{t('appSettingsApi.stColName')}</th>
                       <th className={th}>{t('appSettingsApi.stColCreated')}</th>
                       <th className={th}>{t('appSettingsApi.stColExpires')}</th>
-                      <th className={cn(th, 'rounded-r-lg')} />
+                      <th className={cn(th, 'rounded-e-lg')} />
                     </tr>
                   </thead>
                   <tbody className="font-sans font-normal text-sm">
@@ -304,7 +305,7 @@ export const Api = ({ app }: Props) => {
                         <td className="px-4 py-3 break-all">{tk.name || '-'}</td>
                         <td className="px-4 py-3 whitespace-nowrap">{formatDate(tk.createdAt)}</td>
                         <td className="px-4 py-3 whitespace-nowrap">{formatDate(tk.expiresAt)}</td>
-                        <td className="px-4 py-3 text-right">
+                        <td className="px-4 py-3 text-end">
                           <button
                             type="button"
                             onClick={() => setStRevoke(tk)}
@@ -331,7 +332,7 @@ export const Api = ({ app }: Props) => {
           <p className={cn(body, 'mb-2')}>{t('appSettingsApi.assistantIntro')}</p>
           <div className={card}>
             <div className="flex items-center px-2">
-              <code className="font-mono text-sm mr-2 break-all">
+              <code className="font-mono text-sm me-2 break-all">
                 {MCP_OAUTH_URL}
               </code>
               <CopyButton value={MCP_OAUTH_URL} />

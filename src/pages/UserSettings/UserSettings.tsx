@@ -13,6 +13,7 @@ import { Documents } from './Documents';
 import { EmailReports } from './EmailReports';
 import { PrivacyData } from './PrivacyData';
 import { Security } from './Security';
+import { DisplayControls } from '../../components/DisplayControls';
 // Referrals and BlockedUsers intentionally kept in source; their tabs are
 // hidden for now. Blocked Users, once it has a real UI, belongs in Privacy &
 // Data rather than on a tab of its own.
@@ -84,8 +85,11 @@ export default function UserSettings() {
   return (
     <div className="grid grid-rows-[auto,_1fr] gap-4 h-full min-h-0 min-w-0">
       <div className="md:px-8 hidden md:flex flex-col justify-between items-stretch md:items-center md:flex-row md:min-h-[40px]">
-        <div className="font-varela mb-4 text-[24px] md:mb-0 md:text-[34px] leading-none">
-          {t('userSettingsPage.heading')}
+        <div className="flex items-center gap-4">
+          <div className="font-varela mb-4 text-[24px] md:mb-0 md:text-[34px] leading-none">
+            {t('userSettingsPage.heading')}
+          </div>
+          <DisplayControls />
         </div>
       </div>
       <div className="rounded-2xl bg-white px-4 py-4 h-full min-h-0 min-w-0">
@@ -97,10 +101,10 @@ export default function UserSettings() {
           <div className="flex min-w-0 items-center gap-3 border-b border-gray-200 pb-3 md:hidden">
             <div className="relative min-w-0 flex-1">
             <select aria-label={t('userSettingsPage.heading')} value={selectedIndex} onChange={(e) => selectTab(Number(e.target.value))}
-              className="min-h-11 w-full appearance-none rounded-xl border border-gray-300 bg-gray-100 pl-3 pr-9 text-sm font-semibold text-gray-950">
+              className="min-h-11 w-full appearance-none rounded-xl border border-gray-300 bg-gray-100 ps-3 pe-9 text-sm font-semibold text-gray-950">
               {labels.map((label, index) => <option key={tabs[index]} value={index}>{label}</option>)}
             </select>
-            <svg aria-hidden="true" className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-gray-600" fill="none" viewBox="0 0 16 16">
+            <svg aria-hidden="true" className="pointer-events-none absolute end-3 top-1/2 size-4 -translate-y-1/2 text-gray-600" fill="none" viewBox="0 0 16 16">
               <path d="m4 6 4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
             </div>
@@ -108,7 +112,7 @@ export default function UserSettings() {
               {t('userSettingsPage.logoutButton')}
             </button>
           </div>
-          <div className="hidden min-h-0 md:flex md:flex-col md:border-r md:border-gray-200 md:pr-4">
+          <div className="hidden min-h-0 md:flex md:flex-col md:border-e md:border-gray-200 md:pe-4">
             <TabList className="flex flex-row md:flex-col hide-scroll md:mb-0 border-b border-gray-200 md:border-b-0 overflow-auto md:flex-1">
               <TabApp text={t('userSettingsPage.tabAppearance')} />
               <TabApp text={t('userSettingsPage.tabSecurity')} />
@@ -125,7 +129,7 @@ export default function UserSettings() {
               type="button"
               onClick={onLogout}
               className={cn(
-                'md:mb-2 md:rounded-xl md:py-3 md:px-4 md:w-full md:text-left md:text-base',
+                'md:mb-2 md:rounded-xl md:py-3 md:px-4 md:w-full md:text-start md:text-base',
                 'md:text-red-400 md:hover:bg-red-50 md:dark:hover:bg-red-950/30',
                 'py-[10px] px-[8px] text-red-400 whitespace-nowrap'
               )}

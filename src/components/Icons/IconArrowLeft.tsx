@@ -11,7 +11,7 @@ export function IconArrowLeft({
 }: Props) {
   return (
     <svg
-      className="text-gray-500"
+      className="text-gray-500 rtl:-scale-x-100"
       width={width}
       height={height}
       viewBox="0 0 16 10"

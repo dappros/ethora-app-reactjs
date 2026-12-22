@@ -198,7 +198,7 @@ export function MobileApp({
         <div className="font-bold font-sans text-[14px] mb-2">
           React Native
         </div>
-        <ul className="list-disc pl-6 mb-6 space-y-2">
+        <ul className="list-disc ps-6 mb-6 space-y-2">
           <li>
             <a 
               href="https://github.com/dappros/ethora-chat-component-rn" 
@@ -226,7 +226,7 @@ export function MobileApp({
         <div className="font-bold font-sans text-[14px] mb-2">
           iOS Swift
         </div>
-        <ul className="list-disc pl-6 mb-6 space-y-2">
+        <ul className="list-disc ps-6 mb-6 space-y-2">
           <li>
             <a 
               href="https://github.com/dappros/ethora-sdk-swift" 
@@ -243,7 +243,7 @@ export function MobileApp({
         <div className="font-bold font-sans text-[14px] mb-2">
           Android Kotlin
         </div>
-        <ul className="list-disc pl-6 mb-6 space-y-2">
+        <ul className="list-disc ps-6 mb-6 space-y-2">
           <li>
             <a 
               href="https://github.com/dappros/ethora-sdk-kotlin" 
@@ -277,7 +277,7 @@ export function MobileApp({
                 onChange={onPlatformToggle}
                 className="group relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full bg-gray-300 transition data-[checked]:bg-brand-500 disabled:opacity-50"
               >
-                <span className="pointer-events-none inline-block size-5 translate-x-0.5 translate-y-0.5 rounded-full bg-[#fff] shadow transition group-data-[checked]:translate-x-5" />
+                <span className="pointer-events-none inline-block size-5 translate-x-0.5 translate-y-0.5 rounded-full bg-[#fff] shadow transition group-data-[checked]:translate-x-5 rtl:-translate-x-0.5 rtl:group-data-[checked]:-translate-x-5" />
               </Switch>
             </Field>
             {platform.enabled && (
@@ -302,7 +302,7 @@ export function MobileApp({
             onClick={() => setConfirmDeleteApns(true)}
           >
             <IconDelete />
-            <span className="ml-2">{t('appSettingsMobileApp.apns.deleteButton')}</span>
+            <span className="ms-2">{t('appSettingsMobileApp.apns.deleteButton')}</span>
           </button>
         ) : (
           <div className="rounded-xl border border-gray-200 p-4 mb-8 space-y-3">
@@ -375,7 +375,7 @@ export function MobileApp({
                 onClick={() => apnsFileRef.current?.click()}
               >
                 <IconUpload stroke="rgb(var(--c-gray-700))" />
-                <span className="ml-2 truncate">
+                <span className="ms-2 truncate">
                   {apnsFile ? apnsFile.name : t('appSettingsMobileApp.apns.chooseFile')}
                 </span>
               </button>
@@ -385,7 +385,7 @@ export function MobileApp({
                 onClick={onUploadApnsKey}
               >
                 <IconUpload stroke={primaryColor} />
-                <span className="ml-2">{t('appSettingsMobileApp.apns.uploadButton')}</span>
+                <span className="ms-2">{t('appSettingsMobileApp.apns.uploadButton')}</span>
               </button>
             </div>
           </div>
@@ -413,7 +413,7 @@ export function MobileApp({
             onClick={() => setConfirmDelete(true)}
           >
             <IconDelete />
-            <span className="ml-2">
+            <span className="ms-2">
               {t('appSettingsMobileApp.deleteButton')}
             </span>
           </button>
@@ -424,7 +424,7 @@ export function MobileApp({
             onClick={() => googleJsonRef.current?.click()}
           >
             <IconUpload stroke={primaryColor}></IconUpload>
-            <span className="ml-2">
+            <span className="ms-2">
               {t('appSettingsMobileApp.uploadButton')}
             </span>
           </button>

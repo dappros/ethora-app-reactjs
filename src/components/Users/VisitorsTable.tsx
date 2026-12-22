@@ -97,7 +97,7 @@ export function VisitorsTable({ appId, onTotalChange }: { appId: string; onTotal
       <div className="hidden overflow-x-auto mb-4 sm:block">
         <table className="border-collapse w-full min-w-[900px] table-auto text-sm font-sans">
           <thead>
-            <tr className="bg-gray-50 text-left text-gray-700">
+            <tr className="bg-gray-50 text-start text-gray-700">
               <VisitorHeaderCells />
               <th className="px-4 py-2 font-semibold w-1"></th>
             </tr>

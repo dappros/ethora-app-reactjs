@@ -155,6 +155,7 @@ function SignInScreen({
       isMobile={isMobile}
       primaryColor={color}
       footer={false}
+      languageSwitcher={false}
       style={{
         width: '100%',
         minHeight: 0,

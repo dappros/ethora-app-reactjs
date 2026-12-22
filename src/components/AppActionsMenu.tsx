@@ -138,7 +138,7 @@ export function AppActionsMenu({ app, onChanged }: Props) {
 
   return (
     <>
-      <Menu as="div" className="relative inline-block text-left">
+      <Menu as="div" className="relative inline-block text-start">
         <MenuButton
           disabled={busy}
           className="w-[40px] h-[40px] rounded-xl flex items-center justify-center hover:bg-brand-hover disabled:opacity-50"
@@ -159,7 +159,7 @@ export function AppActionsMenu({ app, onChanged }: Props) {
             {({ focus }) => (
               <button
                 onClick={handleExport}
-                className={`${focus ? 'bg-gray-100' : ''} w-full text-left px-3 py-2 rounded-lg text-sm`}
+                className={`${focus ? 'bg-gray-100' : ''} w-full text-start px-3 py-2 rounded-lg text-sm`}
               >
                 {t('appActionsMenu.export')}
               </button>
@@ -171,7 +171,7 @@ export function AppActionsMenu({ app, onChanged }: Props) {
               {({ focus }) => (
                 <button
                   onClick={handleRestore}
-                  className={`${focus ? 'bg-gray-100' : ''} w-full text-left px-3 py-2 rounded-lg text-sm text-green-700 dark:text-green-400`}
+                  className={`${focus ? 'bg-gray-100' : ''} w-full text-start px-3 py-2 rounded-lg text-sm text-green-700 dark:text-green-400`}
                 >
                   {t('appActionsMenu.restore')}
                 </button>
@@ -182,7 +182,7 @@ export function AppActionsMenu({ app, onChanged }: Props) {
               {({ focus }) => (
                 <button
                   onClick={() => setConfirmKind('archive')}
-                  className={`${focus ? 'bg-gray-100' : ''} w-full text-left px-3 py-2 rounded-lg text-sm`}
+                  className={`${focus ? 'bg-gray-100' : ''} w-full text-start px-3 py-2 rounded-lg text-sm`}
                 >
                   {t('appActionsMenu.archive')}
                 </button>
@@ -193,7 +193,7 @@ export function AppActionsMenu({ app, onChanged }: Props) {
             {({ focus }) => (
               <button
                 onClick={() => setConfirmKind('hard')}
-                className={`${focus ? 'bg-gray-100' : ''} w-full text-left px-3 py-2 rounded-lg text-sm text-red-600`}
+                className={`${focus ? 'bg-gray-100' : ''} w-full text-start px-3 py-2 rounded-lg text-sm text-red-600`}
               >
                 {t('appActionsMenu.hardDelete')}
               </button>
@@ -224,7 +224,7 @@ export function AppActionsMenu({ app, onChanged }: Props) {
                 <span className="font-semibold">"{app.displayName}"</span>{' '}
                 {t('appActionsMenu.confirmHardDelete.intro')}
               </div>
-              <div className="mt-3 text-left max-w-md mx-auto bg-red-50 border border-red-200 dark:bg-red-950/30 dark:border-red-900/60 rounded-lg px-4 py-3">
+              <div className="mt-3 text-start max-w-md mx-auto bg-red-50 border border-red-200 dark:bg-red-950/30 dark:border-red-900/60 rounded-lg px-4 py-3">
                 {t('appActionsMenu.confirmHardDelete.purgeListTitle')}
                 <ul className="mt-1 list-disc list-inside space-y-0.5">
                   <li>

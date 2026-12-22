@@ -232,7 +232,7 @@ export function UserIpsDialog({ user, onClose }: Props) {
                           </div>
                         )}
                       </div>
-                      <div className="shrink-0 text-right">
+                      <div className="shrink-0 text-end">
                         {row.blocked && active ? (
                           <span className="inline-flex px-2 py-0.5 rounded-2xl text-xs bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-300">
                             {blockedText(row.blocked)}

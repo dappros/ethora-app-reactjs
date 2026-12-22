@@ -33,16 +33,16 @@ export function Referrals({ id }: Props) {
       <img className="mb-8" src={referralsImg} alt="" />
       <div className="text-center font-semibold mb-8 text-[16px]">
         {t('userSettingsReferrals.giftFriends')}{' '}
-        <span className="relative inline-flex mr-[25px]">
+        <span className="relative inline-flex me-[25px]">
           25
-          <div className="absolute right-[-22px]">
+          <div className="absolute end-[-22px]">
             <IconCoin />
           </div>
         </span>
         {t('userSettingsReferrals.andReceive')}{' '}
-        <span className="relative inline-flex mr-[25px]">
+        <span className="relative inline-flex me-[25px]">
           25
-          <div className="absolute right-[-22px]">
+          <div className="absolute end-[-22px]">
             <IconCoin />
           </div>
         </span>

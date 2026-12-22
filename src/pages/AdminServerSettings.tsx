@@ -22,6 +22,7 @@ import { useAppStore } from '../store/useAppStore';
 import { SettingRow } from '../components/serverSettings/SettingRow';
 import { TS_GROUP, TS_TAB } from '../utils/trustSafety';
 import { hubTabPath } from '../utils/tsHub';
+import { DisplayControls } from '../components/DisplayControls';
 
 // Server settings page (super admins): install-wide values with their source
 // (saved here, the deployment configuration, or the default), saved per group.
@@ -587,7 +588,7 @@ export default function AdminServerSettings() {
     return (
       <div key={`module-${m.key}`} className="rounded-2xl border border-gray-200 p-4 md:p-6 mb-6 min-w-0">
         <div className="flex flex-wrap items-center gap-2">
-          <h3 className="font-varela text-[18px] md:text-[20px] mr-2">{tr(`serverSettings.module.${m.key}`, m.key)}</h3>
+          <h3 className="font-varela text-[18px] md:text-[20px] me-2">{tr(`serverSettings.module.${m.key}`, m.key)}</h3>
           <span className={cn('inline-block rounded-full px-2 py-0.5 text-xs font-semibold', state.cls)}>{state.label}</span>
           {!m.licensed && (
             <span className="inline-block rounded-full px-2 py-0.5 text-xs font-semibold bg-red-100 text-red-900">{t('serverSettings.module.notLicensed')}</span>
@@ -622,7 +623,7 @@ export default function AdminServerSettings() {
                   {copied === `user-${m.key}` ? t('serverSettings.module.copied') : t('serverSettings.module.copy')}
                 </button>
               )}
-              <span className="text-gray-600 ml-2">{t('serverSettings.module.password')}</span>
+              <span className="text-gray-600 ms-2">{t('serverSettings.module.password')}</span>
               <code className="rounded-lg bg-gray-100 px-2 py-1 text-xs font-mono break-all">{creds[m.key]?.password ?? '••••••••••••'}</code>
               {creds[m.key] && (
                 <button type="button" onClick={() => copy(creds[m.key]?.password || '', `pass-${m.key}`)} className="rounded-xl border border-gray-300 px-2 py-1 text-xs hover:bg-gray-50">
@@ -667,12 +668,12 @@ export default function AdminServerSettings() {
         <>
           <div className="mb-6">
             <Segmented<'main' | 'appearance'>
-              ariaLabel="Chats"
+              ariaLabel={t('uiLabels.chatsSub.label')}
               value={chatsSub}
               onChange={selectSub}
               options={[
-                { value: 'main', label: 'Chat settings' },
-                { value: 'appearance', label: 'Chat appearance' },
+                { value: 'main', label: t('uiLabels.chatsSub.settings') },
+                { value: 'appearance', label: t('uiLabels.chatsSub.appearance') },
               ]}
             />
           </div>
@@ -822,7 +823,7 @@ export default function AdminServerSettings() {
     return (
       <div key="status" className="rounded-2xl border border-gray-200 p-4 md:p-6 mb-6 min-w-0">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <h3 className="font-varela text-[18px] md:text-[20px] mr-auto">{t('serverSettings.status.title')}</h3>
+          <h3 className="font-varela text-[18px] md:text-[20px] me-auto">{t('serverSettings.status.title')}</h3>
           {st && <span className="text-xs text-gray-500">{t('serverSettings.status.checked').replace('{when}', relTime(st.checkedAt))}</span>}
           <button type="button" onClick={loadStatus} disabled={statusLoading} className="text-sm text-brand-500 underline disabled:opacity-50">
             {statusLoading ? t('serverSettings.status.loading') : t('serverSettings.status.refresh')}
@@ -848,7 +849,7 @@ export default function AdminServerSettings() {
               {st.update.checked && st.update.available && (
                 <div className="mt-2 rounded-xl bg-amber-50 border border-amber-200 p-3 min-w-0">
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-                    <div className="text-amber-900 font-semibold mr-auto">{t('serverSettings.status.updateAvailable').replace('{latest}', st.update.latest || '')}</div>
+                    <div className="text-amber-900 font-semibold me-auto">{t('serverSettings.status.updateAvailable').replace('{latest}', st.update.latest || '')}</div>
                     {canUpdateNow(st) && !jobActive && (
                       <button
                         type="button"
@@ -1011,7 +1012,12 @@ export default function AdminServerSettings() {
   return (
     <div className="grid grid-rows-[auto,_1fr] gap-4 h-full min-w-0">
       <div className="md:px-8 hidden md:flex flex-col justify-between items-stretch md:items-center md:flex-row md:min-h-[40px] gap-4">
-        <div className="font-varela mb-4 text-[24px] md:mb-0 md:text-[34px] leading-none">{t('serverSettings.title')}</div>
+        <div className="flex items-center gap-4">
+          <div className="font-varela mb-4 text-[24px] md:mb-0 md:text-[34px] leading-none">
+            {t('serverSettings.title')}
+          </div>
+          <DisplayControls />
+        </div>
       </div>
 
       <div className="rounded-2xl bg-white p-4 md:p-8 overflow-y-auto min-w-0">
@@ -1054,7 +1060,7 @@ export default function AdminServerSettings() {
                 </span>
               )}
               {restart.phase === 'scheduled' && canEdit && (
-                <button type="button" onClick={cancelRestart} className="ml-3 underline">
+                <button type="button" onClick={cancelRestart} className="ms-3 underline">
                   {t('serverSettings.restart.cancel')}
                 </button>
               )}
@@ -1065,7 +1071,7 @@ export default function AdminServerSettings() {
               {restart.phase === 'timeout' && t('serverSettings.restart.timeout')}
               {restart.phase === 'error' && t('serverSettings.restart.failed').replace('{error}', restart.text || '')}
               {restart.phase !== 'running' && restart.phase !== 'scheduled' && (
-                <button type="button" onClick={() => setRestart(null)} className="ml-3 underline">
+                <button type="button" onClick={() => setRestart(null)} className="ms-3 underline">
                   {t('serverSettings.restart.dismiss')}
                 </button>
               )}
@@ -1146,7 +1152,7 @@ export default function AdminServerSettings() {
                     )}
                   >
                     {t(`serverSettings.tab.${tab}`)}
-                    {tabNeedsAttention(tab) && <span className="ml-1.5 inline-block size-2 rounded-full bg-amber-500 align-middle" aria-label={t('serverSettings.tabAttention')} />}
+                    {tabNeedsAttention(tab) && <span className="ms-1.5 inline-block size-2 rounded-full bg-amber-500 align-middle" aria-label={t('serverSettings.tabAttention')} />}
                   </button>
                 ))}
               </div>

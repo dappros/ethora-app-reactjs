@@ -168,7 +168,7 @@ export const FlowGenerateDialog: React.FC<{
                   <div data-testid="flows-generate-error" className="rounded border border-red-200 bg-red-50 p-2 text-xs text-red-800 dark:border-red-900/60 dark:bg-red-950/30 dark:text-red-300">
                     <div className="font-semibold">{error.message}</div>
                     {error.details.length > 0 && (
-                      <ul className="mt-1 list-disc space-y-0.5 pl-4 font-mono">
+                      <ul className="mt-1 list-disc space-y-0.5 ps-4 font-mono">
                         {error.details.slice(0, 8).map((d, i) => (
                           <li key={i}>
                             {d.line ? `${t('agentPanels.flowsLine').replace('{line}', String(d.line))} ` : ''}
@@ -188,7 +188,7 @@ export const FlowGenerateDialog: React.FC<{
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div data-testid="flows-generate-summary" className="text-sm">
                     {t('agentPanels.flowsGenResult').replace('{keys}', result.data.flowKeys.join(', '))}
-                    <span className="ml-2 text-xs text-gray-500">
+                    <span className="ms-2 text-xs text-gray-500">
                       {t('agentPanels.flowsGenStats').replace('{added}', String(stats.added)).replace('{removed}', String(stats.removed))}
                     </span>
                   </div>
@@ -211,7 +211,7 @@ export const FlowGenerateDialog: React.FC<{
                 {result.data.warnings.length > 0 && (
                   <div data-testid="flows-generate-warnings" className="rounded border border-amber-300 bg-amber-50 p-2 text-xs text-amber-900 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-200">
                     <div className="mb-1 font-semibold">{t('agentPanels.flowsMapWarnings')}</div>
-                    <ul className="list-disc space-y-0.5 pl-4">
+                    <ul className="list-disc space-y-0.5 ps-4">
                       {result.data.warnings.map((w, i) => (
                         <li key={i}>{w}</li>
                       ))}

@@ -200,7 +200,7 @@ export const TabAIWidgetCode = ({
             className="relative rounded-md bg-[#454545] overflow-y-auto"
             style={{ maxHeight: 260 }}
           >
-            <div className="absolute top-1 right-1 z-10">
+            <div className="absolute top-1 end-1 z-10">
               <Tooltip title={copied ? t('aiWidgetCode.copied') : t('aiWidgetCode.copy')}>
                 <IconButton
                   onClick={() => {
@@ -276,7 +276,7 @@ export const TabAIWidgetCode = ({
             {t('aiWidgetCode.wordpressInsertSuffix')}
           </p>
           <div className="relative rounded-md bg-[#454545]">
-            <div className="absolute top-1 right-1 z-10">
+            <div className="absolute top-1 end-1 z-10">
               <Tooltip title={copied ? t('aiWidgetCode.copied') : t('aiWidgetCode.copy')}>
                 <IconButton
                   onClick={() =>

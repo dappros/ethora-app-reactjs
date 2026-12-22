@@ -28,7 +28,7 @@ const BackButton: React.FC<BackButtonProps> = ({
         height: '24px',
       }}
     >
-      <KeyboardBackspaceIcon sx={{ color: buttonColor }} />
+      <KeyboardBackspaceIcon sx={{ color: buttonColor, '[dir="rtl"] &': { transform: 'scaleX(-1)' } }} />
     </IconButton>
   );
 };

@@ -53,9 +53,9 @@ export function AclModal({ onClose, acl, setEditAcl, updateAcl, userLabel, appLa
   return (
     <Dialog className="fixed inset-0 flex justify-center items-center bg-black/30" open={true} onClose={() => {}}>
       <DialogPanel className="p-8 bg-white rounded-2xl relative w-full max-w-[640px] max-h-[90vh] overflow-y-auto">
-        <div className="font-varela text-[22px] text-center relative flex justify-center items-center mb-6 pr-8">
+        <div className="font-varela text-[22px] text-center relative flex justify-center items-center mb-6 pe-8">
           <span>{title}</span>
-          <button className="absolute top-0 right-0" onClick={() => onClose()}>
+          <button className="absolute top-0 end-0" onClick={() => onClose()}>
             <IconClose />
           </button>
         </div>
@@ -70,7 +70,7 @@ export function AclModal({ onClose, acl, setEditAcl, updateAcl, userLabel, appLa
                 type="button"
                 onClick={onClick}
                 disabled={!onClick}
-                className={`rounded-xl border px-3 py-2 text-left text-sm ${
+                className={`rounded-xl border px-3 py-2 text-start text-sm ${
                   preset === id ? 'border-brand-500 bg-brand-150 text-brand-500' : 'border-gray-200 text-gray-700 hover:bg-gray-50'
                 }`}
               >

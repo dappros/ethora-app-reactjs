@@ -44,7 +44,7 @@ export const ConfirmModal: FC<Props> = ({
       <DialogPanel className="p-4 sm:py-8 sm:px-[20px] bg-white rounded-3xl w-full max-w-[600px] m-8 relative">
         {!busy && (
           <button
-            className="absolute top-[15px] right-[15px]"
+            className="absolute top-[15px] end-[15px]"
             onClick={onCancel}
             aria-label={t('confirmModal.closeAriaLabel')}
           >

@@ -1,5 +1,5 @@
 import { Chat } from '@ethora/chat-component';
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import {
@@ -20,6 +20,7 @@ import type { ModelApp, ModelCurrentUser, ModelOwnerSession } from '../models';
 
 import { env } from '../config/env';
 import { isEthoraHostedEnv } from '../utils/hostedEnv';
+import { DisplayControls } from '../components/DisplayControls';
 interface ChatComponentProps {
   // The app whose chat space is being rendered. For the legacy base-app
   // path this is the user's own currentApp; for owner-session mode this is
@@ -201,9 +202,20 @@ const MemoizedChat = React.memo(function ChatComponent({
     [chatConfig, serverConfig, refreshServerConfig]
   );
 
+  // The app-wide provider (main.tsx) writes its own config to the same SDK store
+  // whenever the language, the theme or the user changes, and it does so after
+  // the chat, whose effects run first. So the chat's config is applied one
+  // render later, or the page would lose its layout and menu settings.
+  const [appliedConfig, setAppliedConfig] = useState(finalConfig);
+  const mounted = useRef(false);
+  useEffect(() => {
+    if (mounted.current) setAppliedConfig({ ...finalConfig });
+    mounted.current = true;
+  }, [finalConfig, currentUser]);
+
   if (appIdForConfig && serverConfig === null) return null;
 
-  return <Chat config={finalConfig} roomJID={roomJID} {...callProps} />;
+  return <Chat config={appliedConfig} roomJID={roomJID} {...callProps} />;
 });
 
 // Header App-switcher (Option A). For tenant admins with at least one
@@ -424,8 +436,11 @@ export default function ChatPage({ scheduledCallSlug, roomJID, embeddedAppId }: 
       ) : (
       // On a phone only the switcher shows here: AppMenu has the page title.
       <div className={`${isAdmin && apps.length > 0 ? 'flex px-4 py-2' : 'hidden'} md:flex md:px-8 md:py-0 flex-col justify-between items-stretch md:items-center md:flex-row md:min-h-[40px] md:gap-4`}>
-        <div className="hidden md:block font-varela text-[34px] leading-none">
-          {t('chat.heading')}
+        <div className="flex items-center gap-4">
+          <div className="hidden md:block font-varela text-[34px] leading-none">
+            {t('chat.heading')}
+          </div>
+          <DisplayControls />
         </div>
         {/* App Switcher: only meaningful for admins with owned apps. End
             users on a multi-tenant signup have no apps[] entries so the

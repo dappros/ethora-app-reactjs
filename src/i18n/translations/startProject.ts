@@ -40,6 +40,8 @@ export const startProject = {
     'selfHosted.title': 'Installer Ethora sur votre serveur',
     'startProject.signup.sdk': 'Ajoutez le chat et les appels à votre application',
     'startProject.signup.messenger': 'Créez votre propre messagerie',
+    'startProject.video.title': 'Vos premiers pas avec Ethora',
+    'startProject.video.sub': 'Une visite d’une minute, de la création de votre première application à l’ajout du SDK.',
   },
   es: {
     'startProject.title': '¿Qué quieres crear?',
@@ -59,5 +61,7 @@ export const startProject = {
     'selfHosted.title': 'Instala Ethora en tu servidor',
     'startProject.signup.sdk': 'Añade chat y llamadas a tu aplicación',
     'startProject.signup.messenger': 'Crea tu propia app de mensajería',
+    'startProject.video.title': 'Tus primeros pasos con Ethora',
+    'startProject.video.sub': 'Un recorrido de un minuto, desde crear tu primera app hasta añadir el SDK.',
   },
 } satisfies Record<UiLanguageCode, Record<string, string>>;

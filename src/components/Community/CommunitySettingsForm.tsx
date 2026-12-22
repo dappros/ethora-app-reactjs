@@ -222,7 +222,7 @@ export function CommunitySettingsForm({ appId, settings, onSaved }: { appId: str
             <label key={w} className="grid grid-cols-[minmax(0,1fr)_140px_2.5rem] items-center gap-3 text-sm">
               {t(`community.set.feed.${w}`)}
               <input type="range" min={0} max={3} step={0.5} value={s.feedWeights[w]} onChange={(e) => set({ feedWeights: { ...s.feedWeights, [w]: Number(e.target.value) } })} />
-              <span aria-hidden="true" className="text-right tabular-nums">{s.feedWeights[w]}</span>
+              <span aria-hidden="true" className="text-end tabular-nums">{s.feedWeights[w]}</span>
             </label>
           ))}
         </div>

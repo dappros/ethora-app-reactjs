@@ -1,3 +1,4 @@
+import { dayFormat } from '../../utils/dateLocale';
 import { Dialog, DialogPanel, Field, Select } from '@headlessui/react';
 import { DateTime } from 'luxon';
 import { useEffect, useState } from 'react';
@@ -98,7 +99,7 @@ export function DocumentShares() {
     if (exp === -1) {
       return t('userSettingsDocumentShares.noExpirationValue');
     } else {
-      return DateTime.fromMillis(exp).toFormat('dd LLL yyyy t');
+      return DateTime.fromMillis(exp).toFormat(dayFormat(' t'));
     }
   };
 
@@ -152,7 +153,7 @@ export function DocumentShares() {
             <DialogPanel className="p-8 bg-white grid grid-rows-[1fr,_48px]  rounded-2xl h-[calc(100vh-32px)] relative w-full max-w-[640px] m-4">
               <div className="grid overflow-auto grid-rows-[96px,_1fr]">
                 <div>
-                  <h2 className="font-varela text-[24px] text-center pl-2">
+                  <h2 className="font-varela text-[24px] text-center ps-2">
                     {t('userSettingsDocumentShares.modalTitle')}
                   </h2>
                 </div>
@@ -167,7 +168,7 @@ export function DocumentShares() {
                     </span>
                   </div>
 
-                  <h3 className="font-semibold text-[16px] text-left mb-4">
+                  <h3 className="font-semibold text-[16px] text-start mb-4">
                     {t('userSettingsDocumentShares.expirationLabel')}
                   </h3>
                   <div className="text-[12px] text-gray-500 mb-4">
@@ -198,7 +199,7 @@ export function DocumentShares() {
                     </Select>
                   </Field>
 
-                  <h3 className="font-semibold text-[16px] text-left mb-4">
+                  <h3 className="font-semibold text-[16px] text-start mb-4">
                     {t('userSettingsDocumentShares.documentLabel')}
                   </h3>
                   <Field className="bg-gray-100 w-full py-[12px] px-[16px] rounded-xl mb-8">
@@ -226,7 +227,7 @@ export function DocumentShares() {
                     </Select>
                   </Field>
 
-                  <div className="font-semibold text-[16px] text-left mb-4">
+                  <div className="font-semibold text-[16px] text-start mb-4">
                     {t('userSettingsDocumentShares.memoLabel')}
                   </div>
                   <div className="text-[12px] text-gray-500 mb-4">
@@ -257,7 +258,7 @@ export function DocumentShares() {
 
               {loading && <Loading />}
               <button
-                className="absolute top-[24px] right-[24px] md:top-[32px] md:right-[32px]"
+                className="absolute top-[24px] end-[24px] md:top-[32px] md:end-[32px]"
                 onClick={() => setShowNew(false)}
               >
                 <IconClose />
@@ -285,19 +286,19 @@ export function DocumentShares() {
           <table className="w-full border-collapse">
             <thead>
               <tr className="bg-gray-50">
-                <th className="rounded-l-lg r-delimiter px-4 py-2 text-gray-500 font-normal font-inter text-xs text-left whitespace-nowrap">
+                <th className="rounded-s-lg r-delimiter px-4 py-2 text-gray-500 font-normal font-inter text-xs text-start whitespace-nowrap">
                   {t('userSettingsDocumentShares.tableDocumentName')}
                 </th>
-                <th className="px-4 py-2 r-delimiter text-gray-500 font-normal font-inter text-xs text-left whitespace-nowrap">
+                <th className="px-4 py-2 r-delimiter text-gray-500 font-normal font-inter text-xs text-start whitespace-nowrap">
                   {t('userSettingsDocumentShares.tableMemo')}
                 </th>
-                <th className="px-4 py-2 r-delimiter text-gray-500 font-normal font-inter text-xs text-left whitespace-nowrap">
+                <th className="px-4 py-2 r-delimiter text-gray-500 font-normal font-inter text-xs text-start whitespace-nowrap">
                   {t('userSettingsDocumentShares.tableCreationDate')}
                 </th>
-                <th className="px-4 py-2 r-delimiter text-gray-500 font-normal font-inter text-xs text-left whitespace-nowrap">
+                <th className="px-4 py-2 r-delimiter text-gray-500 font-normal font-inter text-xs text-start whitespace-nowrap">
                   {t('userSettingsDocumentShares.tableExpiredDate')}
                 </th>
-                <th className="rounded-r-lg  px-4 py-2 text-gray-500 font-normal font-inter text-xs text-center whitespace-nowrap">
+                <th className="rounded-e-lg  px-4 py-2 text-gray-500 font-normal font-inter text-xs text-center whitespace-nowrap">
                   {t('userSettingsDocumentShares.tableAction')}
                 </th>
               </tr>
@@ -306,7 +307,7 @@ export function DocumentShares() {
               {items.map((el) => {
                 return (
                   <tr key={el._id} className="hover:!bg-gray-100">
-                    <td className="px-4 r-delimiter py-[12px] font-sans font-normal text-sm rounded-l-xl whitespace-nowrap">
+                    <td className="px-4 r-delimiter py-[12px] font-sans font-normal text-sm rounded-s-xl whitespace-nowrap">
                       {/* {el.targetRecordId} */}
                       {getDocumentId(el.targetRecordId)}
                     </td>
@@ -314,12 +315,12 @@ export function DocumentShares() {
                       {el.memo ? el.memo : '-'}
                     </td>
                     <td className="px-4 r-delimiter py-[12px] font-sans font-normal text-sm whitespace-nowrap">
-                      {DateTime.fromISO(el.createdAt).toFormat('dd LLL yyyy t')}
+                      {DateTime.fromISO(el.createdAt).toFormat(dayFormat(' t'))}
                     </td>
                     <td className="px-4 r-delimiter py-[12px] font-sans font-normal text-sm whitespace-nowrap">
                       {renderExpiration(Number(el.expiration))}
                     </td>
-                    <td className="px-4 py-[12px] text-center font-sans font-normal text-sm whitespace-nowrap rounded-r-xl">
+                    <td className="px-4 py-[12px] text-center font-sans font-normal text-sm whitespace-nowrap rounded-e-xl">
                       <div className="inline-flex justify-between">
                         <button
                           className="w-[32px] h-[32px] flex items-center justify center"
@@ -407,7 +408,7 @@ export function DocumentShares() {
               onClick={() => setShowNew(true)}
               className="flex items-center hover:bg-brand-darker justify-center md:w-[184px] p-2 h-[40px] w-[40px] bg-brand-500 rounded-xl text-white text-sm font-varela"
             >
-              <IconAdd color="white" className="md:mr-2" />
+              <IconAdd color="white" className="md:me-2" />
               <span className="hidden md:block">
                 {t('userSettingsDocumentShares.addNewShare')}
               </span>

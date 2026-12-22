@@ -9,6 +9,7 @@
 // any App. Media (section 14) starts as a signal summary and the AI
 // description with no image: "Show" loads it greyscale and heavily blurred,
 // "Show clearly" shows it in full colour; video stays muted and paused.
+import { dayFormat } from '../../utils/dateLocale';
 import cn from 'classnames';
 import { DateTime } from 'luxon';
 import { ReactNode, useState } from 'react';
@@ -69,7 +70,7 @@ const personName = (p?: { firstName?: string; lastName?: string; email?: string 
 const formatTime = (iso?: string | null) => {
   if (!iso) return '';
   const d = DateTime.fromISO(iso);
-  return d.isValid ? d.toFormat('dd LLL yyyy t') : '';
+  return d.isValid ? d.toFormat(dayFormat(' t')) : '';
 };
 
 // The preview image, else a video file itself (shown muted and paused).
@@ -313,7 +314,7 @@ export function ModerationItemCard({ item, busy, showApp, onAction, onSuspend }:
               type="button"
               disabled={busy}
               onClick={onSuspend}
-              className="ml-auto rounded-xl px-3 py-1.5 text-sm border border-red-400 bg-red-400 text-white hover:bg-red-300 disabled:opacity-50"
+              className="ms-auto rounded-xl px-3 py-1.5 text-sm border border-red-400 bg-red-400 text-white hover:bg-red-300 disabled:opacity-50"
             >
               {t(item.kind === 'room' ? 'trustSafetyModeration.suspendReported' : 'trustSafetyModeration.suspendSender')}
             </button>

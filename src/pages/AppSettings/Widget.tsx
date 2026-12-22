@@ -54,7 +54,7 @@ export function Widget({
           {t('appSettingsWidget.listOfChatsDescription')}
         </p>
         <p className="p-2 flex items-center rounded-[8px] bg-brand-150 mb-8">
-          <div className="mr-2">
+          <div className="me-2">
             <IconInfo stroke={primaryColor} />
           </div>
           <span className="font-sans text-[12px]">
@@ -75,7 +75,7 @@ export function Widget({
           {t('appSettingsWidget.profileWalletDescription')}
         </p>
         <p className="p-2 flex items-center rounded-[8px] bg-brand-150 mb-8">
-          <div className="mr-2">
+          <div className="me-2">
             <IconInfo stroke={primaryColor} />
           </div>
           <span className="font-sans text-[12px]">
@@ -96,7 +96,7 @@ export function Widget({
           {t('appSettingsWidget.adminPanelDescription')}
         </p>
         <p className="p-2 flex items-center rounded-[8px] bg-brand-150 mb-8">
-          <div className="mr-2">
+          <div className="me-2">
             <IconInfo stroke={primaryColor} />
           </div>
           <span className="font-sans text-[12px]">
@@ -117,7 +117,7 @@ export function Widget({
       </p>
       <Field className="flex items-center cursor-pointer mb-2">
         <Checkbox
-          className="group mr-2 size-4 rounded-[4px] border border-brand-500 data-[checked]:bg-brand-500 flex justify-center items-center"
+          className="group me-2 size-4 rounded-[4px] border border-brand-500 data-[checked]:bg-brand-500 flex justify-center items-center"
           checked={availableMenuItems.profile}
           onChange={(isOn) => onChange(isOn, 'profile')}
         >
@@ -132,7 +132,7 @@ export function Widget({
       </p>
       <Field className="flex items-center cursor-pointer mb-2">
         <Checkbox
-          className="group mr-2 size-4 rounded-[4px] border border-brand-500 data-[checked]:bg-brand-500 flex justify-center items-center"
+          className="group me-2 size-4 rounded-[4px] border border-brand-500 data-[checked]:bg-brand-500 flex justify-center items-center"
           checked={availableMenuItems.chats}
           onChange={(isOn) => onChange(isOn, 'chats')}
         >
@@ -148,7 +148,7 @@ export function Widget({
 
       <Field className="flex items-center cursor-pointer mb-2">
         <Checkbox
-          className="group mr-2 size-4 rounded-[4px] border border-brand-500 data-[checked]:bg-brand-500 flex justify-center items-center"
+          className="group me-2 size-4 rounded-[4px] border border-brand-500 data-[checked]:bg-brand-500 flex justify-center items-center"
           checked={availableMenuItems.settings}
           onChange={(isOn) => onChange(isOn, 'settings')}
         >

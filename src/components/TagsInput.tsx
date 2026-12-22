@@ -5,6 +5,7 @@
 // are trimmed, lower-cased and de-duplicated; the same rules the tag
 // endpoints apply.
 import { useMemo, useState } from 'react';
+import { useTranslation } from '../i18n/useTranslation';
 
 export function normalizeTag(raw: string): string {
   return raw.trim().replace(/\s+/g, ' ').toLowerCase().slice(0, 64);
@@ -19,6 +20,7 @@ interface Props {
 }
 
 export function TagsInput({ value, onChange, suggestions = [], placeholder, autoFocus }: Props) {
+  const { t } = useTranslation();
   const [draft, setDraft] = useState('');
   const matches = useMemo(() => {
     const q = normalizeTag(draft);
@@ -43,7 +45,7 @@ export function TagsInput({ value, onChange, suggestions = [], placeholder, auto
         {value.map((tag) => (
           <span key={tag} className="inline-flex items-center gap-1 px-3 py-1 bg-brand-150 text-brand-500 rounded-2xl text-xs">
             {tag}
-            <button type="button" onClick={() => remove(tag)} aria-label={`remove ${tag}`} className="leading-none hover:text-red-500">
+            <button type="button" onClick={() => remove(tag)} aria-label={t('uiLabels.removeTag').replace('{tag}', tag)} className="leading-none hover:text-red-500">
               ×
             </button>
           </span>
@@ -73,7 +75,7 @@ export function TagsInput({ value, onChange, suggestions = [], placeholder, auto
               type="button"
               onMouseDown={(e) => e.preventDefault()}
               onClick={() => add(m)}
-              className="block w-full text-left px-3 py-1.5 text-sm hover:bg-gray-100"
+              className="block w-full text-start px-3 py-1.5 text-sm hover:bg-gray-100"
             >
               {m}
             </button>

@@ -59,10 +59,10 @@ export function Sorting<T extends string>({
 
   return (
     <div className={`flex ${className}`}>
-      <span className="text-gray-500 text-[14px] mr-2">{t('sorting.sortBy')}</span>
+      <span className="text-gray-500 text-[14px] me-2">{t('sorting.sortBy')}</span>
       <Popover className="relative">
         <PopoverButton className="flex items-center">
-          <div className="mr-2 text-brand-500 font-semibold">
+          <div className="me-2 text-brand-500 font-semibold">
             {printOrder()} - {printOrderBy()}
           </div>
 
@@ -87,13 +87,13 @@ export function Sorting<T extends string>({
                         <Radio value={el.key} className="">
                           {(props) => {
                             return (
-                              <div className="absolute left-0">
+                              <div className="absolute start-0">
                                 {props.checked && <IconMarked />}
                               </div>
                             );
                           }}
                         </Radio>
-                        <div className="ml-8">{el.title}</div>
+                        <div className="ms-8">{el.title}</div>
                       </div>
 
                       <IconAdd />
@@ -117,13 +117,13 @@ export function Sorting<T extends string>({
                         <Radio value={el.key} className="">
                           {(props) => {
                             return (
-                              <div className="absolute left-0">
+                              <div className="absolute start-0">
                                 {props.checked && <IconMarked />}
                               </div>
                             );
                           }}
                         </Radio>
-                        <div className="ml-8 font-sans text-[14px]">
+                        <div className="ms-8 font-sans text-[14px]">
                           {el.title}
                         </div>
                       </div>

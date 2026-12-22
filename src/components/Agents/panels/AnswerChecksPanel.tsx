@@ -6,9 +6,10 @@ import { useTranslation } from '../../../i18n/useTranslation';
 import { ModelAgent } from '../../../models';
 import { apiError } from '../../../utils/apiError';
 import { SimpleMarkdown } from '../../SimpleMarkdown';
+import { dateLocale } from '../../../utils/dateLocale';
 
 const fmtDateTime = (iso: string | null) =>
-  iso ? new Date(iso).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
+  iso ? new Date(iso).toLocaleString(dateLocale(), { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
 
 const VERDICT_STYLE: Record<AnswerCheckVerdict, string> = {
   pass: 'bg-green-50 text-green-700',
@@ -152,13 +153,13 @@ export const AnswerChecksPanel: React.FC<{ agent: ModelAgent; isDisabled?: boole
           <ul className="divide-y border rounded">
             {last.results.map((r) => (
               <li key={r.id} className="p-2 text-sm">
-                <button type="button" className="w-full text-left flex items-start gap-2" onClick={() => setOpen(open === r.id ? null : r.id)}>
+                <button type="button" className="w-full text-start flex items-start gap-2" onClick={() => setOpen(open === r.id ? null : r.id)}>
                   <span className={classNames('shrink-0 rounded px-1.5 py-0.5 text-[11px]', VERDICT_STYLE[r.verdict])}>{t(`agentQuality.verdict.${r.verdict}`)}</span>
                   <span className="flex-1 break-words">{r.question}</span>
                 </button>
-                {r.reason && <div className="ml-14 text-xs text-gray-500">{r.reason}</div>}
+                {r.reason && <div className="ms-14 text-xs text-gray-500">{r.reason}</div>}
                 {open === r.id && (
-                  <div className="ml-14 mt-2 space-y-2 text-xs">
+                  <div className="ms-14 mt-2 space-y-2 text-xs">
                     <div>
                       <div className="font-semibold text-gray-600">{t('agentQuality.expected')}</div>
                       <div className="whitespace-pre-wrap text-gray-700">{r.expect}</div>

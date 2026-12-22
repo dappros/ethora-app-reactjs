@@ -213,7 +213,7 @@ export const DeleteSetting = ({ app, onChanged }: Props) => {
                 <span className="font-semibold">"{app.displayName}"</span>{' '}
                 {t('appSettingsDelete.hardDeleteModalIntroSuffix')}
               </div>
-              <div className="mt-3 text-left max-w-md mx-auto bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900/60 rounded-lg px-4 py-3">
+              <div className="mt-3 text-start max-w-md mx-auto bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900/60 rounded-lg px-4 py-3">
                 {t('appSettingsDelete.purgeListIntro')}
                 <ul className="mt-1 list-disc list-inside space-y-0.5">
                   <li><span className="font-bold">{numberFormatter.format(stats.totalRegistered || 0)}</span> {t('appSettingsDelete.usersSuffix')}</li>

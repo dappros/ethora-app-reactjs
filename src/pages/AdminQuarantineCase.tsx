@@ -7,6 +7,7 @@
 // the case. Media (section 14) starts as a signal summary and the AI
 // description with no image; Show (after a warning) fetches it greyscale and
 // blurred, Show clearly is a second step.
+import { dayFormat } from '../utils/dateLocale';
 import { DateTime } from 'luxon';
 import { ReactNode, useCallback, useEffect, useState } from 'react';
 import { Link, Navigate, useLocation, useParams } from 'react-router-dom';
@@ -262,9 +263,9 @@ function QuarantineCaseView({ caseId }: { caseId: string }) {
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="text-left text-[12px] text-gray-500">
-                      <th className="py-1 pr-3 font-normal whitespace-nowrap">{t('evidence.transcript.time')}</th>
-                      <th className="py-1 pr-3 font-normal">{t('evidence.transcript.sender')}</th>
+                    <tr className="text-start text-[12px] text-gray-500">
+                      <th className="py-1 pe-3 font-normal whitespace-nowrap">{t('evidence.transcript.time')}</th>
+                      <th className="py-1 pe-3 font-normal">{t('evidence.transcript.sender')}</th>
                       <th className="py-1 font-normal">{t('evidence.transcript.text')}</th>
                     </tr>
                   </thead>
@@ -273,10 +274,10 @@ function QuarantineCaseView({ caseId }: { caseId: string }) {
                       const time = formatEvidenceSecond(m.sentAt);
                       return (
                         <tr key={m.evidenceId || m.stanzaId} className="align-top">
-                          <td className="py-2 pr-3 whitespace-nowrap text-xs text-gray-600 tabular-nums" title={time.utc}>
+                          <td className="py-2 pe-3 whitespace-nowrap text-xs text-gray-600 tabular-nums" title={time.utc}>
                             {time.local}
                           </td>
-                          <td className="py-2 pr-3 text-xs text-gray-800 break-all max-w-[180px]">{personName(m.sender)}</td>
+                          <td className="py-2 pe-3 text-xs text-gray-800 break-all max-w-[180px]">{personName(m.sender)}</td>
                           <td className="py-2">
                             {m.text ? (
                               <span className="whitespace-pre-wrap break-words">{m.text}</span>
@@ -472,7 +473,7 @@ function QuarantineCaseView({ caseId }: { caseId: string }) {
                     <li key={`${r.at || ''}-${i}`} className="text-sm min-w-0">
                       <div className="flex flex-wrap items-baseline gap-x-2">
                         <span className="font-semibold">{label('evidence.target', String(r.target || ''))}</span>
-                        {at?.isValid && <span className="text-xs text-gray-500">{at.toFormat('dd LLL yyyy t')}</span>}
+                        {at?.isValid && <span className="text-xs text-gray-500">{at.toFormat(dayFormat(' t'))}</span>}
                         {by && <span className="text-xs text-gray-500">{t('evidence.reports.by').replace('{name}', by)}</span>}
                       </div>
                       {r.reference && (

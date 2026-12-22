@@ -98,15 +98,15 @@ export function InsightsPanel({ appId, url }: { appId: string; url: string | nul
             <div className="overflow-x-auto">
               <table className="w-full min-w-[560px] text-sm">
                 <thead>
-                  <tr className="border-b border-gray-200 text-left text-gray-500">
-                    {x.head.map((h, i) => <th key={h} scope="col" className={`py-2 pr-4 font-semibold ${typeof x.rows[0].cells[i] === 'number' ? 'text-right' : ''}`}>{h}</th>)}
+                  <tr className="border-b border-gray-200 text-start text-gray-500">
+                    {x.head.map((h, i) => <th key={h} scope="col" className={`py-2 pe-4 font-semibold ${typeof x.rows[0].cells[i] === 'number' ? 'text-end' : ''}`}>{h}</th>)}
                   </tr>
                 </thead>
                 <tbody>
                   {x.rows.map((r) => (
                     <tr key={String(r.cells[0])} className="border-b border-gray-100">
                       {r.cells.map((c, i) => (
-                        <td key={x.head[i]} className={`py-2 pr-4 ${typeof c === 'number' ? 'text-right tabular-nums' : ''}`}>
+                        <td key={x.head[i]} className={`py-2 pe-4 ${typeof c === 'number' ? 'text-end tabular-nums' : ''}`}>
                           {i === 0 && r.link ? <a className="text-brand-500 hover:underline" href={r.link} target="_blank" rel="noreferrer">{c}</a> : c}
                         </td>
                       ))}

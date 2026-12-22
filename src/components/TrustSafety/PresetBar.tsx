@@ -30,7 +30,7 @@ export function PresetBar({ current, disabled, onApply }: Props) {
               onClick={() => onApply(name)}
               aria-pressed={active}
               className={cn(
-                'text-left rounded-xl border p-3 bg-white min-w-0 transition-colors disabled:opacity-60 disabled:cursor-not-allowed',
+                'text-start rounded-xl border p-3 bg-white min-w-0 transition-colors disabled:opacity-60 disabled:cursor-not-allowed',
                 active ? 'border-brand-500 ring-1 ring-brand-500' : 'border-gray-200 hover:border-brand-500'
               )}
             >

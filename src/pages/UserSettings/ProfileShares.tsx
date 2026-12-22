@@ -1,3 +1,4 @@
+import { dayFormat } from '../../utils/dateLocale';
 import { Dialog, DialogPanel, Field, Select } from '@headlessui/react';
 import { useEffect, useState } from 'react';
 import type { ChangeEvent } from 'react';
@@ -94,7 +95,7 @@ export function ProfileShares() {
             }}
           >
             <DialogPanel className="p-8 bg-white rounded-2xl relative w-full max-w-[640px] m-4 flex flex-col items-center">
-              <h2 className="font-varela text-[24px] mb-8 text-center pl-2">
+              <h2 className="font-varela text-[24px] mb-8 text-center ps-2">
                 {t('userSettingsProfileShares.modalTitle')}
               </h2>
               <div className="max-w-[512px] w-full">
@@ -108,7 +109,7 @@ export function ProfileShares() {
                   </span>
                 </div>
 
-                <h3 className="font-semibold text-[16px] text-left mb-4">
+                <h3 className="font-semibold text-[16px] text-start mb-4">
                   {t('userSettingsProfileShares.expirationLabel')}
                 </h3>
                 <div className="text-[12px] text-gray-500 mb-4">
@@ -138,7 +139,7 @@ export function ProfileShares() {
                     </option>
                   </Select>
                 </Field>
-                <div className="font-semibold text-[16px] text-left mb-4">
+                <div className="font-semibold text-[16px] text-start mb-4">
                   {t('userSettingsProfileShares.memoLabel')}
                 </div>
                 <div className="text-[12px] text-gray-500 mb-4">
@@ -168,7 +169,7 @@ export function ProfileShares() {
 
               {loading && <Loading />}
               <button
-                className="absolute top-[24px] right-[24px] md:top-[32px] md:right-[32px]"
+                className="absolute top-[24px] end-[24px] md:top-[32px] md:end-[32px]"
                 onClick={() => setShowNew(false)}
               >
                 <IconClose />
@@ -184,7 +185,7 @@ export function ProfileShares() {
     if (exp === -1) {
       return t('userSettingsProfileShares.noExpirationValue');
     } else {
-      return DateTime.fromMillis(exp).toFormat('dd LLL yyyy t');
+      return DateTime.fromMillis(exp).toFormat(dayFormat(' t'));
     }
   };
 
@@ -211,16 +212,16 @@ export function ProfileShares() {
           <table className="w-full border-collapse">
             <thead>
               <tr className="bg-gray-50">
-                <th className="rounded-l-lg r-delimiter px-4 py-2 text-gray-500 font-normal font-inter text-xs text-left whitespace-nowrap">
+                <th className="rounded-s-lg r-delimiter px-4 py-2 text-gray-500 font-normal font-inter text-xs text-start whitespace-nowrap">
                   {t('userSettingsProfileShares.tableMemo')}
                 </th>
-                <th className="px-4 py-2 r-delimiter text-gray-500 font-normal font-inter text-xs text-left whitespace-nowrap">
+                <th className="px-4 py-2 r-delimiter text-gray-500 font-normal font-inter text-xs text-start whitespace-nowrap">
                   {t('userSettingsProfileShares.tableCreationDate')}
                 </th>
-                <th className="px-4 py-2 r-delimiter text-gray-500 font-normal font-inter text-xs text-left whitespace-nowrap">
+                <th className="px-4 py-2 r-delimiter text-gray-500 font-normal font-inter text-xs text-start whitespace-nowrap">
                   {t('userSettingsProfileShares.tableExpiredDate')}
                 </th>
-                <th className="rounded-r-lg text-center px-4 py-2 text-gray-500 font-normal font-inter text-xs whitespace-nowrap">
+                <th className="rounded-e-lg text-center px-4 py-2 text-gray-500 font-normal font-inter text-xs whitespace-nowrap">
                   {t('userSettingsProfileShares.tableAction')}
                 </th>
               </tr>
@@ -229,16 +230,16 @@ export function ProfileShares() {
               {items.map((el) => {
                 return (
                   <tr key={el._id} className="hover:!bg-gray-100">
-                    <td className="px-4 r-delimiter py-[12px] font-sans font-normal text-sm rounded-l-xl whitespace-nowrap">
+                    <td className="px-4 r-delimiter py-[12px] font-sans font-normal text-sm rounded-s-xl whitespace-nowrap">
                       {el.memo ? el.memo : '-'}
                     </td>
                     <td className="px-4 r-delimiter py-[12px] font-sans font-normal text-sm whitespace-nowrap">
-                      {DateTime.fromISO(el.createdAt).toFormat('dd LLL yyyy t')}
+                      {DateTime.fromISO(el.createdAt).toFormat(dayFormat(' t'))}
                     </td>
                     <td className="px-4 r-delimiter py-[12px] font-sans font-normal text-sm whitespace-nowrap">
                       {renderExpiration(Number(el.expiration))}
                     </td>
-                    <td className="px-4 py-[12px] font-sans font-normal text-sm rounded-r-xl text-center whitespace-nowrap">
+                    <td className="px-4 py-[12px] font-sans font-normal text-sm rounded-e-xl text-center whitespace-nowrap">
                       <div className="inline-flex justify-between">
                         <button
                           className="w-[32px] h-[32px] flex items-center justify center"
@@ -326,7 +327,7 @@ export function ProfileShares() {
               onClick={() => setShowNew(true)}
               className="flex items-center hover:bg-brand-darker justify-center md:w-[184px] p-2 h-[40px] w-[40px] bg-brand-500 rounded-xl text-white text-sm font-varela"
             >
-              <IconAdd color="white" className="md:mr-2" />
+              <IconAdd color="white" className="md:me-2" />
               <span className="hidden md:block">
                 {t('userSettingsProfileShares.addNewShare')}
               </span>

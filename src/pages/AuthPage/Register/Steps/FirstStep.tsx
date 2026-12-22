@@ -231,7 +231,7 @@ const FirstStep: React.FC<FirstStepProps> = ({ isSmallDevice = false }) => {
       )}
       {config?.signonOptions.length > 1 && (
         <Box className="flex items-center w-full my-2">
-          <span className="flex-grow border-t border-2 border-gray-300 mx-4 border-r-2" />
+          <span className="flex-grow border-t border-2 border-gray-300 mx-4 border-e-2" />
           <Typography
             variant="h6"
             className="mx-4 text-black"
@@ -239,7 +239,7 @@ const FirstStep: React.FC<FirstStepProps> = ({ isSmallDevice = false }) => {
           >
             {t('authRegisterFirstStep.or')}
           </Typography>
-          <span className="flex-grow border-t border-2 border-gray-300 mx-4 border-r-2" />
+          <span className="flex-grow border-t border-2 border-gray-300 mx-4 border-e-2" />
         </Box>
       )}
       <SkeletonLoader loading={false}>

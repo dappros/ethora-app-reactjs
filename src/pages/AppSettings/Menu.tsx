@@ -26,7 +26,7 @@ export function Menu({ availableMenuItems, setAvailableMenuItems }: Props) {
       </p>
       <Field className="flex items-center cursor-pointer mb-2">
         <Checkbox
-          className="group mr-2 size-4 rounded-[4px] border border-brand-500 data-[checked]:bg-brand-500 flex justify-center items-center"
+          className="group me-2 size-4 rounded-[4px] border border-brand-500 data-[checked]:bg-brand-500 flex justify-center items-center"
           checked={availableMenuItems.profile}
           onChange={(isOn) => onChange(isOn, 'profile')}
         >
@@ -41,7 +41,7 @@ export function Menu({ availableMenuItems, setAvailableMenuItems }: Props) {
       </p>
       <Field className="flex items-center cursor-pointer mb-2">
         <Checkbox
-          className="group mr-2 size-4 rounded-[4px] border border-brand-500 data-[checked]:bg-brand-500 flex justify-center items-center"
+          className="group me-2 size-4 rounded-[4px] border border-brand-500 data-[checked]:bg-brand-500 flex justify-center items-center"
           checked={availableMenuItems.chats}
           onChange={(isOn) => onChange(isOn, 'chats')}
         >
@@ -57,7 +57,7 @@ export function Menu({ availableMenuItems, setAvailableMenuItems }: Props) {
 
       <Field className="flex items-center cursor-pointer mb-2">
         <Checkbox
-          className="group mr-2 size-4 rounded-[4px] border border-brand-500 data-[checked]:bg-brand-500 flex justify-center items-center"
+          className="group me-2 size-4 rounded-[4px] border border-brand-500 data-[checked]:bg-brand-500 flex justify-center items-center"
           checked={availableMenuItems.settings}
           onChange={(isOn) => onChange(isOn, 'settings')}
         >

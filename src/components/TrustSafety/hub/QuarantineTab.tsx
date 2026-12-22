@@ -352,7 +352,7 @@ export function QuarantineTab() {
               type="button"
               aria-label={t('evidence.clearUser')}
               title={t('evidence.clearUser')}
-              className="ml-1 font-semibold"
+              className="ms-1 font-semibold"
               onClick={() => update({ userId: '' })}
             >
               x
@@ -449,7 +449,7 @@ export function QuarantineTab() {
                 <ReportedChip targets={targets} />
                 <Link
                   to={quarantineCasePath(c.caseId, listSearch)}
-                  className="ml-auto rounded-xl border border-gray-300 px-3 py-1 text-sm hover:bg-gray-50"
+                  className="ms-auto rounded-xl border border-gray-300 px-3 py-1 text-sm hover:bg-gray-50"
                 >
                   {t('evidence.openCase')}
                 </Link>
@@ -460,7 +460,7 @@ export function QuarantineTab() {
                   {c.user?._id ? (
                     <button
                       type="button"
-                      className="text-gray-800 break-words text-left hover:underline"
+                      className="text-gray-800 break-words text-start hover:underline"
                       title={t('evidence.filterByUser')}
                       onClick={() => {
                         setNames((n) => ({ ...n, user }));
@@ -479,7 +479,7 @@ export function QuarantineTab() {
                   {c.appId ? (
                     <button
                       type="button"
-                      className="text-gray-800 break-all text-left hover:underline"
+                      className="text-gray-800 break-all text-start hover:underline"
                       title={t('evidence.filterByApp')}
                       onClick={() => {
                         setNames((n) => ({ ...n, app: c.appName || undefined }));
@@ -552,10 +552,10 @@ export function QuarantineTab() {
           aria-label={t('tsHub.bulk.barLabel')}
           className="sticky bottom-0 z-10 mt-4 -mx-1 rounded-2xl border border-gray-200 bg-white p-3 shadow-lg flex flex-wrap items-center gap-2"
         >
-          <span className="text-sm font-semibold mr-1">
+          <span className="text-sm font-semibold me-1">
             {count === 1 ? t('tsHub.bulk.selectedOne') : t('tsHub.bulk.selected').replace('{count}', String(count))}
           </span>
-          <button type="button" className="text-xs text-brand-500 underline mr-2" disabled={busy} onClick={() => setSelected(new Set())}>
+          <button type="button" className="text-xs text-brand-500 underline me-2" disabled={busy} onClick={() => setSelected(new Set())}>
             {t('tsHub.bulk.clear')}
           </button>
           <button type="button" disabled={busy} className={BUTTON_PLAIN} title={t('evidence.action.extendTitle')} onClick={() => void runBulk('extend', 30)}>
@@ -579,7 +579,7 @@ export function QuarantineTab() {
           <button type="button" disabled={busy} className={BUTTON_PLAIN} onClick={() => setBulkDialog('release')}>
             {t('evidence.action.releaseHold')}
           </button>
-          <button type="button" disabled={busy} className={cn(BUTTON_DANGER, 'sm:ml-auto')} onClick={() => setBulkDialog('purge')}>
+          <button type="button" disabled={busy} className={cn(BUTTON_DANGER, 'sm:ms-auto')} onClick={() => setBulkDialog('purge')}>
             {t('tsHub.bulk.purge.button')}
           </button>
         </div>

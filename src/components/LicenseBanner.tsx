@@ -39,7 +39,7 @@ export function LicenseBanner() {
     >
       <span className="font-semibold">{headline}</span>
       <span className="text-xs md:text-sm opacity-80">{reasonText}</span>
-      <NavLink to="/app/admin/license" className="underline md:ml-auto whitespace-nowrap">
+      <NavLink to="/app/admin/license" className="underline md:ms-auto whitespace-nowrap">
         {t('licenseBanner.manage')}
       </NavLink>
     </div>

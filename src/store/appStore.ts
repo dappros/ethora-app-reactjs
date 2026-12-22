@@ -8,6 +8,7 @@ import {
   ModelOwnerSession,
   ModelState,
 } from '../models';
+import { applyUiLocale } from '../utils/dateLocale';
 import type { UiLocale } from '../constants/languageOptionsConstants';
 import {
   getCachedAvailableLanguages,
@@ -27,6 +28,9 @@ import {
 // Suffixed `-538` to match the existing `token-538` convention used
 // elsewhere in this app, so all of our keys are easily greppable.
 const CHAT_APP_ID_LS_KEY = 'chatAppId-538';
+
+const initialUiLanguage = getPreferredUiLanguage();
+applyUiLocale(initialUiLanguage);
 
 function readPersistedChatAppId(): string | null {
   try {
@@ -129,7 +133,7 @@ export const createAppSlice: ImmerStateCreator<AppSliceInterface> = (
   chatAppId: readPersistedChatAppId(),
   ownerSession: null,
   ownedApps: [],
-  uiLanguage: getPreferredUiLanguage(),
+  uiLanguage: initialUiLanguage,
   uiTheme: getPreferredUiTheme(),
   availableLanguages: [...getCachedAvailableLanguages()],
   // No localStorage seed on purpose: nothing renders in the chat language
@@ -145,6 +149,8 @@ export const createAppSlice: ImmerStateCreator<AppSliceInterface> = (
   billingEnabled: false,
   doSetUiLanguage: (language) => {
     setPreferredUiLanguage(language);
+    // Before the store update: the re-render formats dates in the new locale.
+    applyUiLocale(language);
     set((s) => {
       s.uiLanguage = language;
     });

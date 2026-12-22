@@ -87,7 +87,7 @@ export function ImportAppModal({
       <DialogPanel className="p-4 sm:py-8 sm:px-[24px] bg-white rounded-3xl w-full max-w-[720px] m-8 relative max-h-[90vh] overflow-y-auto">
         {!busy && (
           <button
-            className="absolute top-[15px] right-[15px]"
+            className="absolute top-[15px] end-[15px]"
             onClick={onClose}
             aria-label={t('importAppModal.close')}
           >

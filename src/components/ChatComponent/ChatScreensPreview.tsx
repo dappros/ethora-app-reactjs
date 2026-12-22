@@ -225,7 +225,7 @@ export function ChatScreensPreview({
         height,
         background: `linear-gradient(135deg, ${tint(primary, 0.55, '#9ec5fe')}, #c7b7ff 55%, #ffd1a8)`,
       }}
-      aria-label="Photo"
+      aria-label={t('chatComponentPanel.preview.photo')}
     />
   );
 
@@ -233,7 +233,7 @@ export function ChatScreensPreview({
     <div style={{ fontSize: size * 0.85, color: muted, paddingLeft: 56 }}>
       {aiTyping
         ? str('customTypingIndicator.text', 'Thinking...')
-        : 'Alex is typing...'}
+        : t('chatComponentPanel.preview.typing')}
     </div>
   );
 
@@ -242,19 +242,19 @@ export function ChatScreensPreview({
       className="flex-1 min-h-0 flex flex-col justify-end gap-3"
       style={{ padding: mobile ? '12px 16px' : '16px 24px' }}
     >
-      <DateDivider label="Yesterday" pill={mobile} />
+      <DateDivider label={t('chatComponentPanel.preview.yesterday')} pill={mobile} />
       <div className="flex items-end gap-3">
         <Avatar initials="AL" size={mobile ? 40 : 44} />
         <Bubble name="Alex Lee" time="17:41" mobile={mobile}>
-          Is the demo still at 3?
+          {t('chatComponentPanel.preview.msg1')}
         </Bubble>
       </div>
       <div className="flex justify-end">
         <Bubble own time="17:47" mobile={mobile}>
-          Yes, I'll share the link
+          {t('chatComponentPanel.preview.msg2')}
         </Bubble>
       </div>
-      <DateDivider label="Today" pill={mobile} />
+      <DateDivider label={t('chatComponentPanel.preview.today')} pill={mobile} />
       {showMedia && (
         <div className="flex items-end gap-3">
           <Avatar initials="MK" size={mobile ? 40 : 44} />
@@ -272,7 +272,7 @@ export function ChatScreensPreview({
       <div className="flex items-end gap-3">
         <Avatar initials="AL" size={mobile ? 40 : 44} />
         <Bubble name="Alex Lee" time="10:45" mobile={mobile}>
-          Great, see you there!
+          {t('chatComponentPanel.preview.msg3')}
         </Bubble>
       </div>
       {typing}
@@ -321,7 +321,7 @@ export function ChatScreensPreview({
           opacity: blocked ? 0.6 : 1,
         }}
       >
-        {blocked ? 'Waiting for the reply...' : 'Type message'}
+        {blocked ? t('chatComponentPanel.preview.waiting') : t('chatComponentPanel.preview.input')}
       </div>
       {on('secondarySendButton.enabled') && (
         <span
@@ -333,7 +333,7 @@ export function ChatScreensPreview({
             padding: '8px 12px',
           }}
         >
-          Quick action
+          {t('chatComponentPanel.preview.quickAction')}
         </span>
       )}
       <span
@@ -373,12 +373,12 @@ export function ChatScreensPreview({
             className="font-semibold truncate"
             style={{ fontSize: size * 1.2, color: text }}
           >
-            Team chat
+            {t('chatComponentPanel.preview.room')}
           </div>
           {showCount && (
             <div style={{ fontSize: size * 0.9, color: muted }}>
-              24 users
-              {!mobile && <span style={{ color: online }}> · 3 online</span>}
+              {t('chatComponentPanel.preview.users')}
+              {!mobile && <span style={{ color: online }}> · {t('chatComponentPanel.preview.online')}</span>}
             </div>
           )}
         </div>
@@ -395,7 +395,7 @@ export function ChatScreensPreview({
   const rooms = [
     {
       i: 'TC',
-      n: 'Team chat',
+      n: t('chatComponentPanel.preview.room'),
       who: 'Alex Lee',
       m: 'Great, see you there!',
       t: '10:45',
@@ -462,13 +462,13 @@ export function ChatScreensPreview({
             fontSize: size,
           }}
         >
-          Chats
+          {t('chatComponentPanel.preview.chats')}
         </div>
         <div
           className="text-center py-2"
           style={{ color: muted, fontSize: size }}
         >
-          Files
+          {t('chatComponentPanel.preview.files')}
         </div>
       </div>
       <div className="flex items-center gap-3 my-4">
@@ -484,7 +484,7 @@ export function ChatScreensPreview({
             }}
           >
             <Icon d={PATH.search} size={20} color={primary} />
-            Search...
+            {t('chatComponentPanel.preview.search')}
           </div>
         )}
         <Icon d={PATH.compass} color={icons} />
@@ -523,7 +523,7 @@ export function ChatScreensPreview({
                   </span>
                 )}
                 <span
-                  className="ml-auto shrink-0"
+                  className="ms-auto shrink-0"
                   style={{ fontSize: size * 0.8, color: muted }}
                 >
                   {r.t}

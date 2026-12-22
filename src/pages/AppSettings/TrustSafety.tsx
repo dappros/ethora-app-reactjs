@@ -37,7 +37,7 @@ export function TrustSafety({ info, loadError, draft, setDraft, disabled }: Prop
     'rounded-xl bg-gray-100 py-[10px] px-[12px] w-[120px] outline-none font-sans text-sm disabled:opacity-60';
 
   return (
-    <div className="overflow-y-auto pb-8 pr-2">
+    <div className="overflow-y-auto pb-8 pe-2">
       <p className="font-sans text-[24px] font-medium mb-2">{t('trustSafetyApp.heading')}</p>
       <p className="font-sans text-sm mb-4 max-w-[720px]">{t('trustSafetyApp.description')}</p>
       {loadError && (

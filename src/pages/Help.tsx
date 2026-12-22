@@ -5,6 +5,7 @@ import { BookACallModal } from '../components/modal/BookACallModal';
 import { SimpleMarkdown } from '../components/SimpleMarkdown';
 import { httpGetReleaseNotes, ReleaseNotesEntry } from '../http';
 import { useTranslation } from '../i18n/useTranslation';
+import { DisplayControls } from '../components/DisplayControls';
 
 // Derive the uptime/status page URL from the current hostname.
 // Convention: the uptime service is hosted on a sibling subdomain to the
@@ -80,7 +81,7 @@ function ResourceCard({
             href={secondaryHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 ml-4 font-sans text-sm text-gray-500 underline hover:text-brand-500"
+            className="inline-flex items-center gap-1 ms-4 font-sans text-sm text-gray-500 underline hover:text-brand-500"
           >
             {secondaryLabel}
             <IconExternalLink width={12} height={12} />
@@ -100,8 +101,11 @@ export default function Help() {
   return (
     <div className="grid grid-rows-[auto,_1fr] gap-4 h-full">
       <div className="md:px-8 hidden md:flex flex-col justify-between items-stretch md:items-center md:flex-row md:min-h-[40px]">
-        <div className="font-varela mb-4 text-[24px] md:mb-0 md:text-[34px] leading-none">
-          {t('help.title')}
+        <div className="flex items-center gap-4">
+          <div className="font-varela mb-4 text-[24px] md:mb-0 md:text-[34px] leading-none">
+            {t('help.title')}
+          </div>
+          <DisplayControls />
         </div>
       </div>
       <div className="rounded-2xl bg-gray-50 p-4 md:p-6 overflow-y-auto">

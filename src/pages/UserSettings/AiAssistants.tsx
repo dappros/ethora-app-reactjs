@@ -19,6 +19,7 @@ import { useTranslation } from '../../i18n/useTranslation';
 import { EmailVerification } from './EmailVerification';
 
 import { env } from '../../config/env';
+import { dateLocale } from '../../utils/dateLocale';
 // Public MCP endpoint, e.g. https://mcp.chat.example.com/mcp. Blank when the
 // deployment does not run the hosted MCP server; the page then hides the
 // connection snippets but still manages API keys.
@@ -57,21 +58,23 @@ const CLIENTS: ClientId[] = [
 function formatDate(value?: string | null) {
   if (!value) return '-';
   const d = new Date(value);
-  return Number.isNaN(d.getTime()) ? '-' : d.toLocaleDateString();
+  return Number.isNaN(d.getTime()) ? '-' : d.toLocaleDateString(dateLocale());
 }
 
-// "3 min", "2 h", "5 d": enough precision for "did my assistant just talk to
+// "3 min", "2 hr", "5 days": enough precision for "did my assistant just talk to
 // this key", which is the only question the column answers.
 function relativeAge(value: string, t: (key: string) => string) {
   const ms = Date.now() - new Date(value).getTime();
   if (!Number.isFinite(ms) || ms < 45_000) return t('userSettingsAi.justNow');
   const min = Math.round(ms / 60_000);
+  const unit = (n: number, name: 'minute' | 'hour' | 'day') =>
+    new Intl.NumberFormat(dateLocale(), { style: 'unit', unit: name, unitDisplay: 'short' }).format(n);
   const text =
     min < 60
-      ? `${min} min`
+      ? unit(min, 'minute')
       : min < 60 * 24
-        ? `${Math.round(min / 60)} h`
-        : `${Math.round(min / (60 * 24))} d`;
+        ? unit(Math.round(min / 60), 'hour')
+        : unit(Math.round(min / (60 * 24)), 'day');
   return t('userSettingsAi.ago').replace('{time}', text);
 }
 
@@ -656,7 +659,7 @@ export function AiAssistants() {
   };
 
   return (
-    <div className="md:ml-4 pb-8">
+    <div className="md:ms-4 pb-8">
       <p className="font-sans text-regular font-semibold mb-2">
         {t('userSettingsAi.heading')}
       </p>
@@ -739,7 +742,7 @@ export function AiAssistants() {
             <button
               type="button"
               onClick={() => setCreated(null)}
-              className="ml-auto py-[10px] px-6 rounded-xl border border-brand-500 text-brand-500 hover:bg-brand-hover"
+              className="ms-auto py-[10px] px-6 rounded-xl border border-brand-500 text-brand-500 hover:bg-brand-hover"
             >
               {t('userSettingsAi.doneButton')}
             </button>
@@ -794,19 +797,19 @@ export function AiAssistants() {
         <div className="overflow-x-auto mb-8">
           <table className="w-full text-[13px] font-sans">
             <thead>
-              <tr className="text-left text-gray-500">
-                <th className="py-2 pr-4 font-normal">{t('userSettingsAi.colName')}</th>
-                <th className="py-2 pr-4 font-normal">{t('userSettingsAi.colStatus')}</th>
-                <th className="py-2 pr-4 font-normal">{t('userSettingsAi.colCreated')}</th>
-                <th className="py-2 pr-4 font-normal">{t('userSettingsAi.colExpires')}</th>
+              <tr className="text-start text-gray-500">
+                <th className="py-2 pe-4 font-normal">{t('userSettingsAi.colName')}</th>
+                <th className="py-2 pe-4 font-normal">{t('userSettingsAi.colStatus')}</th>
+                <th className="py-2 pe-4 font-normal">{t('userSettingsAi.colCreated')}</th>
+                <th className="py-2 pe-4 font-normal">{t('userSettingsAi.colExpires')}</th>
                 <th className="py-2" />
               </tr>
             </thead>
             <tbody>
               {keys.map((k) => (
                 <tr key={k.id} className="border-t border-gray-200">
-                  <td className="py-2 pr-4 break-all">{k.name || '-'}</td>
-                  <td className="py-2 pr-4">
+                  <td className="py-2 pe-4 break-all">{k.name || '-'}</td>
+                  <td className="py-2 pe-4">
                     <UsageStatus
                       lastUsedAt={k.lastUsedAt}
                       lastUsedBy={k.lastUsedBy}
@@ -815,13 +818,13 @@ export function AiAssistants() {
                       t={t}
                     />
                   </td>
-                  <td className="py-2 pr-4 whitespace-nowrap">{formatDate(k.createdAt)}</td>
-                  <td className="py-2 pr-4 whitespace-nowrap">{formatDate(k.expiresAt)}</td>
-                  <td className="py-2 text-right whitespace-nowrap">
+                  <td className="py-2 pe-4 whitespace-nowrap">{formatDate(k.createdAt)}</td>
+                  <td className="py-2 pe-4 whitespace-nowrap">{formatDate(k.expiresAt)}</td>
+                  <td className="py-2 text-end whitespace-nowrap">
                     <button
                       type="button"
                       onClick={() => setRegenKey(k)}
-                      className="text-brand-500 hover:underline mr-4"
+                      className="text-brand-500 hover:underline me-4"
                     >
                       {t('userSettingsAi.regenerateButton')}
                     </button>
@@ -856,26 +859,26 @@ export function AiAssistants() {
             <div className="overflow-x-auto">
               <table className="w-full text-[13px] font-sans">
                 <thead>
-                  <tr className="text-left text-gray-500">
-                    <th className="py-2 pr-4 font-normal">{t('userSettingsAi.colApp')}</th>
-                    <th className="py-2 pr-4 font-normal">{t('userSettingsAi.colStatus')}</th>
-                    <th className="py-2 pr-4 font-normal">{t('userSettingsAi.colScope')}</th>
-                    <th className="py-2 pr-4 font-normal">{t('userSettingsAi.colCreated')}</th>
-                    <th className="py-2 pr-4 font-normal">{t('userSettingsAi.colExpires')}</th>
+                  <tr className="text-start text-gray-500">
+                    <th className="py-2 pe-4 font-normal">{t('userSettingsAi.colApp')}</th>
+                    <th className="py-2 pe-4 font-normal">{t('userSettingsAi.colStatus')}</th>
+                    <th className="py-2 pe-4 font-normal">{t('userSettingsAi.colScope')}</th>
+                    <th className="py-2 pe-4 font-normal">{t('userSettingsAi.colCreated')}</th>
+                    <th className="py-2 pe-4 font-normal">{t('userSettingsAi.colExpires')}</th>
                     <th className="py-2" />
                   </tr>
                 </thead>
                 <tbody>
                   {grants.map((g) => (
                     <tr key={g.id} className="border-t border-gray-200">
-                      <td className="py-2 pr-4 break-all">{g.clientName || '-'}</td>
-                      <td className="py-2 pr-4">
+                      <td className="py-2 pe-4 break-all">{g.clientName || '-'}</td>
+                      <td className="py-2 pe-4">
                         <UsageStatus lastUsedAt={g.lastUsedAt} lastUsedBy={g.lastUsedBy} t={t} />
                       </td>
-                      <td className="py-2 pr-4">{g.scope || '-'}</td>
-                      <td className="py-2 pr-4 whitespace-nowrap">{formatDate(g.createdAt)}</td>
-                      <td className="py-2 pr-4 whitespace-nowrap">{formatDate(g.expiresAt)}</td>
-                      <td className="py-2 text-right">
+                      <td className="py-2 pe-4">{g.scope || '-'}</td>
+                      <td className="py-2 pe-4 whitespace-nowrap">{formatDate(g.createdAt)}</td>
+                      <td className="py-2 pe-4 whitespace-nowrap">{formatDate(g.expiresAt)}</td>
+                      <td className="py-2 text-end">
                         <button
                           type="button"
                           onClick={() => setRevokeGrant(g)}

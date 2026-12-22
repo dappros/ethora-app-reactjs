@@ -108,7 +108,7 @@ export const BillingModalChangePlan = (
     >
       <Box sx={style}>
         <Box sx={styleBgColor} className="bg-brand-500  h-1/2 w-full" />
-        <Box className="flex justify-center items-center gap-5 space-x-4 h-full">
+        <Box className="flex justify-center items-center gap-5 space-x-4 rtl:space-x-reverse h-full">
           {plans.map((plan) => (
             <Box
               key={plan.id}
@@ -142,13 +142,13 @@ export const BillingModalChangePlan = (
                   selectedPlan === plan.id ? 'bg-yellow-800 text-[#1F1F1F]' : 'bg-brand-250'
                 )}
               >
-                <Box className="pl-4">
+                <Box className="ps-4">
                   {plan.description && (
                     <Typography>{plan.description}</Typography>
                   )}
                   {plan.icon && <AddIcon fontSize="small" />}
                 </Box>
-                <ul className=" space-y-1 list-disc pl-4">
+                <ul className=" space-y-1 list-disc ps-4">
                   {plan.features.map((feature, index) => (
                     <li
                       key={index}

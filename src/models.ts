@@ -937,7 +937,7 @@ export interface ModelState {
   // page the admin happened to last visit.
   ownedApps: Array<ModelApp>;
   // App-wide UI language (not just the chat panel). Constrained to
-  // UI_LANGUAGE_OPTIONS (en/fr/es - see constants/languageOptionsConstants.ts).
+  // UI_LANGUAGE_OPTIONS (see constants/languageOptionsConstants.ts).
   // Kept in the store (not read straight from localStorage on every render)
   // so switching it re-renders every subscribed component immediately.
   // Initialized from utils/uiLanguage.ts (last-known choice, else browser

@@ -6,7 +6,7 @@ export function Documents() {
   const [isAssetsOpen, setIsAssetsOpen] = useVisibilitySetting('isAssetsOpen');
 
   return (
-    <div className="md:ml-4 flex flex-col gap-8">
+    <div className="md:ms-4 flex flex-col gap-8">
       <section>
         <DocumentsVisibility value={isAssetsOpen} onChange={setIsAssetsOpen} />
       </section>

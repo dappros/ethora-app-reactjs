@@ -817,7 +817,7 @@ export default function AppSettings() {
       </div> */}
 
       <div className="px-4 pb-4 lg:px-0 row-start-2 border-b-0 lg:row-start-1 flex w-full lg:justify-between items-center lg:border-b border-b-gray-200">
-        <div className="ml-4 hidden lg:block font-varela text-[24px]">
+        <div className="ms-4 hidden lg:block font-varela text-[24px]">
           <span>{t('appSettings.heading')}</span>
           <IconButton
             size="small"
@@ -832,7 +832,7 @@ export default function AppSettings() {
         </div>
         <div className="flex w-full lg:w-auto items-center">
           {isModified && (
-            <span role="status" data-testid="settings-unsaved" className="mr-3 min-w-0 text-sm text-amber-700 lg:whitespace-nowrap dark:text-amber-300">
+            <span role="status" data-testid="settings-unsaved" className="me-3 min-w-0 text-sm text-amber-700 lg:whitespace-nowrap dark:text-amber-300">
               {t('appSettings.unsaved')}
             </span>
           )}
@@ -840,7 +840,7 @@ export default function AppSettings() {
             onClick={onExternalClick}
             aria-label={t('appGuide.openApp')}
             title={t('appGuide.openApp')}
-            className="mr-4 w-[40px] h-[40px] flex items-center justify-center rounded-xl hover:bg-brand-hover"
+            className="me-4 w-[40px] h-[40px] flex items-center justify-center rounded-xl hover:bg-brand-hover"
           >
             <IconExternalLink />
           </button>
@@ -868,19 +868,19 @@ export default function AppSettings() {
             scrollbar; ScrollHint shows there is more. `lg:contents` drops this wrapper out of the
             grid at lg so the TabList becomes the sidebar column again. */}
         <ScrollHint className="lg:contents">
-          <TabList data-settings-tabs className="flex scroll-px-14 flex-row items-stretch h-full lg:h-auto lg:flex-col hide-scroll lg:mb-0 border-b border-gray-200 lg:border-b-0 lg:pr-4 overflow-auto lg:border-r lg:border-gray-200">
+          <TabList data-settings-tabs className="flex scroll-px-14 flex-row items-stretch h-full lg:h-auto lg:flex-col hide-scroll lg:mb-0 border-b border-gray-200 lg:border-b-0 lg:pe-4 overflow-auto lg:border-e lg:border-gray-200">
             {tabsMemo}
           </TabList>
         </ScrollHint>
         <TabPanels className="grid h-full grid-cols-[minmax(0,1fr)] grid-rows-[auto,_minmax(0,1fr)] overflow-hidden">
-          <p data-testid="settings-intro" className="mb-4 font-sans text-sm text-gray-600 lg:ml-4">
+          <p data-testid="settings-intro" className="mb-4 font-sans text-sm text-gray-600 lg:ms-4">
             {t(TAB_INTRO_KEYS[tabs[selectedIndex]] ?? '')}
           </p>
 
           <TabPanel
             key="Web App"
-            className="grid grid-rows-1 lg:ml-4 h-full "
-            // className="grid grid-rows-[auto,_368px] 2xl:grid-rows-1 2xl:gap-x-[40px] 2xl:grid-cols-[416px,_1fr] lg:ml-4 h-full "
+            className="grid grid-rows-1 lg:ms-4 h-full "
+            // className="grid grid-rows-[auto,_368px] 2xl:grid-rows-1 2xl:gap-x-[40px] 2xl:grid-cols-[416px,_1fr] lg:ms-4 h-full "
           >
             <WebApp
               appId={appId as string}
@@ -899,7 +899,7 @@ export default function AppSettings() {
 
           <TabPanel
             key="Mobile App"
-            className="grid grid-rows-1 lg:ml-4 h-full "
+            className="grid grid-rows-1 lg:ms-4 h-full "
           >
             <MobileApp
               appId={appId as string}
@@ -915,7 +915,7 @@ export default function AppSettings() {
           <TabPanel
             key="Appearance"
             // Appearance lays out its own sections (sign-in screen / chat).
-            className="lg:ml-4 h-full min-w-0 overflow-y-auto"
+            className="lg:ms-4 h-full min-w-0 overflow-y-auto"
           >
             <Appearance
               appId={appId as string}
@@ -937,7 +937,7 @@ export default function AppSettings() {
 
           <TabPanel
             key="Sign-on options"
-            className="grid grid-rows-1 lg:ml-4 h-full "
+            className="grid grid-rows-1 lg:ms-4 h-full "
           >
             <SignonOptions
               userRegistrationDisabled={userRegistrationDisabled}
@@ -964,7 +964,7 @@ export default function AppSettings() {
 
           <TabPanel
             key={TRUST_SAFETY_TAB}
-            className="grid grid-rows-1 lg:ml-4 h-full overflow-hidden"
+            className="grid grid-rows-1 lg:ms-4 h-full overflow-hidden"
           >
             <TrustSafety info={tsInfo} loadError={tsLoadError} draft={tsDraft} setDraft={setTsDraft} />
             <AppCallsSettings
@@ -977,7 +977,7 @@ export default function AppSettings() {
 
           <TabPanel
             key="Home Screen"
-            className="grid grid-rows-1 lg:ml-4 h-full "
+            className="grid grid-rows-1 lg:ms-4 h-full "
           >
             <HomeScreen
               afterLoginPage={afterLoginPage}
@@ -986,7 +986,7 @@ export default function AppSettings() {
             />
           </TabPanel>
 
-          <TabPanel key="Menu" className="grid grid-rows-1 lg:ml-4 h-full ">
+          <TabPanel key="Menu" className="grid grid-rows-1 lg:ms-4 h-full ">
             <Menu
               availableMenuItems={availableMenuItems}
               setAvailableMenuItems={setAvailableMenuItems}
@@ -995,7 +995,7 @@ export default function AppSettings() {
 
           <TabPanel
             key="Chats"
-            className="grid overflow-hidden grid-rows-1 lg:ml-4 h-full"
+            className="grid overflow-hidden grid-rows-1 lg:ms-4 h-full"
           >
             <Chats
               allowUsersToCreateRooms={allowUsersToCreateRooms}
@@ -1012,7 +1012,7 @@ export default function AppSettings() {
             />
           </TabPanel>
 
-          <TabPanel key={AI_MODELS_TAB} className="grid grid-rows-1 lg:ml-4 h-full overflow-y-auto">
+          <TabPanel key={AI_MODELS_TAB} className="grid grid-rows-1 lg:ms-4 h-full overflow-y-auto">
             {appId && <AiModels appId={appId} />}
           </TabPanel>
 
@@ -1021,13 +1021,13 @@ export default function AppSettings() {
               and the per-App AI Widget responder is picked via the ActiveAgentSelector banner
               at the top of the AI Widget tab. */}
 
-          {/* <TabPanel key="Rewards" className="grid grid-rows-1 lg:ml-4 h-full ">
+          {/* <TabPanel key="Rewards" className="grid grid-rows-1 lg:ms-4 h-full ">
             <CryptoRewards coinName={coinName} setCoinName={setCoinName} />
           </TabPanel> */}
 
           <TabPanel
             key="Visibility & Privacy"
-            className="grid grid-rows-1 lg:ml-4 h-full"
+            className="grid grid-rows-1 lg:ms-4 h-full"
           >
             <Visibility
               defaultAccessAssetsOpen={defaultAccessAssetsOpen}
@@ -1039,20 +1039,20 @@ export default function AppSettings() {
             />
           </TabPanel>
 
-          <TabPanel key="API" className="grid grid-rows-1 lg:ml-4 h-full">
+          <TabPanel key="API" className="grid grid-rows-1 lg:ms-4 h-full">
             <Api app={app} />
           </TabPanel>
 
-          <TabPanel key="Webhooks" className="grid grid-rows-1 lg:ml-4 h-full overflow-y-auto">
+          <TabPanel key="Webhooks" className="grid grid-rows-1 lg:ms-4 h-full overflow-y-auto">
             <Webhooks app={app} />
           </TabPanel>
 
-          <TabPanel key="Email reports" className="grid grid-rows-1 lg:ml-4 h-full overflow-y-auto">
+          <TabPanel key="Email reports" className="grid grid-rows-1 lg:ms-4 h-full overflow-y-auto">
             <EmailReportsEntry />
           </TabPanel>
 
           {domainName !== DOMAIN_NAME && (
-            <TabPanel key={LIFECYCLE_TAB} className="grid grid-rows-1 lg:ml-4 h-full overflow-y-auto">
+            <TabPanel key={LIFECYCLE_TAB} className="grid grid-rows-1 lg:ms-4 h-full overflow-y-auto">
               {/* DeleteSetting now owns the archive/restore/hard-delete UI in
                   full; the old DeleteAppModal call below is kept dark until
                   removed in a follow-up sweep so the imports don't strand. */}

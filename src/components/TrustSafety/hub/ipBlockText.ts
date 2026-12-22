@@ -2,6 +2,7 @@
 //
 // Text helpers shared by the Blocked IPs tab and the IPs panel of the
 // Suspended users tab (docs/TRUST_AND_SAFETY.md section 15).
+import { dayFormat } from '../../../utils/dateLocale';
 import { DateTime } from 'luxon';
 import { accessErrorMessage } from '../../../utils/accessError';
 import { apiError } from '../../../utils/apiError';
@@ -12,7 +13,7 @@ type TFn = (key: string) => string;
 export const formatIpDate = (iso?: string | null) => {
   if (!iso) return '';
   const d = DateTime.fromISO(iso);
-  return d.isValid ? d.toFormat('dd LLL yyyy t') : '';
+  return d.isValid ? d.toFormat(dayFormat(' t')) : '';
 };
 
 /** A friendly message for a failed block: the known codes, else the API's text. */

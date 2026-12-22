@@ -4,6 +4,7 @@ import { useTranslation } from '../../../i18n/useTranslation';
 import { httpGetSiteSourceV2 } from '../../../http';
 import { CopyButton } from '../../CopyButton';
 import { IconClose } from '../../Icons/IconClose';
+import { dateLocale } from '../../../utils/dateLocale';
 
 interface Props {
   appId: string;
@@ -84,7 +85,7 @@ export function SiteSourceMarkdownModal({ appId, sourceId, url, onClose }: Props
 
           {!loading && !error && md && (
             <div className="border-t p-2 text-xs text-gray-500">
-              {t('agentPanels.markdownBytes').replace('{n}', bytes.toLocaleString())}
+              {t('agentPanels.markdownBytes').replace('{n}', bytes.toLocaleString(dateLocale()))}
             </div>
           )}
         </DialogPanel>

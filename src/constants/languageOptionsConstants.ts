@@ -1,25 +1,53 @@
-// The full catalogue of locales this bundle can actually render — every entry
-// here has a dictionary in i18n/translations/. It is NOT the list a given
-// install offers: that comes from `translateLanguages` on GET /apps/get-config
-// (deploy.yml `translate.languages`), narrowed to this catalogue by
+// The full catalogue of locales this bundle can actually render - every entry
+// here has a dictionary: en/fr/es in i18n/translations/, the rest in
+// i18n/locales/<language>.json, downloaded when chosen (i18n/loadLanguage.ts).
+// It is NOT the list a given install offers: that comes from
+// `translateLanguages` on GET /apps/get-config (deploy.yml
+// `translate.languages`), narrowed to this catalogue by
 // resolveAvailableLanguages() below.
 //
 // Adding a locale here without adding its dictionary makes the picker offer a
-// language that renders in English — add both, or neither.
+// language that renders in English - add both, or neither.
+//
+// Arabic is ar-AE: Gregorian dates and Western digits (ar-SA would switch the
+// dates to the Hijri calendar).
 export const UI_LANGUAGE_OPTIONS = [
   { name: 'English', id: 'en-CA' },
-  { name: 'Français', id: 'fr-CA' },
+  { name: '中文', id: 'zh-CN' },
   { name: 'Español', id: 'es-US' },
+  { name: 'العربية', id: 'ar-AE' },
+  { name: 'Português', id: 'pt-BR' },
+  { name: 'Українська', id: 'uk-UA' },
+  { name: '日本語', id: 'ja-JP' },
+  { name: 'Türkçe', id: 'tr-TR' },
+  { name: 'Tiếng Việt', id: 'vi-VN' },
+  { name: '한국어', id: 'ko-KR' },
+  { name: 'Bahasa Indonesia', id: 'id-ID' },
+  { name: 'Français', id: 'fr-CA' },
+  { name: 'Italiano', id: 'it-IT' },
 ] as const;
 
 export type UiLanguageOption = (typeof UI_LANGUAGE_OPTIONS)[number];
 export type UiLocale = UiLanguageOption['id'];
 
+// Languages whose dictionaries are part of the main bundle.
 export type UiLanguageCode = 'en' | 'fr' | 'es';
+// Languages downloaded when chosen.
+export type LazyUiLanguage = 'zh' | 'ar' | 'pt' | 'uk' | 'ja' | 'tr' | 'vi' | 'ko' | 'id' | 'it';
+export type UiLanguage = UiLanguageCode | LazyUiLanguage;
 
-export function toBaseLanguage(locale: string | null | undefined): UiLanguageCode {
+const UI_LANGUAGES: ReadonlySet<string> = new Set(
+  UI_LANGUAGE_OPTIONS.map((l) => l.id.split('-')[0])
+);
+
+/** 'uk-UA' -> 'uk'; a language the app has no dictionary for -> 'en'. */
+export function toBaseLanguage(locale: string | null | undefined): UiLanguage {
   const base = String(locale || '').split('-')[0].trim().toLowerCase();
-  return base === 'fr' || base === 'es' ? base : 'en';
+  return UI_LANGUAGES.has(base) ? (base as UiLanguage) : 'en';
+}
+
+export function isRtlLanguage(locale: string | null | undefined): boolean {
+  return toBaseLanguage(locale) === 'ar';
 }
 
 // Canonical BCP-47 casing, mirroring the backend's helpers/languages.js so a
@@ -51,7 +79,7 @@ export function isUiLocale(code: string | null | undefined): code is UiLocale {
 // telling us "one language".
 //
 // That fallback is why this must NOT gate in-chat translation: it turns "no
-// translation server" into three offered languages. The translation gate reads
+// translation server" into every bundled language. The translation gate reads
 // the raw list instead — see config/chatBootstrap.ts buildTranslatesConfig.
 export function resolveAvailableLanguages(
   codes: readonly string[] | null | undefined
@@ -60,6 +88,12 @@ export function resolveAvailableLanguages(
   const wanted = codes.map(canonicalizeLocale);
   const matched = UI_LANGUAGE_OPTIONS.filter((l) => wanted.includes(l.id));
   return matched.length > 0 ? matched : UI_LANGUAGE_OPTIONS;
+}
+
+// What the interface offers on this install: the server's list
+// (`translateLanguages`), narrowed as above.
+export function interfaceLanguages(serverCodes: readonly string[]): readonly UiLocale[] {
+  return resolveAvailableLanguages(serverCodes).map((l) => l.id);
 }
 
 // Options for the CHAT language picker, built from the translation server's
@@ -71,7 +105,7 @@ export function resolveAvailableLanguages(
 // It is wrong here: translating messages INTO Ukrainian does not require a
 // Ukrainian interface, and the translation server is a separate deployment
 // that may well support languages this bundle has never heard of. Dropping
-// them would make the whole list pointless beyond the three bundled locales.
+// them would make the whole list pointless beyond the bundled locales.
 //
 // Names come from the catalogue when we have one (so 'fr-CA' reads "Français",
 // matching the app-language picker), else from Intl.DisplayNames in the

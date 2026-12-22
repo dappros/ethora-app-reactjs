@@ -471,10 +471,10 @@ export function RulesTab() {
         <div className="relative overflow-x-auto rounded-2xl border border-gray-200 mb-6">
           <table className="w-full min-w-[760px] text-sm">
             <thead>
-              <tr className="text-left text-[12px] text-gray-500 border-b border-gray-200">
+              <tr className="text-start text-[12px] text-gray-500 border-b border-gray-200">
                 <th className="py-2 px-3 font-normal">{t('tsHub.rules.col.name')}</th>
                 <th className="py-2 px-3 font-normal">{t('tsHub.rules.col.kind')}</th>
-                <th className="py-2 px-3 font-normal text-right">{t('tsHub.rules.col.patterns')}</th>
+                <th className="py-2 px-3 font-normal text-end">{t('tsHub.rules.col.patterns')}</th>
                 <th className="py-2 px-3 font-normal">{t('tsHub.rules.col.action')}</th>
                 <th className="py-2 px-3 font-normal">{t('tsHub.rules.col.apps')}</th>
                 <th className="py-2 px-3 font-normal">{t('tsHub.rules.col.enabled')}</th>
@@ -490,7 +490,7 @@ export function RulesTab() {
                     {r.kind === 'words' && r.wholeWords !== false && <span className="block text-gray-500">{t('tsHub.rules.wholeWordsShort')}</span>}
                     {r.caseSensitive && <span className="block text-gray-500">{t('tsHub.rules.caseSensitiveShort')}</span>}
                   </td>
-                  <td className="py-2 px-3 text-right tabular-nums">{(r.patterns || []).length}</td>
+                  <td className="py-2 px-3 text-end tabular-nums">{(r.patterns || []).length}</td>
                   <td className="py-2 px-3 text-xs">{t(`tsHub.rules.action.${r.action}`)}</td>
                   <td className="py-2 px-3 text-xs break-words max-w-[220px]">{appsText(r)}</td>
                   <td className="py-2 px-3">
@@ -509,13 +509,13 @@ export function RulesTab() {
                       <span
                         className={cn(
                           'inline-block h-5 w-5 transform rounded-full bg-white shadow transition-transform',
-                          r.enabled ? 'translate-x-5' : 'translate-x-0.5'
+                          r.enabled ? 'translate-x-5 rtl:-translate-x-5' : 'translate-x-0.5 rtl:-translate-x-0.5'
                         )}
                       />
                     </button>
                   </td>
-                  <td className="py-2 px-3 text-right whitespace-nowrap">
-                    <button type="button" className={`${BUTTON_PLAIN} mr-2`} disabled={busyId === r._id} onClick={() => setEditing(r)}>
+                  <td className="py-2 px-3 text-end whitespace-nowrap">
+                    <button type="button" className={`${BUTTON_PLAIN} me-2`} disabled={busyId === r._id} onClick={() => setEditing(r)}>
                       {t('tsHub.rules.edit')}
                     </button>
                     <button type="button" className={BUTTON_DANGER} disabled={busyId === r._id} onClick={() => setConfirmDelete(r)}>

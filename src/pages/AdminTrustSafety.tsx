@@ -24,6 +24,7 @@ import { TrustSafetySettingsPanel } from '../components/TrustSafety/TrustSafetyS
 import { useTranslation } from '../i18n/useTranslation';
 import { TS_HUB_TABS, TsHubTab, hubTabFromParams, hubTabPath, legacyEvidenceRedirect } from '../utils/tsHub';
 import AdminQuarantineCase from './AdminQuarantineCase';
+import { DisplayControls } from '../components/DisplayControls';
 
 function HubShell({ active, children }: { active: TsHubTab | null; children: ReactNode }) {
   const { t } = useTranslation();
@@ -31,7 +32,12 @@ function HubShell({ active, children }: { active: TsHubTab | null; children: Rea
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] grid-rows-[auto,_1fr] gap-4 h-full min-w-0">
       <div className="md:px-8 hidden md:flex flex-col justify-between items-stretch md:items-center md:flex-row md:min-h-[40px] gap-4">
-        <div className="font-varela mb-4 text-[24px] md:mb-0 md:text-[34px] leading-none">{t('tsHub.title')}</div>
+        <div className="flex items-center gap-4">
+          <div className="font-varela mb-4 text-[24px] md:mb-0 md:text-[34px] leading-none">
+            {t('tsHub.title')}
+          </div>
+          <DisplayControls />
+        </div>
       </div>
       <div className="rounded-2xl bg-white p-4 md:p-8 overflow-y-auto min-w-0">
         {active && (

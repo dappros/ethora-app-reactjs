@@ -28,6 +28,7 @@ import {
   suggestAssistantName,
 } from '../utils/onboardingIntent';
 import { MESSENGER_PRESETS, MessengerPreset } from '../utils/trustSafety';
+import { DisplayControls } from '../components/DisplayControls';
 
 type Step = 'choose' | 'website' | 'sdk' | 'messenger';
 
@@ -196,14 +197,17 @@ export default function StartProject() {
 
   // Where the owner is: choose, name, then the steps on the App's Home.
   const progressLine = (n: 1 | 2) => (
-    <p className="mt-4 text-sm font-semibold text-gray-500" data-testid="start-progress">
-      {t('appGuide.stepOf').replace('{n}', String(n)).replace('{name}', t(n === 1 ? 'appGuide.step.choose' : 'appGuide.step.name'))}
-    </p>
+    <div className="mt-4 flex items-center gap-4">
+      <p className="text-sm font-semibold text-gray-500" data-testid="start-progress">
+        {t('appGuide.stepOf').replace('{n}', String(n)).replace('{name}', t(n === 1 ? 'appGuide.step.choose' : 'appGuide.step.name'))}
+      </p>
+      <DisplayControls />
+    </div>
   );
 
   const back = (
     <button type="button" className="text-sm text-brand-500 underline" onClick={() => { setStep('choose'); setError(''); setOnboardingIntent(null); }}>
-      ← {t('startProject.back')}
+      <span aria-hidden="true" className="inline-block rtl:-scale-x-100">←</span> {t('startProject.back')}
     </button>
   );
 
@@ -304,7 +308,7 @@ export default function StartProject() {
                 <input type="checkbox" className="mt-1" checked={adultsOnly} onChange={(e) => setAdultsOnly(e.target.checked)} data-testid="onboarding-adults-only" />
                 <span>{t('onboarding.messenger.adultsOnly')}</span>
               </label>
-              <p className="mt-2 pl-6">
+              <p className="mt-2 ps-6">
                 {t('onboarding.messenger.minorsNote')}{' '}
                 <button type="button" className="underline" onClick={() => setShowCall(true)}>{t('onboarding.talkToUs')}</button>
               </p>
@@ -314,7 +318,7 @@ export default function StartProject() {
             {busy ? t('startProject.creating') : t(`onboarding.${step}.create`)}
           </button>
           {!messenger && (
-            <button type="button" className="block text-left text-sm text-brand-500 underline" onClick={() => choose('messenger')} disabled={busy} data-testid="start-standalone">
+            <button type="button" className="block text-start text-sm text-brand-500 underline" onClick={() => choose('messenger')} disabled={busy} data-testid="start-standalone">
               {t('appGuide.start.standaloneInstead')}
             </button>
           )}
@@ -345,7 +349,7 @@ export default function StartProject() {
               onClick={() => choose(goal)}
               disabled={disabled}
               data-testid={`onboarding-goal-${goal}`}
-              className={`flex h-full min-h-36 flex-col rounded-2xl border bg-white p-4 text-left shadow-sm transition hover:border-brand-500 focus-visible:outline-2 focus-visible:outline-brand-500 disabled:cursor-not-allowed disabled:opacity-50 ${preselected === goal ? 'border-brand-500 ring-2 ring-brand-100' : 'border-gray-200'}`}
+              className={`flex h-full min-h-36 flex-col rounded-2xl border bg-white p-4 text-start shadow-sm transition hover:border-brand-500 focus-visible:outline-2 focus-visible:outline-brand-500 disabled:cursor-not-allowed disabled:opacity-50 ${preselected === goal ? 'border-brand-500 ring-2 ring-brand-100' : 'border-gray-200'}`}
             >
               <GoalIllustration goal={goal} />
               <span className="block text-base font-semibold">{t(`onboarding.goal.${goal}`)}</span>
