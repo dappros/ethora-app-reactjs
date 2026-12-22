@@ -148,16 +148,16 @@ table th.r-delimiter::after {
   content: '';
   position: absolute;
   height: 60%;
-  border-right: 1px solid rgb(var(--c-gray-200));
-  right: 0;
+  border-inline-end: 1px solid rgb(var(--c-gray-200));
+  inset-inline-end: 0;
 }
 
 table td.r-delimiter::after {
   content: '';
   position: absolute;
   height: 32px;
-  border-right: 1px solid rgb(var(--c-gray-200));
-  right: 0;
+  border-inline-end: 1px solid rgb(var(--c-gray-200));
+  inset-inline-end: 0;
   top: 15px;
 }
 
@@ -235,4 +235,38 @@ tr:nth-child(even) {
     touch-action: manipulation;
     cursor: pointer;
   }
+}
+
+/* Right-to-left interface (Arabic): code, addresses and charts keep their
+   own direction. */
+[dir='rtl'] pre,
+[dir='rtl'] .recharts-wrapper {
+  direction: ltr;
+  text-align: left;
+}
+[dir='rtl'] code {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+/* Each typed line takes the direction of its own text. */
+[dir='rtl'] :is(input, textarea) {
+  unicode-bidi: plaintext;
+}
+
+/* The app's fonts have no Arabic letters. These add the system's interface
+   font for the Arabic ranges only, wherever the app's fonts are used. */
+@font-face {
+  font-family: 'Open Sans';
+  src: local('Geeza Pro'), local('Segoe UI'), local('Noto Sans Arabic'), local('Noto Naskh Arabic'), local('Tahoma'), local('Arial');
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: 'Varela Round';
+  src: local('Geeza Pro'), local('Segoe UI'), local('Noto Sans Arabic'), local('Noto Naskh Arabic'), local('Tahoma'), local('Arial');
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: 'Inter';
+  src: local('Geeza Pro'), local('Segoe UI'), local('Noto Sans Arabic'), local('Noto Naskh Arabic'), local('Tahoma'), local('Arial');
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
 }

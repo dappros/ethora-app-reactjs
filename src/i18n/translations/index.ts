@@ -1,4 +1,4 @@
-import type { UiLanguageCode } from '../../constants/languageOptionsConstants';
+import type { UiLanguage, UiLanguageCode } from '../../constants/languageOptionsConstants';
 import { adminCore } from './adminCore';
 import { agentProducts } from './agentProducts';
 import { aiWidget } from './aiWidget';
@@ -12,6 +12,7 @@ import { agentQuality } from './agentQuality';
 import { authFlows } from './authFlows';
 import { authShared } from './authShared';
 import { callJoin } from './callJoin';
+import { chatComponentPanel } from './chatComponentPanel';
 import { common } from './common';
 import { community } from './community';
 import { evidence } from './evidence';
@@ -30,6 +31,7 @@ import { trustSafety } from './trustSafety';
 import { tsHub } from './tsHub';
 import { tsIpBlocks } from './tsIpBlocks';
 import { sharedComponents } from './sharedComponents';
+import { uiLabels } from './uiLabels';
 import { userSettings } from './userSettings';
 import { userSuspension } from './userSuspension';
 import { welcomeScreen } from './welcomeScreen';
@@ -42,6 +44,9 @@ import { welcomeScreen } from './welcomeScreen';
 // To add an area: create a sibling file with the same shape as common.ts
 // (`{ en: {...}, fr: {...}, es: {...} } satisfies Record<UiLanguageCode,
 // Record<string, string>>`), import it, and add it to `dictionaries` below.
+//
+// Then add the same keys to every locales/*.json (tests/unit/i18nCoverage
+// lists what is missing).
 //
 // NOTE: a later dictionary silently overwrites an earlier one on key
 // collision. Keep keys namespaced per component to avoid that; the i18n
@@ -62,6 +67,7 @@ const dictionaries = [
   authFlows,
   authShared,
   callJoin,
+  chatComponentPanel,
   license,
   miscComponents,
   miscPages,
@@ -74,6 +80,7 @@ const dictionaries = [
   onboarding,
   tryDemo,
   sharedComponents,
+  uiLabels,
   userSettings,
   userSuspension,
   trustSafety,
@@ -87,7 +94,10 @@ function mergeLocale(locale: UiLanguageCode): Record<string, string> {
   return Object.assign({}, ...dictionaries.map((d) => d[locale]));
 }
 
-export const translations: Record<UiLanguageCode, Record<string, string>> = {
+// English, French and Spanish are part of the bundle. The other languages are
+// added by ../loadLanguage.ts from ../locales/<language>.json when chosen.
+export const translations: Partial<Record<UiLanguage, Record<string, string>>> &
+  Record<UiLanguageCode, Record<string, string>> = {
   en: mergeLocale('en'),
   fr: mergeLocale('fr'),
   es: mergeLocale('es'),

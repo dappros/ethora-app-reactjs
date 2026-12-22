@@ -50,7 +50,7 @@ export function MobileMenuModal({ onClose, isAdmin }: Props) {
 
   const itemBase =
     'group flex p-[12px] aria-[current=page]:bg-brand-150 rounded-xl items-center';
-  const labelBase = 'ml-2 group-aria-[current=page]:text-brand-500';
+  const labelBase = 'ms-2 group-aria-[current=page]:text-brand-500';
 
   return (
     <Dialog
@@ -58,8 +58,8 @@ export function MobileMenuModal({ onClose, isAdmin }: Props) {
       open={true}
       onClose={() => onClose()}
     >
-      <DialogPanel className="bg-white relative rounded-r-xl p-4 w-8/12 flex flex-col justify-between">
-        <button className="absolute top-[24px] left-[16px]" onClick={onClose}>
+      <DialogPanel className="bg-white relative rounded-e-xl p-4 w-8/12 flex flex-col justify-between">
+        <button className="absolute top-[24px] start-[16px]" onClick={onClose}>
           <IconClose />
         </button>
         <div className="mt-[72px]">
@@ -72,7 +72,7 @@ export function MobileMenuModal({ onClose, isAdmin }: Props) {
           <NavLink to="/app/chat" onClick={onClose} className={itemBase}>
             <IconChat />
             <span className={labelBase}>{t('nav.chats')}</span>
-            <UnreadBadge className="ml-2" />
+            <UnreadBadge className="ms-2" />
           </NavLink>
           {isAdmin && !agentsOff && (
             <NavLink
@@ -82,7 +82,7 @@ export function MobileMenuModal({ onClose, isAdmin }: Props) {
               title={
                 aiEnabled
                   ? undefined
-                  : 'AI features are not enabled in this deployment'
+                  : t('uiLabels.aiDisabled')
               }
               className={classNames(itemBase, {
                 'cursor-not-allowed pointer-events-none opacity-50': !aiEnabled,
@@ -116,7 +116,7 @@ export function MobileMenuModal({ onClose, isAdmin }: Props) {
             className="group flex p-[12px] aria-[current=page]:bg-brand-150 rounded-xl"
           >
             <IconAccount />
-            <span className="ml-2 group-aria-[current=page]:text-brand-500 font-sans ">
+            <span className="ms-2 group-aria-[current=page]:text-brand-500 font-sans ">
               {t('nav.account')}
             </span>
           </NavLink>

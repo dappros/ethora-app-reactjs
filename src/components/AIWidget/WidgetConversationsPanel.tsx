@@ -277,7 +277,13 @@ export function WidgetConversationsPanel({
     if (single) setSingle(null);
     else setSelected(new Set());
     if (errors.length) {
-      setDeleteError(`${okCount}/${targets.length} deleted. ${errors.length} failed: ${errors.slice(0, 3).join('; ')}`);
+      setDeleteError(
+        t('uiLabels.deleteSummary')
+          .replace('{done}', String(okCount))
+          .replace('{total}', String(targets.length))
+          .replace('{failed}', String(errors.length))
+          .replace('{errors}', () => errors.slice(0, 3).join('; '))
+      );
     }
     // Re-fetch the current page so the deleted rows disappear and total
     // updates. If the current page becomes empty after deletion we
@@ -415,7 +421,7 @@ export function WidgetConversationsPanel({
             </div>
           )}
           <table className="hidden min-w-[900px] w-full text-sm font-sans sm:table">
-            <thead className="bg-gray-50 text-left text-gray-700">
+            <thead className="bg-gray-50 text-start text-gray-700">
               <tr>
                 <th className="px-2 py-2 font-semibold w-1">
                   <Checkbox
@@ -446,7 +452,7 @@ export function WidgetConversationsPanel({
                     />
                   </td>
                   <VisitorCells row={row} />
-                  <td className="px-4 py-3 whitespace-nowrap text-right">
+                  <td className="px-4 py-3 whitespace-nowrap text-end">
                     <div className="flex items-center justify-end gap-2">
                       <ViewMessagesButton row={row} onClick={() => setSelectedRow(row)} />
                       <Button size="small" color="error" onClick={() => deleteOne(row)} disabled={deleting} data-testid="conversation-delete">

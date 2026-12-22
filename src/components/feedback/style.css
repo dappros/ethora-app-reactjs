@@ -1,14 +1,14 @@
 .feedback-wrapper {
   position: fixed;
   top: 50%;
-  right: -2rem;
+  inset-inline-end: -2rem;
   transform: translateY(-50%);
   transition: right 0.3s ease;
   z-index: 50;
 }
 
 .feedback-wrapper:hover {
-  right: 0;
+  inset-inline-end: 0;
 }
 
 .feedback-inner {

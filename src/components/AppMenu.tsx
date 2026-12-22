@@ -15,6 +15,7 @@ import { IconLicense } from './Icons/IconLicense';
 import { IconMenuBurger } from './Icons/IconMenuBurger';
 import { IconSettings } from './Icons/IconSettings';
 import { IconTrustSafety } from './Icons/IconTrustSafety';
+import { LanguageSwitcher } from './LanguageSwitcher';
 import { MobileMenuModal } from './modal/MobileMenuModal';
 import { ProfilePageUserIcon } from './ProfilePageUserIcon';
 import { ThemeToggle } from './ThemeToggle';
@@ -29,6 +30,16 @@ const ITEM_CLASS =
 const LABEL_CLASS =
   'text-center font-sans text-xs max-w-full truncate group-aria-[current=page]:text-brand-500';
 const ITEM_WRAP_CLASS = 'py-[3px] first:pt-0 last:pb-0';
+
+// Title in the phone header, by the second part of the path (/app/<part>).
+const MOBILE_TITLE_KEYS: Record<string, string> = {
+  admin: 'uiLabels.admin',
+  chat: 'nav.chats',
+  community: 'nav.community',
+  help: 'nav.help',
+  profile: 'nav.profile',
+  account: 'nav.account',
+};
 
 // Billing sells hosted plans, so it shows only where the API says it does
 // (get-config billingEnabled: Stripe configured). Self-hosted installs never
@@ -58,12 +69,15 @@ export function AppMenu() {
   const getPageTitle = useMemo(() => {
     const parts = location.pathname.split('/').filter(Boolean);
 
+    const titleKey = MOBILE_TITLE_KEYS[parts[1]];
+    if (titleKey) return t(titleKey);
+
     if (parts.length > 1) {
       return parts[1].charAt(0).toUpperCase() + parts[1].slice(1);
     }
 
     return 'Ethora';
-  }, [location.pathname]);
+  }, [location.pathname, t]);
 
   if (!currentUser) {
     return null;
@@ -76,7 +90,7 @@ export function AppMenu() {
           <IconMenuBurger />
         </button>
       </div>
-      <div className="font-varela text-[24px] leading-none md:hidden block">
+      <div className="mx-2 min-w-0 truncate font-varela text-[24px] leading-tight md:hidden block">
         {getPageTitle}
       </div>
       <div className="hidden md:flex flex-col divide-y divide-gray-100">
@@ -92,7 +106,7 @@ export function AppMenu() {
           <NavLink to="/app/chat" className={ITEM_CLASS}>
             <div className="relative">
               <IconChat />
-              <UnreadBadge className="absolute -top-1 -right-2" />
+              <UnreadBadge className="absolute -top-1 -end-2" />
             </div>
             <div className={LABEL_CLASS}>{t('nav.chats')}</div>
           </NavLink>
@@ -120,7 +134,7 @@ export function AppMenu() {
               title={
                 aiEnabled
                   ? undefined
-                  : 'AI features are not enabled in this deployment'
+                  : t('uiLabels.aiDisabled')
               }
               className={cn(ITEM_CLASS, {
                 'cursor-not-allowed pointer-events-none opacity-50': !aiEnabled,
@@ -176,6 +190,7 @@ export function AppMenu() {
         )}
       </div>
       <div className="flex-1 flex items-center justify-end gap-2 md:flex-none md:block">
+        <LanguageSwitcher className="md:hidden" />
         <ThemeToggle size="sm" className="md:hidden" />
         <div className="md:divide-y md:divide-gray-100">
           <div className={ITEM_WRAP_CLASS}>

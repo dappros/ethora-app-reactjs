@@ -3,6 +3,7 @@ import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { WidgetConversationsPanel } from '../components/AIWidget/WidgetConversationsPanel';
 import { useAppRequests } from '../hooks/useAppRequests';
 import { useTranslation } from '../i18n/useTranslation';
+import { dateLocale } from '../utils/dateLocale';
 
 // The App's conversations: website visitor chats, and the requests its
 // assistants collected (completed flows: bookings, contact forms).
@@ -55,7 +56,7 @@ function NotificationsMenu({ appId }: { appId: string }) {
         {t('appConversations.notifications')}
       </button>
       {open && (
-        <div className="absolute right-0 z-20 mt-1 w-72 rounded-xl border border-gray-200 bg-white p-2 text-sm shadow-lg">
+        <div className="absolute end-0 z-20 mt-1 w-72 rounded-xl border border-gray-200 bg-white p-2 text-sm shadow-lg">
           <Link className="block rounded-lg px-3 py-2 hover:bg-gray-50" to={`/app/account?tab=${encodeURIComponent('Email reports')}`}>
             {t('appConversations.notifyEmail')}
           </Link>
@@ -80,12 +81,12 @@ function AppRequestsList({ appId }: { appId: string }) {
       <ul className="divide-y rounded-xl border border-gray-200">
         {items.map((r) => (
           <li key={r.id}>
-            <button type="button" className="flex w-full items-start justify-between gap-3 p-3 text-left hover:bg-gray-50" aria-expanded={open === r.id} onClick={() => setOpen(open === r.id ? null : r.id)}>
+            <button type="button" className="flex w-full items-start justify-between gap-3 p-3 text-start hover:bg-gray-50" aria-expanded={open === r.id} onClick={() => setOpen(open === r.id ? null : r.id)}>
               <span className="min-w-0">
                 <span className="block font-medium">{r.flow}</span>
                 <span className="block truncate text-sm text-gray-600">{r.answers.slice(0, 2).map((a) => a.value).filter(Boolean).join(' · ')}</span>
               </span>
-              <span className="shrink-0 text-xs text-gray-500">{r.completedAt ? new Date(r.completedAt).toLocaleString() : ''}</span>
+              <span className="shrink-0 text-xs text-gray-500">{r.completedAt ? new Date(r.completedAt).toLocaleString(dateLocale()) : ''}</span>
             </button>
             {open === r.id && (
               <dl className="grid gap-x-4 gap-y-1 bg-gray-50 px-3 pb-3 pt-1 text-sm sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">

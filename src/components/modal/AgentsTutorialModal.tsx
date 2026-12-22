@@ -25,7 +25,7 @@ export function AgentsTutorialModal({ show, onClose, onNewAgent }: Props) {
     >
       <DialogPanel className="p-4 sm:py-8 sm:px-[20px] bg-white rounded-3xl w-full max-w-[640px] m-8 relative">
         <button
-          className="absolute top-[15px] right-[15px]"
+          className="absolute top-[15px] end-[15px]"
           onClick={onClose}
           aria-label={t('agentsTutorialModal.close')}
         >
@@ -63,7 +63,7 @@ export function AgentsTutorialModal({ show, onClose, onNewAgent }: Props) {
             onClick={onNewAgent}
             className="flex items-center justify-center h-[40px] bg-brand-500 rounded-xl hover:bg-brand-darker text-white text-sm font-varela px-6"
           >
-            <IconAdd color="white" className="mr-2" />
+            <IconAdd color="white" className="me-2" />
             <span>{t('adminAgents.newAgent')}</span>
           </button>
         </div>

@@ -15,6 +15,7 @@ import { useTranslation } from '../i18n/useTranslation';
 import { ModelApp, OrderByType } from '../models';
 import { APP_STATS_EVENT, applyAppStats, readAppStatDeltas } from '../lib/appStats.ts';
 import { useAppStore } from '../store/useAppStore';
+import { DisplayControls } from '../components/DisplayControls';
 
 // Thousands-separated counts ("2,056") on the lifecycle tab labels. Cached
 // at module scope so each tab-toggle render doesn't reconstruct it.
@@ -308,9 +309,12 @@ export default function AdminApps() {
           (super admins) sorting. Desktop: title on the left, the controls in
           one wrapping row on the right. `order-*` only reshuffles the phone
           layout; desktop keeps the DOM order. */}
-      <div className="px-4 pt-4 md:pt-0 md:px-8 flex flex-wrap items-center gap-3 md:gap-4 md:min-h-[40px]">
-        <div className="order-1 flex-1 md:flex-none font-varela text-[24px] md:text-[34px] leading-none">
-          {t('adminApps.title')}
+      <div className="px-4 pt-4 md:pt-0 md:px-8 flex flex-wrap items-center md:items-start gap-3 md:gap-4 md:min-h-[40px]">
+        <div className="order-1 flex-1 md:flex-none flex md:h-[40px] items-center gap-4">
+          <div className="font-varela text-[24px] md:text-[34px] leading-none">
+            {t('adminApps.title')}
+          </div>
+          <DisplayControls />
         </div>
 
         {/* `contents` on phones: the controls join the header row above and
@@ -323,7 +327,7 @@ export default function AdminApps() {
               when the field is focused. */}
           <div className="order-3 md:order-2 w-full md:w-[220px] lg:w-[260px] relative">
             <svg
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"
+              className="absolute start-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"
               width="16"
               height="16"
               viewBox="0 0 24 24"
@@ -354,7 +358,7 @@ export default function AdminApps() {
               }}
               placeholder={t('adminApps.searchPlaceholder')}
               aria-label={t('adminApps.searchAria')}
-              className="w-full h-[40px] pl-9 pr-10 rounded-xl border border-gray-200 bg-white font-sans text-base md:text-sm text-gray-900 placeholder:text-gray-400 dark:placeholder:text-gray-500 focus:outline-none focus:border-brand-500 [&::-webkit-search-cancel-button]:hidden"
+              className="w-full h-[40px] ps-9 pe-10 rounded-xl border border-gray-200 bg-white font-sans text-base md:text-sm text-gray-900 placeholder:text-gray-400 dark:placeholder:text-gray-500 focus:outline-none focus:border-brand-500 [&::-webkit-search-cancel-button]:hidden"
             />
             {searchInput && (
               <button
@@ -365,7 +369,7 @@ export default function AdminApps() {
                 }}
                 aria-label={t('adminApps.searchClear')}
                 title={t('adminApps.searchClear')}
-                className="absolute right-0 top-0 h-[40px] w-[40px] flex items-center justify-center text-gray-400 hover:text-gray-700"
+                className="absolute end-0 top-0 h-[40px] w-[40px] flex items-center justify-center text-gray-400 hover:text-gray-700"
               >
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
                   <path d="M6 6l12 12M18 6L6 18" />
@@ -401,7 +405,7 @@ export default function AdminApps() {
                 >
                   {tab === 'active' ? t('adminApps.tabActive') : t('adminApps.tabArchived')}
                   {n !== null && (
-                    <span className={classNames('ml-1', lifecycleTab === tab ? 'text-brand-500' : 'text-gray-400 dark:text-gray-500')}>
+                    <span className={classNames('ms-1', lifecycleTab === tab ? 'text-brand-500' : 'text-gray-400 dark:text-gray-500')}>
                       ({numberFormatter.format(n)})
                     </span>
                   )}
@@ -431,7 +435,7 @@ export default function AdminApps() {
               'w-[48px] lg:w-auto lg:px-4'
             )}
           >
-            <IconAdd color="white" className="lg:mr-2" />
+            <IconAdd color="white" className="lg:me-2" />
             <span className="hidden lg:inline">{t('adminApps.createApp')}</span>
           </button>
         </div>
@@ -507,7 +511,7 @@ export default function AdminApps() {
                     <IconAdd color="#9CA3AF" />
                   </div>
                 </div>
-                <div className="flex flex-col justify-center md:ml-[40px] gap-2 mt-4 md:mt-0">
+                <div className="flex flex-col justify-center md:ms-[40px] gap-2 mt-4 md:mt-0">
                   <div className="font-varela text-[18px]">{t('adminApps.addAnotherApp')}</div>
                   <div className="font-sans text-[12px] text-gray-500 mb-2">
                     {t('adminApps.addAnotherAppDesc')}
@@ -517,7 +521,7 @@ export default function AdminApps() {
                       onClick={() => navigate('/app/admin/start')}
                       className="flex items-center justify-center h-[40px] bg-brand-500 hover:bg-brand-darker rounded-xl text-white text-sm font-varela px-5"
                     >
-                      <IconAdd color="white" className="mr-2" />
+                      <IconAdd color="white" className="me-2" />
                       {t('adminApps.createApp')}
                     </button>
                     <button

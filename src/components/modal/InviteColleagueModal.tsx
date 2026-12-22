@@ -85,7 +85,7 @@ export function InviteColleagueModal({ appId, appName, onClose, onInvited }: Pro
       <DialogPanel className="relative bg-white rounded-xl w-[560px] max-w-[92%] max-h-[90vh] flex flex-col overflow-hidden">
         <button
           type="button"
-          className="absolute top-[15px] right-[15px] z-10"
+          className="absolute top-[15px] end-[15px] z-10"
           onClick={onClose}
           disabled={busy}
           aria-label={t('inviteColleague.close')}
@@ -95,7 +95,7 @@ export function InviteColleagueModal({ appId, appName, onClose, onInvited }: Pro
 
         {done ? (
           <div className="p-6 space-y-4">
-            <h3 className="text-lg font-semibold pr-8">
+            <h3 className="text-lg font-semibold pe-8">
               {done.created ? t('inviteColleague.doneTitle') : t('inviteColleague.doneAccessTitle')}
             </h3>
             <p className="text-sm">
@@ -121,7 +121,7 @@ export function InviteColleagueModal({ appId, appName, onClose, onInvited }: Pro
                 <div className="text-xs text-gray-500 mt-2">{t('inviteColleague.setPasswordLinkHint')}</div>
               </div>
             )}
-            <ol className="list-decimal pl-5 space-y-1 text-sm text-gray-700">
+            <ol className="list-decimal ps-5 space-y-1 text-sm text-gray-700">
               {done.created && <li>{t('inviteColleague.doneStep1')}</li>}
               <li>{t('inviteColleague.doneStep2').replace('{app}', appName || '')}</li>
             </ol>
@@ -134,7 +134,7 @@ export function InviteColleagueModal({ appId, appName, onClose, onInvited }: Pro
         ) : (
           <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col min-h-0">
             <div className="flex-1 min-h-0 overflow-y-auto p-5 space-y-4">
-              <div className="pr-8">
+              <div className="pe-8">
                 <h3 className="text-lg font-semibold">{t('inviteColleague.title')}</h3>
                 <p className="text-sm text-gray-600 mt-1">
                   {t('inviteColleague.subtitle').replace('{app}', appName || '')}
@@ -183,7 +183,7 @@ export function InviteColleagueModal({ appId, appName, onClose, onInvited }: Pro
                       onClick={() => setRole(id)}
                       aria-pressed={role === id}
                       className={classNames(
-                        'text-left rounded-xl border p-3 text-sm',
+                        'text-start rounded-xl border p-3 text-sm',
                         role === id ? 'border-brand-500 bg-brand-150 text-brand-500' : 'border-gray-200 text-gray-700 hover:bg-gray-50'
                       )}
                     >

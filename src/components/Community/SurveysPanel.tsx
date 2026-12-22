@@ -128,7 +128,7 @@ export function SurveysPanel({ appId, url }: { appId: string; url: string | null
               ) : (
                 <span className="font-semibold">{s.title}</span>
               )}
-              <span className={`ml-2 inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold ${STATE[s.state]}`}>{t(`community.sv.state.${s.state}`)}</span>
+              <span className={`ms-2 inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold ${STATE[s.state]}`}>{t(`community.sv.state.${s.state}`)}</span>
               <span className="block text-sm text-gray-500">{facts(s)}</span>
             </span>
             <span className="flex flex-wrap gap-2">

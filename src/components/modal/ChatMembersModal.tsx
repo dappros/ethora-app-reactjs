@@ -195,7 +195,7 @@ export function ChatMembersModal({
     >
       <DialogPanel className="p-4 sm:p-8 bg-white rounded-3xl w-full max-w-[640px] m-4 sm:m-8 relative flex flex-col max-h-[calc(100vh-32px)]">
         <button
-          className="absolute top-[15px] right-[15px]"
+          className="absolute top-[15px] end-[15px]"
           onClick={onClose}
           aria-label={t('appSettingsChats.cancelButton')}
         >
@@ -241,7 +241,7 @@ export function ChatMembersModal({
               )}
               {!!selectedMembers.length &&
                 (confirmBulk ? (
-                  <div className="ml-auto flex gap-2 shrink-0">
+                  <div className="ms-auto flex gap-2 shrink-0">
                     <button
                       onClick={() => setConfirmBulk(false)}
                       disabled={removingBulk}
@@ -261,7 +261,7 @@ export function ChatMembersModal({
                   <button
                     onClick={() => setConfirmBulk(true)}
                     disabled={busy}
-                    className="ml-auto shrink-0 rounded-xl border px-3 py-1.5 text-sm border-red-600 text-red-600 hover:bg-red-50 dark:hover:bg-red-950/30 disabled:opacity-50"
+                    className="ms-auto shrink-0 rounded-xl border px-3 py-1.5 text-sm border-red-600 text-red-600 hover:bg-red-50 dark:hover:bg-red-950/30 disabled:opacity-50"
                   >
                     {t('appSettingsChats.removeSelectedButton').replace(
                       '{count}',

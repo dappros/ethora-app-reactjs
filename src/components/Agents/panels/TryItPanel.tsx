@@ -95,10 +95,10 @@ export const TryItPanel: React.FC<{ agent: ModelAgent; compact?: boolean }> = ({
             <div
               className={
                 turn.role === 'user'
-                  ? 'max-w-[80%] rounded-2xl rounded-br-sm bg-brand-500 text-white px-3 py-2 text-sm whitespace-pre-wrap'
+                  ? 'max-w-[80%] rounded-2xl rounded-ee-sm bg-brand-500 text-white px-3 py-2 text-sm whitespace-pre-wrap'
                   : turn.error
-                  ? 'max-w-[80%] rounded-2xl rounded-bl-sm bg-red-50 text-red-700 border border-red-200 px-3 py-2 text-sm'
-                  : 'max-w-[80%] rounded-2xl rounded-bl-sm bg-white border px-3 py-2 text-sm'
+                  ? 'max-w-[80%] rounded-2xl rounded-es-sm bg-red-50 text-red-700 border border-red-200 px-3 py-2 text-sm'
+                  : 'max-w-[80%] rounded-2xl rounded-es-sm bg-white border px-3 py-2 text-sm'
               }
             >
               {turn.role === 'assistant' && !turn.error ? <SimpleMarkdown text={turn.content} /> : turn.content}

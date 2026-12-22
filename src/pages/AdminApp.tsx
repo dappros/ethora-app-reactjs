@@ -12,7 +12,7 @@ import { OpenAppLink } from '../components/OpenAppLink';
 import { PanelSkeleton } from '../components/PanelSkeleton';
 import { appGoal } from '../utils/appGoal';
 import { ScrollHint } from '../components/ScrollHint';
-import { ThemeToggle } from '../components/ThemeToggle';
+import { DisplayControls } from '../components/DisplayControls';
 import { communityApi } from '../communityApi';
 import { httpGetApp, httpTryPreview } from '../http';
 import { useTranslation } from '../i18n/useTranslation';
@@ -156,7 +156,7 @@ export default function AdminApp() {
             </div>
           </div>
           <div className="flex shrink-0 items-center gap-3">
-            <ThemeToggle className="hidden md:flex" />
+            <DisplayControls size="md" />
             <OpenAppLink domainName={app?.domainName} />
           </div>
         </div>

@@ -18,7 +18,7 @@ export function RadioButton({ value, label, className = '' }: Props) {
         <span className="invisible size-2 group-data-[checked]:visible bg-brand-500 rounded-full"></span>
       </Radio>
       {label && (
-        <Label className="cursor-pointer inline-block text-sm ml-2">
+        <Label className="cursor-pointer inline-block text-sm ms-2">
           {label}
         </Label>
       )}

@@ -174,7 +174,7 @@ export function Chats({
             className="text-brand-500 inline-flex font-varela text-base items-center justify-center"
             onClick={() => setShowDelete(true)}
           >
-            <div className="mr-2">
+            <div className="me-2">
               <IconDelete />
             </div>
             {t('appSettingsChats.deleteButton')}
@@ -405,7 +405,7 @@ export function Chats({
 
       <Field className="flex items-center cursor-pointer mb-2">
         <Checkbox
-          className="group mr-2 size-4 rounded-[4px] border border-brand-500 data-[checked]:bg-brand-500 flex justify-center items-center"
+          className="group me-2 size-4 rounded-[4px] border border-brand-500 data-[checked]:bg-brand-500 flex justify-center items-center"
           checked={allowUsersToCreateRooms}
           onChange={setAllowUsersToCreateRooms}
         >
@@ -434,7 +434,7 @@ export function Chats({
           </p>
           <Field className="flex items-center cursor-pointer mb-2">
             <Checkbox
-              className="group mr-2 size-4 rounded-[4px] border border-brand-500 data-[checked]:bg-brand-500 data-[disabled]:opacity-50 flex justify-center items-center"
+              className="group me-2 size-4 rounded-[4px] border border-brand-500 data-[checked]:bg-brand-500 data-[disabled]:opacity-50 flex justify-center items-center"
               checked={e2eeEnabled && !e2eeOperatorOff}
               onChange={setE2eeEnabled}
               disabled={e2eeOperatorOff}
@@ -467,7 +467,7 @@ export function Chats({
           <div className="font-sans font-semibold text-base">{t('appSettingsChats.listOfChatsLabel')}</div>
           <div>
             <button onClick={() => setShowCreate(true)} className="flex items-center justify-center md:w-[184px] h-[40px] w-[40px] bg-brand-500 rounded-xl text-white text-sm font-varela">
-              <IconAdd color="white" className="md:mr-2" />
+              <IconAdd color="white" className="md:me-2" />
               <span className="hidden md:block">{t('appSettingsChats.addNewChatButton')}</span>
             </button>
           </div>
@@ -484,7 +484,7 @@ export function Chats({
             <table className="w-full border-collapse">
               <thead>
                 <tr className="bg-gray-50">
-                  <th className="pl-4 py-2 w-[32px] rounded-l-lg">
+                  <th className="ps-4 py-2 w-[32px] rounded-s-lg">
                     <Field className="flex items-center cursor-pointer">
                       <Checkbox
                         className="group size-4 rounded-[4px] border border-brand-500 data-[checked]:bg-brand-500 flex justify-center items-center"
@@ -500,7 +500,7 @@ export function Chats({
                       </Checkbox>
                     </Field>
                   </th>
-                  <th className="px-4 text-gray-500 font-normal font-inter text-xs text-left whitespace-nowrap">
+                  <th className="px-4 text-gray-500 font-normal font-inter text-xs text-start whitespace-nowrap">
                     {t('appSettingsChats.chatNameColumn')}
                   </th>
                   <th className="px-4 text-gray-500 font-normal font-inter text-xs text-center whitespace-nowrap">
@@ -519,7 +519,7 @@ export function Chats({
                 {defaultChatRooms.map((el, index) => {
                   return (
                     <tr key={el.jid} className="hover:!bg-gray-100">
-                      <td className="pl-4 py-2 w-[32px] rounded-l-lg">
+                      <td className="ps-4 py-2 w-[32px] rounded-s-lg">
                         <Field className="flex items-center cursor-pointer">
                           <Checkbox
                             className="group size-4 rounded-[4px] border border-brand-500 data-[checked]:bg-brand-500 flex justify-center items-center"
@@ -535,7 +535,7 @@ export function Chats({
                           type="button"
                           onClick={() => setMembersForChat(el)}
                           title={t('appSettingsChats.membersButtonTitle')}
-                          className="text-left text-brand-500 hover:underline"
+                          className="text-start text-brand-500 hover:underline"
                         >
                           {el.title}
                         </button>
@@ -553,7 +553,7 @@ export function Chats({
                           onChange={(e) => void saveAutoJoin(el, e.target.checked)}
                         />
                       </td>
-                      <td className="px-4 font-sans font-normal text-sm text-left">
+                      <td className="px-4 font-sans font-normal text-sm text-start">
                         <RoomBotsCell
                           chatJid={el.jid}
                           botInstances={botInstances}
@@ -684,7 +684,7 @@ export function Chats({
                 {t('appSettingsChats.overrideSenderLabel')}
               </label>
               {overrideSender && (
-                <div className="flex flex-col md:flex-row gap-3 pl-6">
+                <div className="flex flex-col md:flex-row gap-3 ps-6">
                   <input
                     type="text"
                     value={overrideSenderName}
@@ -787,9 +787,9 @@ export function Chats({
                       <table className="w-full border-collapse">
                         <thead>
                           <tr className="bg-gray-50">
-                            <th className="px-3 py-2 text-gray-500 font-normal font-inter text-xs text-left">{t('appSettingsChats.roomColumn')}</th>
-                            <th className="px-3 py-2 text-gray-500 font-normal font-inter text-xs text-left">{t('appSettingsChats.statusColumn')}</th>
-                            <th className="px-3 py-2 text-gray-500 font-normal font-inter text-xs text-left">{t('appSettingsChats.errorColumn')}</th>
+                            <th className="px-3 py-2 text-gray-500 font-normal font-inter text-xs text-start">{t('appSettingsChats.roomColumn')}</th>
+                            <th className="px-3 py-2 text-gray-500 font-normal font-inter text-xs text-start">{t('appSettingsChats.statusColumn')}</th>
+                            <th className="px-3 py-2 text-gray-500 font-normal font-inter text-xs text-start">{t('appSettingsChats.errorColumn')}</th>
                           </tr>
                         </thead>
                         <tbody>
@@ -830,7 +830,7 @@ export function Chats({
         >
           <DialogPanel className="p-4 sm:p-8 bg-white rounded-3xl w-full max-w-[640px] m-8 relative">
             <button
-              className="absolute top-[15px] right-[15px] "
+              className="absolute top-[15px] end-[15px] "
               onClick={() => setShowCreate(false)}
             >
               <IconClose />
@@ -1018,7 +1018,7 @@ const RoomBotsCell: React.FC<{
       })}
       <button
         onClick={onInvite}
-        className="text-brand-500 hover:underline text-xs ml-1 whitespace-nowrap"
+        className="text-brand-500 hover:underline text-xs ms-1 whitespace-nowrap"
         title={t('appSettingsChats.inviteAgentTitle')}
       >
         {t('appSettingsChats.addBotButton')}

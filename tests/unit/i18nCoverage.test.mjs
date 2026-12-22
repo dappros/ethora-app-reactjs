@@ -1,11 +1,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readdirSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 // Every UI string in English must exist in every shipped language, with the
 // same placeholders, and must not be left as the English text. All
-// dictionaries were complete in fr and es on 16 Nov 2026; keep them so.
+// dictionaries were complete in fr and es on 16 Nov 2026; keep them
+// so. The languages in i18n/locales/*.json are held to the same rules.
 
 const LANGS = ['fr', 'es'];
 const dir = new URL('../../src/i18n/translations/', import.meta.url);
@@ -51,4 +52,45 @@ test('no translation is left as the English sentence', () => {
     }
   }
   assert.deepEqual(left, []);
+});
+
+const localesDir = new URL('../../src/i18n/locales/', import.meta.url);
+const locales = Object.fromEntries(
+  readdirSync(fileURLToPath(localesDir)).map((f) => [f.replace(/\.json$/, ''), JSON.parse(readFileSync(new URL(f, localesDir), 'utf8'))])
+);
+const english = Object.assign({}, ...Object.values(dicts).map((d) => d.en));
+
+function checkAgainst(en, table, name) {
+  assert.deepEqual(Object.keys(en).filter((k) => !(k in table)), [], `${name}: English keys missing`);
+  assert.deepEqual(Object.keys(table).filter((k) => !(k in en)), [], `${name}: keys English does not have`);
+  for (const [k, v] of Object.entries(en)) {
+    assert.equal(placeholders(table[k]), placeholders(v), `${name} ${k}: placeholders differ from English`);
+  }
+}
+
+test('every offered language has a dictionary, and every dictionary is offered', async () => {
+  const { UI_LANGUAGE_OPTIONS } = await import(new URL('../../src/constants/languageOptionsConstants.ts', import.meta.url));
+  assert.deepEqual(
+    UI_LANGUAGE_OPTIONS.map((l) => l.id.split('-')[0]).sort(),
+    ['en', ...LANGS, ...Object.keys(locales)].sort()
+  );
+});
+
+test('every downloaded language is complete and translated', () => {
+  for (const [lang, { ui }] of Object.entries(locales)) {
+    checkAgainst(english, ui, `${lang}.json`);
+    const left = Object.entries(ui).filter(([k, v]) => v === english[k] && looksLikeEnglishText(v) && !SAME_AS_ENGLISH_OK.has(k));
+    assert.deepEqual(left, [], `${lang}.json: left in English`);
+  }
+});
+
+// The chat's captions ship with the chat component: every language offered here
+// must have a table there.
+test('the installed chat component has captions for every offered language', async () => {
+  const { UI_LANGUAGE_OPTIONS } = await import(new URL('../../src/constants/languageOptionsConstants.ts', import.meta.url));
+  const dist = fileURLToPath(new URL('../../node_modules/@ethora/chat-component/dist/', import.meta.url));
+  const main = readdirSync(dist).filter((f) => /^main.*\.js$/.test(f)).map((f) => readFileSync(dist + f, 'utf8')).join('\n');
+  const tables = main.match(/"tabs\.chats":/g) ?? [];
+  assert.ok(tables.length >= UI_LANGUAGE_OPTIONS.length, `only ${tables.length} caption tables in the chat component`);
+  for (const { id } of UI_LANGUAGE_OPTIONS) assert.ok(main.includes(`"${id}"`), `${id} is not a language of the chat component`);
 });

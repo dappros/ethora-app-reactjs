@@ -4,6 +4,8 @@ import { refreshWithLogoutOnFatal } from '../authRefresh';
 import { phCapture } from '../posthog';
 import type { ComponentProps, CSSProperties } from 'react';
 import type { ModelApp, ModelCurrentUser, ModelOwnerSession } from '../models';
+import { isRtlLanguage } from '../constants/languageOptionsConstants';
+import { translateTo } from '../i18n/translate';
 import { getCachedTranslateLanguages } from '../utils/uiLanguage';
 import type { ResolvedUiTheme } from '../utils/uiTheme';
 import { env } from './env';
@@ -83,15 +85,22 @@ function buildE2eeConfig(
 }
 export const PUSH_CLICK_PATH = '/app/chat';
 
-const webNotificationsConfig: NonNullable<ChatConfig['pushNotifications']> = {
+// The banner's texts are English inside the component, so they are passed in.
+const webNotificationsConfig = (locale: string): NonNullable<ChatConfig['pushNotifications']> => ({
   enabled: true,
   vapidPublicKey: env.VITE_VAPID_PUBLIC_KEY,
   clickPath: PUSH_CLICK_PATH,
   permissionBanner: {
     enabled: true,
     showWhenBlocked: true,
+    position: isRtlLanguage(locale) ? 'bottom-left' : 'bottom-right',
+    enableTitle: translateTo(locale, 'uiLabels.push.enable'),
+    enableDescription: translateTo(locale, 'uiLabels.push.enableText'),
+    enableButtonLabel: translateTo(locale, 'uiLabels.push.enable'),
+    blockedTitle: translateTo(locale, 'uiLabels.push.blocked'),
+    blockedDescription: translateTo(locale, 'uiLabels.push.blockedText'),
   },
-};
+});
 // Domain-gated push config shared by the app. Consumed by the
 // chat-component's usePushNotifications hook (mounted in App so the
 // permission prompt fires right after login, not only on the Chats page).
@@ -162,8 +171,8 @@ function resolveLocale(locale?: string | null): string {
 //
 // `appTranslate` (store's uiLanguage, backend's user.appLanguage) drives
 // `config.i18n.locale` - the component's static captions. It is narrowed to
-// base language internally (i18n/strings.ts), and only en/fr/es/pt/ht/zh have
-// built-in tables; anything else renders English captions.
+// base language internally (i18n/strings.ts), which has a table for every
+// language this app offers.
 //
 // `chatTranslate` (store's chatLanguage, backend's user.chatLanguage) drives
 // `config.translates.readerLocale` - what incoming messages are translated
@@ -216,7 +225,13 @@ function buildTranslatesConfig(
   if (translateLanguages.length === 0) {
     return { enabled: false };
   }
-  return { mode: 'auto', ...extra, enabled: true };
+  return {
+    mode: 'auto',
+    ...extra,
+    enabled: true,
+    // What the component's own language pickers offer.
+    languages: [...translateLanguages],
+  };
 }
 
 // Dark surfaces come from the component's own `colorScheme` palette. Bubble,
@@ -371,7 +386,7 @@ export const buildEthoraBaseChatConfig = ({
       enabled: true,
       showInContext: true,
     },
-    pushNotifications: webNotificationsConfig,
+    pushNotifications: webNotificationsConfig(appLocale),
     eventHandlers: { onXmppEvent: handleXmppEvent },
     // Static UI localization + dynamic message translation, from the two
     // independent choices (see ChatLanguageInputs).
@@ -647,7 +662,7 @@ export function createChatConfig({
         },
       },
     },
-    pushNotifications: webNotificationsConfig,
+    pushNotifications: webNotificationsConfig(appLocale),
     i18n: { locale: appLocale },
     translates: buildTranslatesConfig(offeredTranslations, {
       readerLocale: chatLocale,

@@ -271,9 +271,9 @@ function PresetSwatch({ p, brandFallback }: { p: ReturnType<typeof getThemePrese
   return (
     <span className="relative block h-16 rounded-lg overflow-hidden border border-gray-200" style={{ background: '#fff' }} aria-hidden="true">
       <span className="block h-4" style={{ background: primary }} />
-      <span className="absolute left-2 top-6 h-2.5 w-10 rounded-full" style={{ background: other }} />
-      <span className="absolute right-2 top-10 h-2.5 w-8 rounded-full" style={{ background: own }} />
-      <span className="absolute left-2 bottom-1.5 size-3.5 rounded-full" style={{ background: launcher }} />
+      <span className="absolute start-2 top-6 h-2.5 w-10 rounded-full" style={{ background: other }} />
+      <span className="absolute end-2 top-10 h-2.5 w-8 rounded-full" style={{ background: own }} />
+      <span className="absolute start-2 bottom-1.5 size-3.5 rounded-full" style={{ background: launcher }} />
     </span>
   );
 }
@@ -331,7 +331,7 @@ function StyleTab({
                 onClick={() => edit({ ...p.fields }, 'chat')}
                 aria-pressed={active}
                 className={cn(
-                  'text-left p-1.5 rounded-xl border-2 transition-colors',
+                  'text-start p-1.5 rounded-xl border-2 transition-colors',
                   active ? 'border-brand-500' : 'border-transparent hover:border-gray-300'
                 )}
               >
@@ -444,7 +444,7 @@ function LayoutTab({ a, edit }: { a: AiWidgetAppearance; edit: Edit }) {
                 aria-pressed={active}
                 onClick={() => edit({ width: p.width, height: p.height }, 'chat')}
                 className={cn(
-                  'text-left px-3 py-2 rounded-xl border-2 transition-colors',
+                  'text-start px-3 py-2 rounded-xl border-2 transition-colors',
                   active ? 'border-brand-500 bg-brand-150' : 'border-gray-200 hover:border-gray-300'
                 )}
               >

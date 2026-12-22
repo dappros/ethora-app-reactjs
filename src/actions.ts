@@ -1,3 +1,5 @@
+import axios from 'axios';
+import { loadLanguage } from './i18n/loadLanguage';
 import { clearSectionMemory } from './utils/sectionMemory';
 import { markSessionKilled, refreshWithLogoutOnFatal } from './authRefresh';
 import {
@@ -37,7 +39,7 @@ import {
 import {
   UiLocale,
   canonicalizeLocale,
-  resolveAvailableLanguages,
+  interfaceLanguages,
 } from './constants/languageOptionsConstants';
 import { ModelAgent, ModelApp, ModelCurrentUser, ModelOwnerSession, ModelSuspensionNotice, OrderByType } from './models';
 import { clarityIdentify } from './clarity';
@@ -47,7 +49,7 @@ import { isBaseAppHost } from './utils/appHost';
 import { getFirebaseConfigFromString } from './utils/getFbConfig';
 import { siteAccountCookie } from './utils/siteAccountCookie';
 import { ACCOUNT_SUSPENDED_PATH, rememberSuspension } from './utils/suspension';
-import { resolveSessionUiLanguage } from './utils/uiLanguage';
+import { getUnsavedUiLanguage, resolveSessionUiLanguage, setUnsavedUiLanguage } from './utils/uiLanguage';
 
 const getState = useAppStore.getState;
 
@@ -141,13 +143,10 @@ export async function actionGetConfig(domainName?: string) {
   // get-config is now the ONLY place a language list arrives - the session
   // bootstrap stopped carrying a `languages` block. The same list feeds both
   // pickers with different narrowings: the interface can only offer locales the
-  // bundle ships dictionaries for (resolveAvailableLanguages drops the rest,
-  // since an unbundled one would render in English), while the chat picker
+  // bundle ships dictionaries for (see interfaceLanguages), while the chat picker
   // offers the list whole, because translating INTO a language does not require
   // the UI to render in it.
-  state.doSetAvailableLanguages(
-    resolveAvailableLanguages(translateLanguages).map((l) => l.id)
-  );
+  state.doSetAvailableLanguages(interfaceLanguages(translateLanguages));
 
   httpTokens.appJwt = result.appToken;
   state.doSetCurrentApp(app);
@@ -162,7 +161,7 @@ export async function actionGetConfig(domainName?: string) {
 // actionSetUiLanguage: the value came FROM the server, echoing it back would
 // be a pointless write on every page load.
 interface SessionLanguagePayload {
-  user?: { appLanguage?: string | null; chatLanguage?: string | null };
+  user?: { _id?: string; appLanguage?: string | null; chatLanguage?: string | null };
 }
 
 function applySessionLanguages(data: SessionLanguagePayload) {
@@ -173,8 +172,9 @@ function applySessionLanguages(data: SessionLanguagePayload) {
   // actionGetConfig already put in the store rather than re-deriving it here.
   const offered = state.availableLanguages;
 
+  const unsaved = getUnsavedUiLanguage(data?.user?._id ?? '');
   const next = resolveSessionUiLanguage(
-    data?.user?.appLanguage,
+    unsaved && offered.includes(unsaved) ? unsaved : data?.user?.appLanguage,
     // No install default arrives any more either; resolveSessionUiLanguage
     // falls through to the current value, then to the first offered locale.
     null,
@@ -182,7 +182,7 @@ function applySessionLanguages(data: SessionLanguagePayload) {
     state.uiLanguage
   );
   if (next !== state.uiLanguage) {
-    state.doSetUiLanguage(next);
+    applyUiLanguage(next).catch((e) => console.warn('[language] could not load', next, e));
   }
 
   // Chat language is adopted verbatim rather than defaulted: null means "never
@@ -199,18 +199,45 @@ function applySessionLanguages(data: SessionLanguagePayload) {
   state.doSetChatLanguage(storedChat || null);
 }
 
+// Download the dictionary if needed, then switch. When two switches overlap,
+// the later one wins whichever download ends first.
+let latestLanguage: UiLocale | null = null;
+async function applyUiLanguage(language: UiLocale) {
+  latestLanguage = language;
+  await loadLanguage(language);
+  if (latestLanguage === language) getState().doSetUiLanguage(language);
+}
+
+export class LanguageLoadError extends Error {}
+
 // User-initiated language change: apply it locally first so the UI switches
-// instantly, then persist it to the profile. A failed write is surfaced by the
-// caller - the local choice is kept either way, so a flaky network degrades to
-// the old localStorage-only behaviour rather than silently reverting the UI.
+// without waiting for the profile, then persist it. A failed write is surfaced
+// by the caller - the local choice is kept either way, so a flaky network
+// degrades to the old localStorage-only behaviour rather than silently
+// reverting the UI. A dictionary that cannot be downloaded throws
+// LanguageLoadError and changes nothing.
 export async function actionSetUiLanguage(language: UiLocale) {
   const state = getState();
-  state.doSetUiLanguage(language);
+  try {
+    await applyUiLanguage(language);
+  } catch (e) {
+    console.error('[language] could not load', language, e);
+    throw new LanguageLoadError(language);
+  }
 
   const currentUser = state.currentUser;
   if (!currentUser) return;
 
-  await httpUpdateUserLanguages({ appLanguage: language });
+  try {
+    await httpUpdateUserLanguages({ appLanguage: language });
+  } catch (e) {
+    // 422: this install's server does not list the language. Not an error for
+    // the user: the choice is kept in this browser.
+    if (!axios.isAxiosError(e) || e.response?.status !== 422) throw e;
+    setUnsavedUiLanguage(currentUser._id, language);
+    return;
+  }
+  setUnsavedUiLanguage(currentUser._id, null);
   state.doUpdateUser({ appLanguage: language });
 }
 

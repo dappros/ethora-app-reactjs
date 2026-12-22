@@ -13,6 +13,8 @@ import {
   type BillingPlan,
   type BillingPlanId,
 } from '../http';
+import { dateLocale } from '../utils/dateLocale';
+import { DisplayControls } from '../components/DisplayControls';
 
 // Hosted plans, bought per App through Stripe Checkout (backend
 // modules/billing). An App on Free sees the plan cards; a paid App sees its
@@ -37,7 +39,7 @@ function formatMoney(cents: number, currency: string) {
 }
 
 function formatDate(iso: string | null) {
-  return iso ? new Date(iso).toLocaleDateString() : '';
+  return iso ? new Date(iso).toLocaleDateString(dateLocale()) : '';
 }
 
 function fill(text: string, vars: Record<string, string | number>) {
@@ -145,7 +147,12 @@ export default function AdminBilling() {
 
   const header = (
     <div className="md:px-8 hidden md:flex flex-col justify-between items-stretch md:items-center md:flex-row md:min-h-[40px] gap-4">
-      <div className="font-varela mb-4 text-[24px] md:mb-0 md:text-[34px] leading-none">{t('adminBilling.title')}</div>
+      <div className="flex items-center gap-4">
+        <div className="font-varela mb-4 text-[24px] md:mb-0 md:text-[34px] leading-none">
+          {t('adminBilling.title')}
+        </div>
+        <DisplayControls />
+      </div>
     </div>
   );
 
@@ -299,7 +306,7 @@ export default function AdminBilling() {
                   <p className="text-sm text-gray-700 mb-6">
                     {fill(t('adminBilling.mauUsage'), {
                       used: selected.mau ?? '-',
-                      limit: selected.limits.mau === null ? t('adminBilling.unlimited') : selected.limits.mau.toLocaleString(),
+                      limit: selected.limits.mau === null ? t('adminBilling.unlimited') : selected.limits.mau.toLocaleString(dateLocale()),
                     })}
                   </p>
                   {selected.plan !== 'enterprise' && (

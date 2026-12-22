@@ -77,7 +77,7 @@ export const FlowMapView: React.FC<{
       </ul>
 
       <div className="overflow-auto rounded border bg-white dark:bg-gray-100" style={{ maxHeight: '65vh' }}>
-        <div className="relative" style={{ width: layout.width, height: layout.height }}>
+        <div dir="ltr" className="relative" style={{ width: layout.width, height: layout.height }}>
           <svg className="absolute inset-0" width={layout.width} height={layout.height} aria-hidden>
             <defs>
               {['brand', 'gray', 'red'].map((k) => (

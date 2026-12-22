@@ -18,6 +18,7 @@ import {
   httpTestFlowWebhook,
 } from '../../../../http';
 import { useTranslation } from '../../../../i18n/useTranslation';
+import { dateLocale } from '../../../../utils/dateLocale';
 
 const PAGE = 25;
 
@@ -249,27 +250,27 @@ export const FlowSubmissions: React.FC<{ agentId: string; flowKeys: string[]; is
         <div>
           <table className="hidden md:table w-full text-sm" data-testid="flows-subs-table">
             <thead>
-              <tr className="text-left text-xs text-gray-500">
-                <th className="py-1 pr-3 font-medium">{t('agentPanels.subsCompleted')}</th>
-                <th className="py-1 pr-3 font-medium">{t('agentPanels.subsFlow')}</th>
-                <th className="py-1 pr-3 font-medium">{t('agentPanels.subsAnswers')}</th>
-                <th className="py-1 pr-3 font-medium">{t('agentPanels.subsDelivery')}</th>
+              <tr className="text-start text-xs text-gray-500">
+                <th className="py-1 pe-3 font-medium">{t('agentPanels.subsCompleted')}</th>
+                <th className="py-1 pe-3 font-medium">{t('agentPanels.subsFlow')}</th>
+                <th className="py-1 pe-3 font-medium">{t('agentPanels.subsAnswers')}</th>
+                <th className="py-1 pe-3 font-medium">{t('agentPanels.subsDelivery')}</th>
                 <th />
               </tr>
             </thead>
             <tbody>
               {items.map((s) => (
                 <tr key={s.id} className="border-t align-top dark:border-gray-700" data-testid="flows-subs-row">
-                  <td className="py-2 pr-3 whitespace-nowrap">{s.completedAt ? new Date(s.completedAt).toLocaleString() : ''}</td>
-                  <td className="py-2 pr-3 font-mono text-xs">{s.flow}</td>
-                  <td className="py-2 pr-3">
+                  <td className="py-2 pe-3 whitespace-nowrap">{s.completedAt ? new Date(s.completedAt).toLocaleString(dateLocale()) : ''}</td>
+                  <td className="py-2 pe-3 font-mono text-xs">{s.flow}</td>
+                  <td className="py-2 pe-3">
                     <Answers s={s} />
                   </td>
-                  <td className="py-2 pr-3">
+                  <td className="py-2 pe-3">
                     <DeliveryBadge s={s} />
                   </td>
-                  <td className="py-2 text-right whitespace-nowrap">
-                    <button type="button" className="text-xs underline mr-2 disabled:opacity-40" disabled={isDisabled || !hook.enabled} onClick={() => void pushRows([s.id])}>
+                  <td className="py-2 text-end whitespace-nowrap">
+                    <button type="button" className="text-xs underline me-2 disabled:opacity-40" disabled={isDisabled || !hook.enabled} onClick={() => void pushRows([s.id])}>
                       {t('agentPanels.subsPush')}
                     </button>
                     <button type="button" className="text-xs underline text-red-700 dark:text-red-400 disabled:opacity-40" disabled={isDisabled} onClick={() => void remove(s.id)}>
@@ -284,7 +285,7 @@ export const FlowSubmissions: React.FC<{ agentId: string; flowKeys: string[]; is
             {items.map((s) => (
               <li key={s.id} className="rounded border p-3 space-y-2 dark:border-gray-700" data-testid="flows-subs-card">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs text-gray-500">{s.completedAt ? new Date(s.completedAt).toLocaleString() : ''}</span>
+                  <span className="text-xs text-gray-500">{s.completedAt ? new Date(s.completedAt).toLocaleString(dateLocale()) : ''}</span>
                   <DeliveryBadge s={s} />
                 </div>
                 <div className="font-mono text-xs">{s.flow}</div>

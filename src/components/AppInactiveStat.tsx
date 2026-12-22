@@ -68,7 +68,7 @@ export function AppInactiveStat({ lastActivityAt }: Props) {
         title={tooltip}
         className="flex items-center text-gray-500 font-sans text-xs min-h-[40px] md:min-h-0 px-2 -my-3 md:my-0"
       >
-        <span className="mr-2">{t('applicationPreview.stats.inactiveLabel')}</span>
+        <span className="me-2">{t('applicationPreview.stats.inactiveLabel')}</span>
         <IconInfo />
       </button>
       <div className={classNames('font-sans text-sm text-center', valueClass[level])}>{text}</div>
@@ -76,7 +76,7 @@ export function AppInactiveStat({ lastActivityAt }: Props) {
         <div
           id={tipId}
           role="tooltip"
-          className="absolute z-20 top-full mt-1 right-0 w-[220px] max-w-[70vw] p-2 font-sans text-[12px] leading-snug text-left text-black bg-white rounded-lg shadow border border-gray-200"
+          className="absolute z-20 top-full mt-1 end-0 w-[220px] max-w-[70vw] p-2 font-sans text-[12px] leading-snug text-start text-black bg-white rounded-lg shadow border border-gray-200"
         >
           {tooltip}
         </div>

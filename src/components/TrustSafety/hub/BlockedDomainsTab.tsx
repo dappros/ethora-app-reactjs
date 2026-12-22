@@ -137,7 +137,7 @@ export function BlockedDomainsTab() {
                 </span>
                 <Link
                   to={`/app/admin/apps/${encodeURIComponent(row.appId)}/settings`}
-                  className="ml-auto text-xs text-brand-500 underline"
+                  className="ms-auto text-xs text-brand-500 underline"
                 >
                   {t('tsHub.domains.appSettings')}
                 </Link>

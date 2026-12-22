@@ -1,6 +1,8 @@
+import { dayFormat } from '../utils/dateLocale';
 import classNames from 'classnames';
 import { DateTime, Duration } from 'luxon';
 import { ReactElement, useEffect, useMemo, useState } from 'react';
+import { ar, enUS, es, fr, id, it, ja, ko, ptBR, tr, uk, vi, zhCN } from 'date-fns/locale';
 import { DateRange } from 'react-date-range';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 
@@ -23,6 +25,10 @@ import './AppStatistics.scss';
 import { Loading } from '../components/Loading';
 import { useTranslation } from '../i18n/useTranslation';
 import MailOutlineIcon from '@mui/icons-material/MailOutline';
+
+// Month and weekday names of the date picker (react-date-range takes a
+// date-fns locale; date-fns is its peer dependency).
+const CALENDAR_LOCALES = { en: enUS, zh: zhCN, es, ar, pt: ptBR, uk, ja, tr, vi, ko, id, fr, it };
 
 // Data
 // `name` stays a fixed English identifier - it's compared against itself
@@ -73,7 +79,7 @@ const PERIOD_LABEL_KEYS: Record<string, string> = {
 };
 
 export const AppStatistics = (): ReactElement => {
-  const { t, locale } = useTranslation();
+  const { t, language, locale } = useTranslation();
   const { appId } = useParams<string>();
   const [searchParams, setSearchParams] = useSearchParams();
 
@@ -226,10 +232,10 @@ export const AppStatistics = (): ReactElement => {
 
     if (timePeriod !== 'Select period') {
       const startDateFormatted = DateTime.fromISO(dates.startDate).toFormat(
-        'dd MMM yyyy'
+        dayFormat()
       );
       const endDateFormatted = DateTime.fromISO(dates.endDate).toFormat(
-        'dd MMM yyyy'
+        dayFormat()
       );
       formattedPeriod = `${t(PERIOD_LABEL_KEYS[timePeriod] ?? timePeriod)} (${startDateFormatted} - ${endDateFormatted})`;
     }
@@ -284,7 +290,7 @@ export const AppStatistics = (): ReactElement => {
       });
 
       setTimePeriod(
-        `${DateTime.fromJSDate(dateRange[0].startDate).toFormat('dd MMM yyyy')} - ${DateTime.fromJSDate(dateRange[0].endDate).toFormat('dd MMM yyyy')}`
+        `${DateTime.fromJSDate(dateRange[0].startDate).toFormat(dayFormat())} - ${DateTime.fromJSDate(dateRange[0].endDate).toFormat(dayFormat())}`
       );
       setCustomRangeVisible(false);
     }
@@ -341,7 +347,7 @@ export const AppStatistics = (): ReactElement => {
                 {customRangeVisible &&
                 dateRange[0].startDate &&
                 dateRange[0].endDate
-                  ? `${DateTime.fromJSDate(dateRange[0].startDate).toFormat('dd MMM yyyy')} - ${DateTime.fromJSDate(dateRange[0].endDate).toFormat('dd MMM yyyy')}`
+                  ? `${DateTime.fromJSDate(dateRange[0].startDate).toFormat(dayFormat())} - ${DateTime.fromJSDate(dateRange[0].endDate).toFormat(dayFormat())}`
                   : t(PERIOD_LABEL_KEYS[timePeriod] ?? timePeriod)}
               </span>
               <span
@@ -364,7 +370,7 @@ export const AppStatistics = (): ReactElement => {
                         : 'text-gray-700'
                     )}
                   >
-                    <div className="w-4 mr-2 flex items-center justify-center">
+                    <div className="w-4 me-2 flex items-center justify-center">
                       {option === timePeriod && (
                         <span className=" text-brand-500">&#10003;</span>
                       )}
@@ -378,6 +384,7 @@ export const AppStatistics = (): ReactElement => {
             {customRangeVisible && (
               <div className="absolute top-16 z-20 bg-white border border-gray-200 rounded-xl p-3 pt-0 shadow-lg">
                 <DateRange
+                  locale={CALENDAR_LOCALES[language]}
                   maxDate={new Date()}
                   editableDateInputs={true}
                   onChange={(item) =>
@@ -426,10 +433,10 @@ export const AppStatistics = (): ReactElement => {
           </Link>
         </div>
       </div>
-      {exportError && <p className="mt-2 text-right text-xs text-red-700" role="alert" data-testid="stat-export-error">{exportError}</p>}
+      {exportError && <p className="mt-2 text-end text-xs text-red-700" role="alert" data-testid="stat-export-error">{exportError}</p>}
 
       <div className="flex flex-col md:flex-row mt-4 ">
-        <div className="md:w-1/4 mb-4 pr-4 md:mb-0 border-b md:border-b-0 md:border-r border-gray-200">
+        <div className="md:w-1/4 mb-4 pe-4 md:mb-0 border-b md:border-b-0 md:border-e border-gray-200">
           <ul className="space-y-2 flex justify-between items-center md:block overflow-x-auto scrollbar-hide">
             {tabs.map((tab, index) => (
               <li
@@ -468,9 +475,9 @@ export const AppStatistics = (): ReactElement => {
           </ul>
         </div>
 
-        <div className="md:w-3/4 md:pl-4">
+        <div className="md:w-3/4 md:ps-4">
           <div className={classNames(
-            "flex items-center space-x-2",
+            "flex items-center space-x-2 rtl:space-x-reverse",
             isLoading? "opacity-40" : "opacity-100"
           )}>
             <div>

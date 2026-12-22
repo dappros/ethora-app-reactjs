@@ -6,11 +6,13 @@ import { setLicenseStatus, useLicenseStatus } from '../hooks/useLicenseStatus';
 import { useTranslation } from '../i18n/useTranslation';
 import type { LicenseStatus } from '../models';
 import { useAppStore } from '../store/useAppStore';
+import { dateLocale } from '../utils/dateLocale';
+import { DisplayControls } from '../components/DisplayControls';
 
 function fmtDate(iso: string | null | undefined) {
   if (!iso) return '-';
   const d = new Date(iso);
-  return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString();
+  return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString(dateLocale());
 }
 
 const STATE_CLASS: Record<LicenseStatus['state'], string> = {
@@ -223,8 +225,11 @@ export default function AdminLicense() {
   return (
     <div className="grid grid-rows-[auto,_1fr] gap-4 h-full">
       <div className="md:px-8 hidden md:flex flex-col justify-between items-stretch md:items-center md:flex-row md:min-h-[40px] gap-4">
-        <div className="font-varela mb-4 text-[24px] md:mb-0 md:text-[34px] leading-none">
-          {t('adminLicense.title')}
+        <div className="flex items-center gap-4">
+          <div className="font-varela mb-4 text-[24px] md:mb-0 md:text-[34px] leading-none">
+            {t('adminLicense.title')}
+          </div>
+          <DisplayControls />
         </div>
       </div>
 

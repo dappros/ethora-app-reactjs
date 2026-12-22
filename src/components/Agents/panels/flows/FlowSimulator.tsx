@@ -203,7 +203,7 @@ export const FlowSimulator: React.FC<{
           if (e.from === 'visitor') {
             return (
               <div key={e.id} className="flex justify-end">
-                <div className="max-w-[80%] whitespace-pre-wrap rounded-2xl rounded-br-sm bg-brand-500 px-3 py-2 text-sm text-white">{e.text}</div>
+                <div className="max-w-[80%] whitespace-pre-wrap rounded-2xl rounded-ee-sm bg-brand-500 px-3 py-2 text-sm text-white">{e.text}</div>
               </div>
             );
           }
@@ -212,7 +212,7 @@ export const FlowSimulator: React.FC<{
             return (
               <div key={e.id} className="flex justify-start">
                 <div className="max-w-[80%] space-y-2">
-                  <div className="whitespace-pre-wrap rounded-2xl rounded-bl-sm border bg-white px-3 py-2 text-sm">{e.text}</div>
+                  <div className="whitespace-pre-wrap rounded-2xl rounded-es-sm border bg-white px-3 py-2 text-sm">{e.text}</div>
                   {e.buttons.length > 0 && (
                     <div className="flex flex-wrap gap-1.5">
                       {e.buttons.map((b) => (
@@ -235,7 +235,7 @@ export const FlowSimulator: React.FC<{
           if (e.from === 'llm') {
             return (
               <div key={e.id} className="flex justify-start" data-testid="flows-try-llm">
-                <div className="max-w-[80%] rounded-2xl rounded-bl-sm border border-dashed border-gray-400 px-3 py-2 text-sm italic text-gray-500">
+                <div className="max-w-[80%] rounded-2xl rounded-es-sm border border-dashed border-gray-400 px-3 py-2 text-sm italic text-gray-500">
                   {t('agentPanels.flowsTryAgentAnswers')}
                   {e.reason === 'aside' && <span className="mt-1 block not-italic text-[11px]">{t('agentPanels.flowsTryAside')}</span>}
                   {e.reason === 'handoff' && (

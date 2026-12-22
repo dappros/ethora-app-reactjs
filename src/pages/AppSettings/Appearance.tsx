@@ -146,7 +146,7 @@ export function Appearance({
                 {t('appSettingsAppearance.logoLabel')}
               </div>
               <div className="flex items-center mb-2">
-                <span className="text-xs inline-block ml-auto text-gray-500">
+                <span className="text-xs inline-block ms-auto text-gray-500">
                   {t('appSettingsAppearance.logoRecommendedSize')}
                 </span>
               </div>

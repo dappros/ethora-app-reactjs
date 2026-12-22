@@ -57,7 +57,7 @@ export function SiteGuide({ appId }: { appId: string }) {
       <p className="mt-3 text-sm text-gray-600">{t('community.guide.path.then').replace('{url}', 'https://example.com/community')}</p>
 
       <h3 className="mt-6 text-sm font-semibold">{t('community.guide.lessons')}</h3>
-      <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-gray-600">
+      <ul className="mt-1 list-disc space-y-1 ps-5 text-sm text-gray-600">
         <li>{t('community.guide.lesson.cache')}</li>
         <li>{t('community.guide.lesson.inject')}</li>
         <li>{t('community.guide.lesson.slash')}</li>

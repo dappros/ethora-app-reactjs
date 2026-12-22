@@ -192,7 +192,7 @@ export function WidgetPreview({ appearance: a, botName, botAvatar, mode, onModeC
             {botRow(a.greetingMessage || t('aiWidgetAppearance.previewGreeting'))}
             <div style={bubble(true)}>{t('aiWidgetAppearance.previewVisitorMessage')}</div>
             {botRow(t('aiWidgetAppearance.previewBotReply'))}
-            <div className="flex items-center gap-1 pl-9" aria-hidden="true">
+            <div className="flex items-center gap-1 ps-9" aria-hidden="true">
               {[0, 1, 2].map((i) => (
                 <span key={i} className="size-1.5 rounded-full aw-typing" style={{ background: '#9aa4b2', animationDelay: `${i * 0.2}s` }} />
               ))}
@@ -294,7 +294,7 @@ export function WidgetPreview({ appearance: a, botName, botAvatar, mode, onModeC
           {['#ff5f57', '#febc2e', '#28c840'].map((c) => (
             <span key={c} className="size-2.5 rounded-full" style={{ background: c }} />
           ))}
-          <span className="ml-2 flex-1 max-w-[220px] h-5 rounded-md text-[10px] leading-5 px-2 truncate" style={{ background: '#fff', color: '#8a94a1' }}>
+          <span className="ms-2 flex-1 max-w-[220px] h-5 rounded-md text-[10px] leading-5 px-2 truncate" style={{ background: '#fff', color: '#8a94a1' }}>
             yourwebsite.com
           </span>
         </div>

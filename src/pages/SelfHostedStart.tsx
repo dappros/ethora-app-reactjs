@@ -1,3 +1,4 @@
+import { DisplayControls } from '../components/DisplayControls';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { BookACallModal } from '../components/modal/BookACallModal';
@@ -31,8 +32,11 @@ export default function SelfHostedStart() {
 
   return (
     <main className="mx-auto w-full max-w-4xl overflow-y-auto p-4 md:p-8">
-      <Link className="text-sm text-brand-500 underline" to="/app/admin/start">← {t('startProject.back')}</Link>
-      <h1 className="mt-4 text-2xl font-semibold md:text-3xl">{t('selfHosted.title')}</h1>
+      <Link className="text-sm text-brand-500 underline" to="/app/admin/start"><span aria-hidden="true" className="inline-block rtl:-scale-x-100">←</span> {t('startProject.back')}</Link>
+      <div className="mt-4 flex items-center gap-4">
+        <h1 className="text-2xl font-semibold md:text-3xl">{t('selfHosted.title')}</h1>
+        <DisplayControls />
+      </div>
       <p className="mt-3 max-w-2xl text-gray-600">{t('onboarding.selfHosted.intro')}</p>
       <ol className="mt-6 grid gap-3 md:grid-cols-3">
         {(['requirements', 'install', 'verify'] as const).map((step, index) => (

@@ -3,7 +3,7 @@ import {
   UiLocale,
   canonicalizeLocale,
   isUiLocale,
-  resolveAvailableLanguages,
+  interfaceLanguages,
   toBaseLanguage,
 } from '../constants/languageOptionsConstants';
 
@@ -67,7 +67,7 @@ export function getCachedAvailableLanguages(): readonly UiLocale[] {
     if (raw) {
       const parsed = JSON.parse(raw);
       if (Array.isArray(parsed)) {
-        return resolveAvailableLanguages(parsed.map(String)).map((l) => l.id);
+        return interfaceLanguages(parsed.map(String));
       }
     }
   } catch {
@@ -133,6 +133,29 @@ export function setPreferredUiLanguage(locale: UiLocale): void {
     localStorage.setItem(UI_LANGUAGE_LS_KEY, locale);
   } catch {
     // private mode / quota exceeded - non-fatal, just lose persistence.
+  }
+}
+
+// A language the server refused to store (it only accepts the languages of its
+// own list). It is kept in this browser, for this user, and wins over the older
+// choice still in the profile; the next choice the server accepts clears it.
+const UNSAVED_UI_LANGUAGE_LS_KEY = 'uiLanguageUnsaved-538';
+
+export function getUnsavedUiLanguage(userId: string): UiLocale | null {
+  try {
+    const stored = JSON.parse(localStorage.getItem(UNSAVED_UI_LANGUAGE_LS_KEY) || 'null');
+    return stored?.userId === userId && isUiLocale(stored.locale) ? stored.locale : null;
+  } catch {
+    return null;
+  }
+}
+
+export function setUnsavedUiLanguage(userId: string, locale: UiLocale | null): void {
+  try {
+    if (locale) localStorage.setItem(UNSAVED_UI_LANGUAGE_LS_KEY, JSON.stringify({ userId, locale }));
+    else localStorage.removeItem(UNSAVED_UI_LANGUAGE_LS_KEY);
+  } catch {
+    // private mode / quota exceeded - the choice lasts until the reload.
   }
 }
 

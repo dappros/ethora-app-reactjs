@@ -46,7 +46,7 @@ export function SimpleMarkdown({ text }: { text: string }) {
     if (!list) return;
     const k = `l${blocks.length}`;
     const items = list.items.map((it, i) => <li key={i}>{inline(it, `${k}-${i}`)}</li>);
-    blocks.push(list.ordered ? <ol key={k} className="list-decimal pl-5">{items}</ol> : <ul key={k} className="list-disc pl-5">{items}</ul>);
+    blocks.push(list.ordered ? <ol key={k} className="list-decimal ps-5">{items}</ol> : <ul key={k} className="list-disc ps-5">{items}</ul>);
     list = null;
   };
   for (const raw of lines) {

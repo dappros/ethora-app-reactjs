@@ -13,7 +13,7 @@ export function PrivacyData() {
     useVisibilitySetting('isProfileOpen');
 
   return (
-    <div className="md:ml-4 flex flex-col gap-8">
+    <div className="md:ms-4 flex flex-col gap-8">
       <section>
         <ProfileVisibility value={isProfileOpen} onChange={setIsProfileOpen} />
       </section>

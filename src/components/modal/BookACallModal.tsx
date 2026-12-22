@@ -18,13 +18,13 @@ export function BookACallModal({ onClose }: Props) {
     >
       <DialogPanel className="relative bg-white rounded-3xl m-8 p-6 md:p-8 w-[90%] md:w-[560px] max-h-[90vh] overflow-y-auto">
         <button
-          className="absolute top-[20px] right-[20px]"
+          className="absolute top-[20px] end-[20px]"
           onClick={onClose}
           aria-label={t('bookACallModal.closeLabel')}
         >
           <IconClose />
         </button>
-        <div className="font-varela text-[20px] md:text-[24px] mb-4 pr-8">
+        <div className="font-varela text-[20px] md:text-[24px] mb-4 pe-8">
           {t('bookACallModal.title')}
         </div>
         {/* HubspotForm handles the "not configured on this install" case

@@ -44,6 +44,7 @@ import { aiUsageKindLabel } from '../components/Statistics/aiUsageKinds';
 import { useTranslation } from '../i18n/useTranslation';
 import { ModelAgent, ModelBotInstance } from '../models';
 import { useAppStore } from '../store/useAppStore';
+import { DisplayControls } from '../components/DisplayControls';
 
 // (TestMessageModal is defined below.)
 
@@ -266,7 +267,7 @@ export default function AgentSettings() {
         onChange={handleTabChange}
       >
         <ScrollHint className="lg:contents">
-        <TabList className="flex flex-row lg:flex-col hide-scroll lg:mb-0 border-b border-gray-200 lg:border-b-0 lg:pr-4 overflow-auto lg:border-r lg:border-gray-200">
+        <TabList className="flex flex-row lg:flex-col hide-scroll lg:mb-0 border-b border-gray-200 lg:border-b-0 lg:pe-4 overflow-auto lg:border-e lg:border-gray-200">
           <SidebarSections selectedIndex={selectedIndex} />
         </TabList>
         </ScrollHint>
@@ -564,6 +565,7 @@ const Header: React.FC<{
             {defaultBotInstance.status === 'on' ? t('agentSettings.stop') : t('agentSettings.start')}
           </button>
         )}
+        <DisplayControls />
       </div>
     </div>
   );
@@ -586,7 +588,7 @@ const SidebarSections: React.FC<{ selectedIndex: number }> = ({ selectedIndex: _
               key={label}
               className={({ selected }) =>
                 classNames(
-                  'text-left px-3 py-2 rounded text-sm whitespace-nowrap focus:outline-none',
+                  'text-start px-3 py-2 rounded text-sm whitespace-nowrap focus:outline-none',
                   selected ? 'bg-brand-50 text-brand-500 font-semibold' : 'text-gray-700 hover:bg-gray-100'
                 )
               }

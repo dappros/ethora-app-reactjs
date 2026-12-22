@@ -23,7 +23,7 @@ export function CryptoRewards({ coinName, setCoinName }: Props) {
           >
             <HelpOutlineIcon
               sx={{ width: '20px', height: '20px' }}
-              className=" ml-2 text-gray-500 cursor-pointer"
+              className=" ms-2 text-gray-500 cursor-pointer"
             />
           </Tooltip>
         </div>

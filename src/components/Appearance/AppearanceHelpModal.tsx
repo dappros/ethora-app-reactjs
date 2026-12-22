@@ -33,13 +33,13 @@ export function AppearanceHelpModal({ onClose }: Props) {
     >
       <DialogPanel className="p-6 sm:p-8 bg-white rounded-3xl w-full max-w-[560px] m-4 relative max-h-[calc(100vh-32px)] overflow-y-auto">
         <button
-          className="absolute top-[15px] right-[15px]"
+          className="absolute top-[15px] end-[15px]"
           onClick={onClose}
           aria-label={t('appSettingsAppearance.helpClose')}
         >
           <IconClose />
         </button>
-        <DialogTitle className="font-varela text-[20px] md:text-[24px] mb-2 pr-8">
+        <DialogTitle className="font-varela text-[20px] md:text-[24px] mb-2 pe-8">
           {t('appSettingsAppearance.helpTitle')}
         </DialogTitle>
         <p className="font-sans text-sm text-gray-500 mb-6">

@@ -20,9 +20,9 @@ export const Error403Page = ({ navigateUrl, forApp = false }: Error403PageProps)
       navigateUrl={navigateUrl}
     >
       {forApp && (
-        <div className="mb-8 max-w-md rounded-2xl bg-gray-100 p-4 text-left text-sm">
+        <div className="mb-8 max-w-md rounded-2xl bg-gray-100 p-4 text-start text-sm">
           <div className="font-semibold mb-2">{t('error403.appStepsTitle')}</div>
-          <ol className="list-decimal pl-5 space-y-1 text-gray-700">
+          <ol className="list-decimal ps-5 space-y-1 text-gray-700">
             <li>{t('error403.appStep1')}</li>
             <li>{t('error403.appStep2')}</li>
             <li>{t('error403.appStep3')}</li>

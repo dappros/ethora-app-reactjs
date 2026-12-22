@@ -1,6 +1,7 @@
 // Widget conversations: response types and helpers shared by the AI Widget
 // tab's Conversations history and Users > Visitors.
 import { httpV2 } from '../../http';
+import { dateLocale } from '../../utils/dateLocale';
 
 // Server response shape — matches the listWidgetConversationsService
 // envelope. Kept minimal (no shared types module yet); when more views
@@ -75,7 +76,7 @@ export function formatDate(value?: string): string {
   try {
     const d = new Date(value);
     if (Number.isNaN(d.getTime())) return value;
-    return d.toLocaleString();
+    return d.toLocaleString(dateLocale());
   } catch {
     return value;
   }

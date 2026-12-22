@@ -1,3 +1,4 @@
+import { dayFormat } from '../utils/dateLocale';
 import { logoutService } from '@ethora/chat-component';
 import { Dialog, DialogPanel } from '@headlessui/react';
 import AddIcon from '@mui/icons-material/Add';
@@ -23,6 +24,7 @@ import { deleteDocuments, getDocuments, httpLogout } from '../http';
 import { useTranslation } from '../i18n/useTranslation';
 import { ModelCurrentUser } from '../models';
 import { useAppStore } from '../store/useAppStore';
+import { DisplayControls } from '../components/DisplayControls';
 
 function ProfileSection({
   title,
@@ -108,15 +110,18 @@ export default function Profile() {
   return (
     <div className="grid grid-rows-[auto,_1fr] gap-4 h-full">
       <div className="md:px-8 hidden md:flex flex-col justify-between items-stretch md:items-center md:flex-row md:min-h-[40px]">
-        <div className="font-varela mb-4 text-[24px] md:mb-0 md:text-[34px] leading-none">
-          {t('nav.profile')}
+        <div className="flex items-center gap-4">
+          <div className="font-varela mb-4 text-[24px] md:mb-0 md:text-[34px] leading-none">
+            {t('nav.profile')}
+          </div>
+          <DisplayControls />
         </div>
       </div>
       <div className="rounded-2xl bg-white px-4 h-full grid grid-rows-[72px,_1fr]">
         <div className="flex justify-end">
           <div className="flex items-center justify-center">
             <button
-              className="mr-4 rounded-xl w-[40px] h-[40px] flex items-center justify-center hover:bg-brand-hover"
+              className="me-4 rounded-xl w-[40px] h-[40px] flex items-center justify-center hover:bg-brand-hover"
               onClick={() => setShowQr(true)}
             >
               <IconQr />
@@ -163,7 +168,7 @@ export default function Profile() {
               action={
                 <button
                   onClick={() => setShowNewDocModal(true)}
-                  className="inline-flex items-center gap-1 rounded-xl bg-brand-500 hover:bg-brand-darker text-white font-sans text-sm font-medium pl-2.5 pr-3.5 py-2 transition-colors"
+                  className="inline-flex items-center gap-1 rounded-xl bg-brand-500 hover:bg-brand-darker text-white font-sans text-sm font-medium ps-2.5 pe-3.5 py-2 transition-colors"
                 >
                   <AddIcon sx={{ fontSize: 18 }} />
                   {t('profile.addDocument')}
@@ -185,7 +190,7 @@ export default function Profile() {
                           {el.documentName}
                         </div>
                         <div className="font-sans text-xs text-gray-500">
-                          {DateTime.fromISO(el.createdAt).toFormat('dd LLL yyyy, t')}
+                          {DateTime.fromISO(el.createdAt).toFormat(dayFormat(', t'))}
                         </div>
                       </div>
                       <button
@@ -254,7 +259,7 @@ export default function Profile() {
         >
           <DialogPanel className="p-4 sm:p-8 bg-white rounded-3xl w-full max-w-[640px] m-8 relative">
             <button
-              className="absolute top-[15px] right-[15px] "
+              className="absolute top-[15px] end-[15px] "
               onClick={() => setShowDelete(false)}
             >
               <IconClose />

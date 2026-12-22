@@ -115,7 +115,7 @@ export function SettingRow({ setting: s, value, disabled, locked, onChange, erro
             ? t('serverSettings.kind.live')
             : t('serverSettings.kind.restart').replace('{scope}', t(`serverSettings.scope.${s.scope}`))}
           {s.restartPending && (
-            <span className="ml-2 inline-block rounded-full bg-amber-100 text-amber-900 px-2 py-0.5 text-[11px] font-semibold">
+            <span className="ms-2 inline-block rounded-full bg-amber-100 text-amber-900 px-2 py-0.5 text-[11px] font-semibold">
               {t('serverSettings.restartPending')}
             </span>
           )}

@@ -7,6 +7,7 @@
 // the access-level rule the server enforces; each row links to the App's
 // Users page with its Suspended view. The IPs action (section 15) opens the
 // addresses the account was seen from, to block sign-ups from them.
+import { dayFormat } from '../../../utils/dateLocale';
 import { DateTime } from 'luxon';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
@@ -35,7 +36,7 @@ import { UserIpsDialog } from './UserIpsDialog';
 const formatDate = (iso?: string | null) => {
   if (!iso) return '';
   const d = DateTime.fromISO(iso);
-  return d.isValid ? d.toFormat('dd LLL yyyy t') : '';
+  return d.isValid ? d.toFormat(dayFormat(' t')) : '';
 };
 
 const nameOf = (u: TsSuspendedUser) => `${u.firstName || ''} ${u.lastName || ''}`.trim() || u.email || u._id;
@@ -177,7 +178,7 @@ export function SuspendedUsersTab() {
         <div className="relative overflow-x-auto rounded-2xl border border-gray-200">
           <table className="w-full min-w-[920px] text-sm">
             <thead>
-              <tr className="text-left text-[12px] text-gray-500 border-b border-gray-200">
+              <tr className="text-start text-[12px] text-gray-500 border-b border-gray-200">
                 <th className="py-2 px-3 font-normal">{t('tsHub.suspended.col.user')}</th>
                 <th className="py-2 px-3 font-normal">{t('tsHub.suspended.col.app')}</th>
                 <th className="py-2 px-3 font-normal">{t('tsHub.suspended.col.reason')}</th>
@@ -243,7 +244,7 @@ export function SuspendedUsersTab() {
                         <span className="text-gray-500">{t('tsHub.suspended.contentUnknown')}</span>
                       )}
                     </td>
-                    <td className="py-2 px-3 text-right">
+                    <td className="py-2 px-3 text-end">
                       <div className="flex flex-wrap items-center justify-end gap-2">
                         <button
                           type="button"

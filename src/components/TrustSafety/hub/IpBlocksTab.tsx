@@ -457,7 +457,7 @@ export function IpBlocksTab() {
         <div className="relative overflow-x-auto rounded-2xl border border-gray-200">
           <table className="w-full min-w-[980px] text-sm">
             <thead>
-              <tr className="text-left text-[12px] text-gray-500 border-b border-gray-200">
+              <tr className="text-start text-[12px] text-gray-500 border-b border-gray-200">
                 <th className="py-2 px-3 font-normal">
                   {t('tsHub.ipBlocks.col.ip')}
                 </th>
@@ -473,7 +473,7 @@ export function IpBlocksTab() {
                 <th className="py-2 px-3 font-normal">
                   {t('tsHub.ipBlocks.col.source')}
                 </th>
-                <th className="py-2 px-3 font-normal text-right">
+                <th className="py-2 px-3 font-normal text-end">
                   {t('tsHub.ipBlocks.col.hits')}
                 </th>
                 <th className="py-2 px-3 font-normal whitespace-nowrap">
@@ -518,7 +518,7 @@ export function IpBlocksTab() {
                     <td className="py-2 px-3 text-xs break-all max-w-[200px]">
                       {b.sourceEmail || (b.sourceUserId ? b.sourceUserId : '-')}
                     </td>
-                    <td className="py-2 px-3 text-right tabular-nums">
+                    <td className="py-2 px-3 text-end tabular-nums">
                       {typeof b.hits === 'number' ? b.hits : 0}
                     </td>
                     <td className="py-2 px-3 text-xs whitespace-nowrap tabular-nums">
@@ -538,7 +538,7 @@ export function IpBlocksTab() {
                           : t('tsHub.ipBlocks.status.expired')}
                       </span>
                     </td>
-                    <td className="py-2 px-3 text-right whitespace-nowrap">
+                    <td className="py-2 px-3 text-end whitespace-nowrap">
                       <button
                         type="button"
                         className={BUTTON_DANGER}

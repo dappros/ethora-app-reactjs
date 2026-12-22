@@ -49,7 +49,7 @@ export function LanguageModal<T extends string>({
           <div className="font-varela text-[18px] sm:text-[24px]">
             {title ?? t('language.select')}
           </div>
-          <button onClick={onClose} aria-label="Close">
+          <button onClick={onClose} aria-label={t('uiLabels.close')}>
             <IconClose />
           </button>
         </div>
@@ -61,7 +61,7 @@ export function LanguageModal<T extends string>({
                 key={lang.id}
                 onClick={() => onSelect(lang.id)}
                 className={cn(
-                  'flex items-center justify-between w-full text-left px-4 py-3 rounded-xl hover:bg-brand-hover',
+                  'flex items-center justify-between w-full text-start px-4 py-3 rounded-xl hover:bg-brand-hover',
                   selected && 'bg-brand-150'
                 )}
               >

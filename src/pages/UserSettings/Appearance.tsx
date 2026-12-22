@@ -8,7 +8,7 @@ export function Appearance() {
   const hasLanguageSettings = useHasLanguageSettings();
 
   return (
-    <div className="md:ml-4">
+    <div className="md:ms-4">
       <div className="font-sans font-semibold text-[16px] mb-2">
         {t('appearance.themeHeading')}
       </div>

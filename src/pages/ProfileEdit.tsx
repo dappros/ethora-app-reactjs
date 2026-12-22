@@ -7,6 +7,7 @@ import { ProfilePageUserIcon } from '../components/ProfilePageUserIcon';
 import { useTranslation } from '../i18n/useTranslation';
 import { useAppStore } from '../store/useAppStore';
 import './ProfilePageEdit.scss';
+import { DisplayControls } from '../components/DisplayControls';
 
 function base64ToFile(base64String: string, fileName: string) {
   const [metadata, encoded] = base64String.split(',');
@@ -81,8 +82,11 @@ export default function ProfileEdit() {
   return (
     <div className="grid grid-rows-[auto,_1fr] gap-4 h-full">
       <div className="md:px-8 flex flex-col justify-between items-stretch md:items-center md:flex-row">
-        <div className="font-varela mb-4 text-[24px] md:mb-0 md:text-[34px] leading-none">
-          {t('profileEdit.heading')}
+        <div className="flex items-center gap-4">
+          <div className="font-varela mb-4 text-[24px] md:mb-0 md:text-[34px] leading-none">
+            {t('profileEdit.heading')}
+          </div>
+          <DisplayControls />
         </div>
       </div>
       <div className="rounded-2xl bg-white px-4 h-full grid grid-rows-[72px,_1fr] overflow-hidden">
@@ -115,7 +119,7 @@ export default function ProfileEdit() {
               action=""
             >
               <div>
-                <div className="text-gray-500 text-[12px] font-sans ml-2">
+                <div className="text-gray-500 text-[12px] font-sans ms-2">
                   {t('profileEdit.firstNameLabel')}
                 </div>
                 <input
@@ -126,7 +130,7 @@ export default function ProfileEdit() {
                 />
               </div>
               <div>
-                <div className="text-gray-500 text-[12px] font-sans ml-2">
+                <div className="text-gray-500 text-[12px] font-sans ms-2">
                   {t('profileEdit.lastNameLabel')}
                 </div>
                 <input
@@ -138,7 +142,7 @@ export default function ProfileEdit() {
               </div>
 
               <div>
-                <div className="text-gray-500 text-[12px] font-sans ml-2">
+                <div className="text-gray-500 text-[12px] font-sans ms-2">
                   {t('profileEdit.aboutLabel')}
                 </div>
                 <input

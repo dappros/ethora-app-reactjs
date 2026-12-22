@@ -32,7 +32,7 @@ export const FeedbackButton = ({ onClick }: FeedbackButtonProps) => {
       >
         <div className={classNames('feedback-inner', wiggle && 'wiggleX')}>
           <button
-            className="bg-[#f38518] hover:bg-brand-500 text-white px-4 py-2 rounded-tl-lg rounded-tr-lg shadow"
+            className="bg-[#f38518] hover:bg-brand-500 text-white px-4 py-2 rounded-ss-lg rounded-se-lg shadow"
             onClick={() => onClick(true)}
           >
             {t('feedbackButton.support')}
@@ -41,7 +41,7 @@ export const FeedbackButton = ({ onClick }: FeedbackButtonProps) => {
       </div>
 
       <button
-        className="md:hidden fixed bottom-4 right-4 z-50 bg-[#f38518] hover:bg-brand-500 text-white w-12 h-12 flex items-center justify-center rounded-full shadow transition-all duration-300 ease-in-out text-sm font-bold"
+        className="md:hidden fixed bottom-4 end-4 z-50 bg-[#f38518] hover:bg-brand-500 text-white w-12 h-12 flex items-center justify-center rounded-full shadow transition-all duration-300 ease-in-out text-sm font-bold"
         onClick={() => onClick(true)}
       >
         {t('feedbackButton.mobileAbbrev')}

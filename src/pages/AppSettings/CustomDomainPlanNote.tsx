@@ -30,7 +30,7 @@ export function CustomDomainPlanNote({ appId, legacyButtonKey, legacyUnlockKey }
   if (!billingEnabled || !app || app.isBaseApp) {
     return (
       <div className="flex items-center">
-        <button className="text-brand-500 font-varela text-[16px] mr-[20px] pointer-events-none text-gray-300 dark:text-gray-500">
+        <button className="text-brand-500 font-varela text-[16px] me-[20px] pointer-events-none text-gray-300 dark:text-gray-500">
           {t(legacyButtonKey)}
         </button>
         <span>{t(legacyUnlockKey)}</span>
@@ -69,7 +69,7 @@ export function CustomDomainPlanNote({ appId, legacyButtonKey, legacyUnlockKey }
       <div className="flex items-center" data-testid="custom-domain-upgrade">
         <NavLink
           to={`/app/admin/billing?appId=${encodeURIComponent(appId)}`}
-          className="text-brand-500 font-varela text-[16px] mr-[20px] hover:underline"
+          className="text-brand-500 font-varela text-[16px] me-[20px] hover:underline"
         >
           {t('appSettingsCustomDomain.upgradeTo').replace('{plan}', planName)}
         </NavLink>

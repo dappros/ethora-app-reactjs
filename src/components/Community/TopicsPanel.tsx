@@ -56,7 +56,7 @@ export function TopicsPanel({ appId, url }: { appId: string; url: string | null 
         <h2 className="mb-3 text-xl font-semibold">{t('community.forums.title')}</h2>
         <ul className="divide-y divide-gray-200">
           {ordered.map((f) => (
-            <li key={f.number} className={`flex flex-wrap items-center gap-3 py-2 ${f.parentNumber ? 'pl-6' : ''}`}>
+            <li key={f.number} className={`flex flex-wrap items-center gap-3 py-2 ${f.parentNumber ? 'ps-6' : ''}`}>
               <span className="min-w-0 flex-1">
                 <span className="font-semibold">{f.title}</span> <span className="text-sm text-gray-500">{t('community.forums.topics').replace('{n}', String(f.topics))} · {t('community.forums.members').replace('{n}', String(f.members ?? 0))}</span>
               </span>

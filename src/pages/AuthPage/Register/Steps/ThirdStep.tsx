@@ -175,7 +175,7 @@ const ThirdStep = () => {
               onCopy={(e) => e.preventDefault()}
             >
               <Box className="text-gray-500 pb-2">{maskPassword}</Box>
-              <Box className="text-gray-500 text-xs text-right">
+              <Box className="text-gray-500 text-xs text-end">
                 You can find the temporary password in the verification email.
               </Box>
             </Box> */}

@@ -94,7 +94,7 @@ export function SignonOptions({
       </p>
       <Field className="flex items-center cursor-pointer mb-2">
         <Checkbox
-          className="group mr-2 size-4 rounded-[4px] border border-brand-500 data-[checked]:bg-brand-500 flex justify-center items-center"
+          className="group me-2 size-4 rounded-[4px] border border-brand-500 data-[checked]:bg-brand-500 flex justify-center items-center"
           checked={!userRegistrationDisabled}
           onChange={(allowed: boolean) => setUserRegistrationDisabled(!allowed)}
         >
@@ -158,7 +158,7 @@ export function SignonOptions({
       </p>
       <Field className="flex items-center cursor-pointer mb-2">
         <Checkbox
-          className="group mr-2 size-4 rounded-[4px] border border-brand-500 data-[checked]:bg-brand-500 flex justify-center items-center"
+          className="group me-2 size-4 rounded-[4px] border border-brand-500 data-[checked]:bg-brand-500 flex justify-center items-center"
           checked={requireMfaForAdmins}
           onChange={setRequireMfaForAdmins}
         >
@@ -204,7 +204,7 @@ export function SignonOptions({
       {/* checkbox */}
       <Field className="flex items-center cursor-pointer mb-8">
         <Checkbox
-          className="group mr-2 size-4 rounded-[4px] border border-brand-500 data-[checked]:bg-brand-500 flex justify-center items-center"
+          className="group me-2 size-4 rounded-[4px] border border-brand-500 data-[checked]:bg-brand-500 flex justify-center items-center"
           checked={enableEmail}
           onChange={setEnableEmail}
         >
@@ -222,7 +222,7 @@ export function SignonOptions({
       </p>
       <Field className="flex items-center cursor-pointer mb-2">
         <Checkbox
-          className="group mr-2 size-4 rounded-[4px] border border-brand-500 data-[checked]:bg-brand-500 flex justify-center items-center"
+          className="group me-2 size-4 rounded-[4px] border border-brand-500 data-[checked]:bg-brand-500 flex justify-center items-center"
           checked={enableGoogle}
           onChange={setEnableGoogle}
         >
@@ -235,7 +235,7 @@ export function SignonOptions({
       <WarningMessage text={t('appSettingsSignonOptions.firebaseWarning')} />
       <Field className="flex items-center cursor-pointer mb-2">
         <Checkbox
-          className="group mr-2 size-4 rounded-[4px] border border-brand-500 data-[checked]:bg-brand-500 flex justify-center items-center"
+          className="group me-2 size-4 rounded-[4px] border border-brand-500 data-[checked]:bg-brand-500 flex justify-center items-center"
           checked={enableApple}
           onChange={setEnableApple}
         >
@@ -248,7 +248,7 @@ export function SignonOptions({
       <WarningMessage text={t('appSettingsSignonOptions.firebaseWarning')} />
       <Field className="flex items-center cursor-pointer mb-2">
         <Checkbox
-          className="group mr-2 size-4 rounded-[4px] border border-brand-500 data-[checked]:bg-brand-500 flex justify-center items-center"
+          className="group me-2 size-4 rounded-[4px] border border-brand-500 data-[checked]:bg-brand-500 flex justify-center items-center"
           checked={enableFacebook}
           onChange={setEnableFacebook}
         >
@@ -261,7 +261,7 @@ export function SignonOptions({
       <WarningMessage text={t('appSettingsSignonOptions.firebaseWarning')} />
       <Field className="flex items-center cursor-pointer mb-2">
         <Checkbox
-          className="group mr-2 size-4 rounded-[4px] border border-brand-500 data-[checked]:bg-brand-500 flex justify-center items-center"
+          className="group me-2 size-4 rounded-[4px] border border-brand-500 data-[checked]:bg-brand-500 flex justify-center items-center"
           checked={enableMetamask}
           onChange={setEnableMetamask}
         >
@@ -281,7 +281,7 @@ export function SignonOptions({
         {t('appSettingsSignonOptions.customBackendDescription')}
       </p>
       <Field className="flex items-center cursor-pointer mb-2" disabled>
-        <Checkbox className="group mr-2 size-4 rounded-[4px] border border-brand-500 data-[checked]:bg-brand-500 data-[disabled]:border-gray-300 flex justify-center items-center"></Checkbox>
+        <Checkbox className="group me-2 size-4 rounded-[4px] border border-brand-500 data-[checked]:bg-brand-500 data-[disabled]:border-gray-300 flex justify-center items-center"></Checkbox>
         <Label className="cursor-pointer font-sans text-sm data-[disabled]:text-gray-300 dark:data-[disabled]:text-gray-500">
           {t('appSettingsSignonOptions.apiIntegrationLabel')}
         </Label>

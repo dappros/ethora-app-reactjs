@@ -806,7 +806,7 @@ export function Security() {
   }, [load]);
 
   return (
-    <div className="md:ml-4 h-full overflow-auto">
+    <div className="md:ms-4 h-full overflow-auto">
       {checked && <ChangeEmail status={status} />}
       <ChangePassword status={status} reload={load} />
       {status && <Mfa status={status} reload={load} />}

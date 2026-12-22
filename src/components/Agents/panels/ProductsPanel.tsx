@@ -281,7 +281,7 @@ const ConnectStoreForm: React.FC<{ agentId: string; onConnected: () => void; onC
       {isWoo && (
         <details className="text-xs text-gray-600">
           <summary className="cursor-pointer text-brand-500">{t('agentProducts.keyHelpTitle')}</summary>
-          <ol className="list-decimal pl-5 mt-1 space-y-0.5">
+          <ol className="list-decimal ps-5 mt-1 space-y-0.5">
             <li>{t('agentProducts.keyHelpStep1')}</li>
             <li>{t('agentProducts.keyHelpStep2')}</li>
             <li>{t('agentProducts.keyHelpStep3')}</li>
@@ -723,11 +723,11 @@ const ProductsList: React.FC<{ agentId: string; total: number; sources: string[]
         <table className="w-full text-xs">
           <thead className="bg-gray-50 dark:bg-gray-800">
             <tr>
-              <th className="text-left p-2">{t('agentProducts.colProduct')}</th>
-              <th className="text-left p-2 w-48">{t('agentProducts.colCategory')}</th>
-              <th className="text-right p-2 w-32">{t('agentProducts.colPrice')}</th>
-              <th className="text-left p-2 w-28">{t('agentProducts.colStock')}</th>
-              <th className="text-left p-2 w-36">{t('agentProducts.colSource')}</th>
+              <th className="text-start p-2">{t('agentProducts.colProduct')}</th>
+              <th className="text-start p-2 w-48">{t('agentProducts.colCategory')}</th>
+              <th className="text-end p-2 w-32">{t('agentProducts.colPrice')}</th>
+              <th className="text-start p-2 w-28">{t('agentProducts.colStock')}</th>
+              <th className="text-start p-2 w-36">{t('agentProducts.colSource')}</th>
             </tr>
           </thead>
           <tbody>
@@ -748,7 +748,7 @@ const ProductsList: React.FC<{ agentId: string; total: number; sources: string[]
                   <div className="text-gray-500">{[p.brand, p.model || p.sku].filter(Boolean).join(' · ')}</div>
                 </td>
                 <td className="p-2 text-gray-600">{p.category}</td>
-                <td className="p-2 text-right whitespace-nowrap">
+                <td className="p-2 text-end whitespace-nowrap">
                   {p.price === null ? (
                     <span className="text-gray-400">{t('agentProducts.noPrice')}</span>
                   ) : (

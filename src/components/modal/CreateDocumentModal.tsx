@@ -90,7 +90,7 @@ export function CreateDocumentModal({ onClose, componentGetDocs }: Props) {
             {t('createDocumentModal.createButton')}
           </button>
         </div>
-        <button className="absolute top-[36px] right-[36px]" onClick={() => onClose()}>
+        <button className="absolute top-[36px] end-[36px]" onClick={() => onClose()}>
           <IconClose />
         </button>
       </DialogPanel>

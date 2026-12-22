@@ -36,7 +36,7 @@ export function HomeScreen({
           {t('appSettingsHomeScreen.listOfChatsDescription')}
         </p>
         <p className="p-2 flex items-center rounded-[8px] bg-brand-150 mb-8">
-          <div className="mr-2">
+          <div className="me-2">
             <IconInfo stroke={primaryColor} />
           </div>
           <span className="font-sans text-[12px]">
@@ -57,7 +57,7 @@ export function HomeScreen({
           {t('appSettingsHomeScreen.profileWalletDescription')}
         </p>
         <p className="p-2 flex items-center rounded-[8px] bg-brand-150 mb-8">
-          <div className="mr-2">
+          <div className="me-2">
             <IconInfo stroke={primaryColor} />
           </div>
           <span className="font-sans text-[12px]">
@@ -78,7 +78,7 @@ export function HomeScreen({
           {t('appSettingsHomeScreen.adminPanelDescription')}
         </p>
         <p className="p-2 flex items-center rounded-[8px] bg-brand-150 mb-8">
-          <div className="mr-2">
+          <div className="me-2">
             <IconInfo stroke={primaryColor} />
           </div>
           <span className="font-sans text-[12px]">

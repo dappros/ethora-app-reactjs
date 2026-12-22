@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { toast } from 'react-toastify';
-import { actionSetChatLanguage, actionSetUiLanguage } from '../../actions';
+import { LanguageLoadError, actionSetChatLanguage, actionSetUiLanguage } from '../../actions';
 import {
   UiLocale,
   resolveAvailableLanguages,
@@ -25,7 +25,7 @@ function SettingRow({
     <button
       type="button"
       onClick={onClick}
-      className="w-full flex items-center justify-between gap-4 rounded-xl border border-gray-200 px-4 py-3 text-left hover:bg-brand-hover transition-colors"
+      className="w-full flex items-center justify-between gap-4 rounded-xl border border-gray-200 px-4 py-3 text-start hover:bg-brand-hover transition-colors"
     >
       <span className="min-w-0">
         <span className="block font-sans text-sm">{label}</span>
@@ -97,7 +97,7 @@ export function LanguageSettings() {
       toast.success(t('language.savedToast'));
     } catch (e) {
       console.error('[LanguageSettings] failed to save language to profile', e);
-      toast.error(t('language.saveFailedToast'));
+      toast.error(t(e instanceof LanguageLoadError ? 'uiLabels.languageLoadFailed' : 'language.saveFailedToast'));
     }
   };
 

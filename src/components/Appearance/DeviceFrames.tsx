@@ -59,7 +59,7 @@ function ScaledScreen({
 }) {
   const k = width / virtualWidth;
   return (
-    <div className="relative overflow-hidden" style={{ width, height }}>
+    <div dir="ltr" className="relative overflow-hidden" style={{ width, height }}>
       <div
         className="absolute left-0 top-0 origin-top-left"
         style={{

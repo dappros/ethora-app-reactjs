@@ -1,6 +1,7 @@
 import { Box } from '@mui/material';
 import React, { ReactNode } from 'react';
 import { BuildVersionFooter } from '../../components/BuildVersionFooter';
+import { LanguageSwitcher } from '../../components/LanguageSwitcher';
 import EthoraBrandPanel from './EthoraBrandPanel';
 
 import { env } from '../../config/env';
@@ -36,6 +37,9 @@ const EthoraSplitLayout: React.FC<{ children: ReactNode }> = ({ children }) => (
         overflow: 'auto',
       }}
     >
+      <Box sx={{ position: 'absolute', top: '16px', right: '16px', zIndex: 1 }}>
+        <LanguageSwitcher />
+      </Box>
       {/* margin:auto (not align/justify center) keeps a form taller than the
           viewport scrollable instead of clipping its top edge. */}
       <Box

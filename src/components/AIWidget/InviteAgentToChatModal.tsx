@@ -94,7 +94,7 @@ export const InviteAgentToChatModal: React.FC<Props> = ({ appId, chat, onClose, 
                 key={a.id}
                 disabled={busy}
                 onClick={() => invite(a.id)}
-                className="w-full flex items-center gap-2 border rounded p-2 mb-2 text-left hover:bg-gray-50"
+                className="w-full flex items-center gap-2 border rounded p-2 mb-2 text-start hover:bg-gray-50"
               >
                 {a.avatarUrl ? (
                   <img src={a.avatarUrl} alt="" className="w-8 h-8 rounded-full object-cover" />
@@ -120,7 +120,7 @@ export const InviteAgentToChatModal: React.FC<Props> = ({ appId, chat, onClose, 
                 key={a.id}
                 disabled={busy}
                 onClick={() => invite(a.id)}
-                className="w-full flex items-center gap-2 border rounded p-2 mb-2 text-left hover:bg-gray-50"
+                className="w-full flex items-center gap-2 border rounded p-2 mb-2 text-start hover:bg-gray-50"
               >
                 <div className="flex-1 min-w-0">
                   <div className="font-semibold truncate">{a.displayName}</div>

@@ -17,6 +17,7 @@ import {
   SiteWatchSchedule,
 } from '../../../http';
 import { useTranslation } from '../../../i18n/useTranslation';
+import { dateLocale } from '../../../utils/dateLocale';
 
 const SCHEDULES: SiteWatchSchedule[] = ['weekly', 'daily', 'off'];
 
@@ -26,7 +27,7 @@ function apiError(e: unknown): { message: string; code?: string } {
 }
 
 function fmtDate(value: string | null) {
-  return value ? new Date(value).toLocaleString() : '';
+  return value ? new Date(value).toLocaleString(dateLocale()) : '';
 }
 
 // Publish hook: the App's refresh key, so the website re-indexes a page as soon
@@ -246,7 +247,7 @@ export const SiteWatchesSection: React.FC<{
               <label className="flex items-center gap-2 text-gray-600">
                 <span>{t('agentPanels.watchScheduleLabel')}</span>
                 <select
-                  className="site-watch-schedule h-10 w-36 rounded-lg border border-gray-300 bg-white py-2 pl-3 pr-9 text-sm text-gray-900"
+                  className="site-watch-schedule h-10 w-36 rounded-lg border border-gray-300 bg-white py-2 ps-3 pe-9 text-sm text-gray-900"
                   value={w.schedule}
                   disabled={isDisabled || busyId === w.id}
                   aria-label={t('agentPanels.watchScheduleFor').replace('{url}', w.url)}

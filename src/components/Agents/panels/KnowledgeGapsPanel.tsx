@@ -7,11 +7,12 @@ import { useTranslation } from '../../../i18n/useTranslation';
 import { ModelAgent } from '../../../models';
 import { apiError } from '../../../utils/apiError';
 import { useAppStore } from '../../../store/useAppStore';
+import { dateLocale } from '../../../utils/dateLocale';
 
 // A question asked this many times is worth sending to the community.
 const SUGGEST_ASKED = 3;
 
-const fmtDate = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) : '');
+const fmtDate = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString(dateLocale(), { day: 'numeric', month: 'short', year: 'numeric' }) : '');
 
 // Questions people asked the agent that its knowledge did not answer (or
 // answered only partly), grouped by meaning, most asked first. The owner adds
@@ -146,7 +147,7 @@ export const KnowledgeGapsPanel: React.FC<{ agent: ModelAgent; isDisabled?: bool
                     <div className="text-xs text-gray-500 mt-0.5">
                       <span
                         className={classNames(
-                          'inline-block rounded px-1.5 py-0.5 mr-2 text-[11px]',
+                          'inline-block rounded px-1.5 py-0.5 me-2 text-[11px]',
                           g.coverage === 'no' ? 'bg-red-50 text-red-700' : 'bg-amber-50 text-amber-800',
                         )}
                       >
@@ -154,7 +155,7 @@ export const KnowledgeGapsPanel: React.FC<{ agent: ModelAgent; isDisabled?: bool
                       </span>
                       {(g.asked === 1 ? t('agentQuality.askedOnce') : t('agentQuality.askedTimes').replace('{n}', String(g.asked))).replace('{date}', fmtDate(g.lastAt))}
                       {others.length > 0 && (
-                        <button type="button" className="ml-2 underline" onClick={() => setExpanded(expanded === g.id ? null : g.id)}>
+                        <button type="button" className="ms-2 underline" onClick={() => setExpanded(expanded === g.id ? null : g.id)}>
                           {t('agentQuality.alsoAsked').replace('{n}', String(others.length))}
                         </button>
                       )}
@@ -173,7 +174,7 @@ export const KnowledgeGapsPanel: React.FC<{ agent: ModelAgent; isDisabled?: bool
                       <div className="text-xs mt-1 text-brand-600" data-testid="knowledge-gap-suggest">{t('agentQuality.suggestCommunity')}</div>
                     )}
                     {expanded === g.id && (
-                      <ul className="mt-1 ml-3 list-disc text-xs text-gray-600">
+                      <ul className="mt-1 ms-3 list-disc text-xs text-gray-600">
                         {others.map((e) => (
                           <li key={e}>{e}</li>
                         ))}

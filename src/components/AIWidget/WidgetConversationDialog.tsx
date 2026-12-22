@@ -11,6 +11,7 @@ import {
   formatDate,
   formatVisitor,
 } from './widgetConversations';
+import { dateLocale } from '../../utils/dateLocale';
 
 // One widget conversation: visitor, times, room and the transcript. Used by
 // Conversations history (AI Widget tab) and Users > Visitors.
@@ -98,7 +99,7 @@ export function WidgetConversationDialog({
   function formatTs(ms: number): string {
     if (!ms) return '';
     try {
-      return new Date(ms).toLocaleString();
+      return new Date(ms).toLocaleString(dateLocale());
     } catch {
       return String(ms);
     }
@@ -157,7 +158,7 @@ export function WidgetConversationDialog({
                   </code>
                   <IconButton
                     size="small"
-                    aria-label="copy room jid"
+                    aria-label={t('uiLabels.copyRoomJid')}
                     onClick={() => handleCopy(selectedRow.name)}
                   >
                     <ContentCopyIcon fontSize="small" />

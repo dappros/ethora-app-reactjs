@@ -13,6 +13,7 @@ import {
 } from '../../http';
 import { useTranslation } from '../../i18n/useTranslation';
 import { ModelApp } from '../../models';
+import { dateLocale } from '../../utils/dateLocale';
 
 interface Props {
   app: ModelApp;
@@ -45,7 +46,7 @@ function errorText(e: unknown) {
 function formatDateTime(value: string | null) {
   if (!value) return '';
   const d = new Date(value);
-  return Number.isNaN(d.getTime()) ? '' : d.toLocaleString();
+  return Number.isNaN(d.getTime()) ? '' : d.toLocaleString(dateLocale());
 }
 
 export const Webhooks = ({ app }: Props) => {

@@ -115,7 +115,7 @@ export function WebApp({
         {t('appSettingsWebApp.domainNameDescription')}
       </p>
       <div className="p-2 flex rounded-[8px] bg-brand-150 mb-4">
-        <div className="mr-2">
+        <div className="me-2">
           <IconInfo stroke={primaryColor} />
         </div>
         <span className="font-sans text-[12px]">
@@ -123,7 +123,7 @@ export function WebApp({
         </span>
       </div>
       <div className="flex w-full max-w-[600px] mb-4 items-center gap-2">
-        <div className="flex flex-1 min-w-0">
+        <div dir="ltr" className="flex flex-1 min-w-0">
           <input
             value={domainName}
             onChange={(e) => setDomainName(e.target.value)}
@@ -135,7 +135,7 @@ export function WebApp({
           />
           <span
             title={`.${hostedAppsRootDomain}`}
-            className="block min-w-0 max-w-[65%] truncate whitespace-nowrap text-black text-[14px] sm:text-[16px] leading-6 py-2 pl-[28px] pr-3 sm:pr-[20px] ml-[-20px] bg-brand-300 dark:bg-brand-250 rounded-xl"
+            className="block min-w-0 max-w-[65%] truncate whitespace-nowrap text-black text-[14px] sm:text-[16px] leading-6 py-2 ps-[28px] pe-3 sm:pe-[20px] ms-[-20px] bg-brand-300 dark:bg-brand-250 rounded-xl"
           >
             .{hostedAppsRootDomain}
           </span>
@@ -153,7 +153,7 @@ export function WebApp({
         </div>
       </div>
       <div className="flex flex-col items-start xl:flex-row xl:items-center mb-8">
-        <div className="flex w-full mb-4 xl:mb-0 max-w-[377px] relative  mr-[32px]">
+        <div dir="ltr" className="flex w-full mb-4 xl:mb-0 max-w-[377px] relative mr-[32px] rtl:mr-0 rtl:ml-[32px]">
           <input
             placeholder={t('appSettingsWebApp.appNamePlaceholder')}
             type="text"
@@ -162,7 +162,7 @@ export function WebApp({
             id="domain-input"
           />
           <label
-            className="text-gray-500 tex-[16px] inline-block py-2 px-[24px] ml-[-20px] bg-brand-300 dark:bg-brand-250 rounded-xl"
+            className="text-gray-500 tex-[16px] inline-block py-2 px-[24px] ms-[-20px] bg-brand-300 dark:bg-brand-250 rounded-xl"
             htmlFor="domain-input"
           >
             .com
@@ -182,7 +182,7 @@ export function WebApp({
         {t('appSettingsWebApp.googleFirebaseDescription')}
       </p>
       <div className="p-2 flex rounded-[8px] bg-brand-150 mb-2">
-        <div className="mr-2">
+        <div className="me-2">
           <IconInfo stroke={primaryColor} />
         </div>
         <span className="font-sans text-[12px]">
@@ -190,6 +190,7 @@ export function WebApp({
         </span>
       </div>
       <Textarea
+        dir="ltr"
         className="rounded-xl border outline-none w-full p-2 h-[196px] text-gray-500 border-gray-500"
         value={firebaseWebConfigString}
         onChange={(e: ChangeEvent<HTMLTextAreaElement>) =>
@@ -264,7 +265,7 @@ measurementId: "G-WHMasd7asdxcvX4asdC8"
         </Select>
       </FormControl>
       <div className="font-semibold font-sans text-[16px] mb-4">
-        <span className="pr-2">{t('appSettingsWebApp.displayNameHeading')}</span>
+        <span className="pe-2">{t('appSettingsWebApp.displayNameHeading')}</span>
         <Tooltip title={t('appSettingsWebApp.displayNameTooltip')} arrow>
           <WarningAmberOutlinedIcon
             style={{ color: '#f59e0b', fontSize: 18, cursor: 'pointer' }}

@@ -128,7 +128,7 @@ export function SurveyForm({ survey, forums, busy, onSave, onCancel }: Props) {
                 <fieldset key={q.key} className="grid min-w-0 gap-3 rounded-2xl border border-gray-200 p-4">
                   <legend className="sr-only">{name}</legend>
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="mr-auto text-sm font-semibold text-gray-500" aria-hidden="true">{name}</span>
+                    <span className="me-auto text-sm font-semibold text-gray-500" aria-hidden="true">{name}</span>
                     <select className={`${field} !w-auto`} aria-label={t('community.sv.kind')} value={q.kind} onChange={(e) => setKind(q, e.target.value as SurveyKind)}>
                       {KINDS.map((k) => <option key={k} value={k}>{t(`community.sv.kind.${k}`)}</option>)}
                     </select>
@@ -184,7 +184,7 @@ export function SurveyForm({ survey, forums, busy, onSave, onCancel }: Props) {
         <section>
           <h3 className="mb-1 text-xl font-semibold">{t('community.sv.questions')}</h3>
           <p className="mb-2 text-sm text-gray-500">{t('community.sv.frozen')}</p>
-          <ol className="list-decimal pl-5 text-sm">
+          <ol className="list-decimal ps-5 text-sm">
             {survey.questions.map((q) => <li key={q.id}>{q.text}</li>)}
           </ol>
         </section>

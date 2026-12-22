@@ -71,7 +71,7 @@ export function PlatformAccessModal({ appId, user, isSelf, onClose, onChanged }:
 
   return (
     <SubmitModal onClose={onClose}>
-      <div className="font-varela text-[22px] text-center mb-2 pr-8">{t('platformAccess.title').replace('{user}', name)}</div>
+      <div className="font-varela text-[22px] text-center mb-2 pe-8">{t('platformAccess.title').replace('{user}', name)}</div>
       <p className="font-sans text-xs text-gray-500 text-center mb-6">{t('platformAccess.description')}</p>
       {!draft ? (
         <div className="font-sans text-sm text-gray-500 text-center py-8">{t('platformAccess.loading')}</div>

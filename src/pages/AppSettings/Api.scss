@@ -15,7 +15,7 @@
     display: block;
 
     width: 1px;
-    right: 0;
+    inset-inline-end: 0;
     top: 12px;
     bottom: 8px;
     @apply bg-gray-200;
@@ -37,7 +37,7 @@
     display: block;
 
     width: 1px;
-    right: 0;
+    inset-inline-end: 0;
     top: 12px;
     bottom: 8px;
     @apply bg-gray-200;

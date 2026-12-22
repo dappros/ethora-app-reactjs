@@ -27,7 +27,7 @@ const VERTICAL = {
     separator: 'md:border-b md:border-gray-200',
     tab:
       'md:mb-2 md:w-full md:rounded-xl md:border-b-0 md:px-4 md:py-3 ' +
-      'md:text-left md:text-base md:hover:bg-brand-hover ' +
+      'md:text-start md:text-base md:hover:bg-brand-hover ' +
       'md:data-[selected]:bg-brand-100',
     lastSelected:
       'md:data-[selected]:!bg-red-200 md:data-[selected]:!text-white',
@@ -37,7 +37,7 @@ const VERTICAL = {
     separator: 'lg:border-b lg:border-gray-200',
     tab:
       'lg:mb-2 lg:w-full lg:rounded-xl lg:border-b-0 lg:px-4 lg:py-3 ' +
-      'lg:text-left lg:text-base lg:hover:bg-brand-hover ' +
+      'lg:text-start lg:text-base lg:hover:bg-brand-hover ' +
       'lg:data-[selected]:bg-brand-100',
     lastSelected:
       'lg:data-[selected]:!bg-red-200 lg:data-[selected]:!text-white',

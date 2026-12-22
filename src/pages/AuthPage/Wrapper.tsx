@@ -3,6 +3,7 @@ import { Theme, useTheme } from '@mui/system';
 import React, { ReactNode } from 'react';
 import { useAppStore } from '../../store/useAppStore';
 import { BuildVersionFooter } from '../../components/BuildVersionFooter';
+import { LanguageSwitcher } from '../../components/LanguageSwitcher';
 import './Wrapper.scss';
 import { hexToRGBA } from './hetToRgba';
 
@@ -15,6 +16,7 @@ interface WrapperProps {
   primaryColor?: string;
   style?: React.CSSProperties;
   footer?: boolean;
+  languageSwitcher?: boolean;
 }
 
 const Wrapper: React.FC<WrapperProps> = ({
@@ -23,6 +25,7 @@ const Wrapper: React.FC<WrapperProps> = ({
   primaryColor,
   style,
   footer = true,
+  languageSwitcher = true,
 }) => {
   const theme: Theme = useTheme();
   const isMobileViewport = useMediaQuery(theme.breakpoints.down(1024));
@@ -33,6 +36,7 @@ const Wrapper: React.FC<WrapperProps> = ({
   return (
     <Box
       sx={{
+        position: 'relative',
         display: 'flex',
         color: 'rgb(var(--c-gray-950))',
         padding: isMobileDevice ? '24px 0px' : '5.5% 10%',
@@ -46,6 +50,11 @@ const Wrapper: React.FC<WrapperProps> = ({
       className="responsiveWrapper"
       style={style}
     >
+      {languageSwitcher && (
+        <Box sx={{ position: 'absolute', top: '16px', right: '16px', zIndex: 1 }}>
+          <LanguageSwitcher />
+        </Box>
+      )}
       <Box
         sx={{
           display: 'flex',

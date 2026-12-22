@@ -9,6 +9,7 @@ import './posthog.ts';
 import { RouterErrorBoundary } from './components/Error/RouterErrorBoundary';
 import { buildEthoraBaseChatConfig } from './config/chatBootstrap';
 import './index.css';
+import { loadLanguage } from './i18n/loadLanguage';
 import { router } from './router.tsx';
 import { useAppStore } from './store/useAppStore';
 import { ThemeBridge } from './theme/ThemeBridge';
@@ -179,18 +180,24 @@ function XmppProviderBridge({ children }: { children: React.ReactNode }) {
   return <XmppProvider config={providerConfig}>{children}</XmppProvider>;
 }
 
-createRoot(document.getElementById('root')!).render(
-  <XmppProviderBridge>
-    <ThemeBridge>
-      <RouterErrorBoundary>
-        <RouterProvider
-          router={router}
-          fallbackElement={<Fallback />}
-          future={{
-            v7_startTransition: true,
-          }}
-        />
-      </RouterErrorBoundary>
-    </ThemeBridge>
-  </XmppProviderBridge>
-);
+// The first paint is already in the chosen language: its dictionary may be a
+// separate download. If that fails the app starts with English texts.
+loadLanguage(useAppStore.getState().uiLanguage)
+  .catch((e) => console.warn('[language] could not load', e))
+  .then(() => {
+    createRoot(document.getElementById('root')!).render(
+      <XmppProviderBridge>
+        <ThemeBridge>
+          <RouterErrorBoundary>
+            <RouterProvider
+              router={router}
+              fallbackElement={<Fallback />}
+              future={{
+                v7_startTransition: true,
+              }}
+            />
+          </RouterErrorBoundary>
+        </ThemeBridge>
+      </XmppProviderBridge>
+    );
+  });

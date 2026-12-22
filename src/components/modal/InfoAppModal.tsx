@@ -33,7 +33,7 @@ const InfoAppModal: FC<InfoAppModalProps> = ({
     >
       <DialogPanel className="p-4 sm:py-8 sm:px-8 bg-white rounded-3xl w-full max-w-[65%] m-8 relative">
         <button
-          className="absolute top-[20px] right-[20px]"
+          className="absolute top-[20px] end-[20px]"
           onClick={() => onClose()}
         >
           <IconClose />
@@ -48,7 +48,7 @@ const InfoAppModal: FC<InfoAppModalProps> = ({
         <p className="font-sans text-[16px] font-semibold mb-2">
           {t('infoAppModal.step1Title')}
         </p>
-        <p className="font-sans text-sm p-4 pl-5">
+        <p className="font-sans text-sm p-4 ps-5">
           {t('infoAppModal.step1OpenPrefix')}
           <button
             onClick={() => {
@@ -67,10 +67,10 @@ const InfoAppModal: FC<InfoAppModalProps> = ({
         <p className="font-sans text-[16px] font-semibold mb-2">
           {t('infoAppModal.step2Title')}
         </p>
-        <p className="font-sans text-sm p-4 pl-5">
+        <p className="font-sans text-sm p-4 ps-5">
           {t('infoAppModal.mainChatCreated')}
         </p>
-        <p className="font-sans text-sm p-4 pl-5">
+        <p className="font-sans text-sm p-4 ps-5">
           {t('infoAppModal.manageChatsPrefix')}
           <button
             onClick={() => {
@@ -89,7 +89,7 @@ const InfoAppModal: FC<InfoAppModalProps> = ({
         <p className="font-sans text-[16px] font-semibold mb-2">
           {t('infoAppModal.step3Title')}
         </p>
-        <p className="font-sans text-sm p-4 pl-5">
+        <p className="font-sans text-sm p-4 ps-5">
           {t('infoAppModal.tempUrlPrefix')}
           <a
             href={`https://${domainName}.ethora.com`}
@@ -104,7 +104,7 @@ const InfoAppModal: FC<InfoAppModalProps> = ({
               navigator.clipboard.writeText(`${domainName}.ethora.com`);
               toast.success(t('infoAppModal.copiedToClipboard'));
             }}
-            className="ml-2 text-blue-600 dark:text-blue-400 hover:underline cursor-pointer"
+            className="ms-2 text-blue-600 dark:text-blue-400 hover:underline cursor-pointer"
           >
             {'📋 '}
             {t('infoAppModal.copy')}
@@ -112,11 +112,11 @@ const InfoAppModal: FC<InfoAppModalProps> = ({
           {t('infoAppModal.tempUrlSuffix')}
         </p>
 
-        <p className="font-sans text-sm p-4 pl-5">
+        <p className="font-sans text-sm p-4 ps-5">
           {t('infoAppModal.testAsEndUser')}
         </p>
 
-        <p className="font-sans text-sm p-4 pl-5">
+        <p className="font-sans text-sm p-4 ps-5">
           {t('infoAppModal.moreFeatures')}
         </p>
 

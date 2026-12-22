@@ -60,6 +60,7 @@ import { FlowSimulator } from './flows/FlowSimulator';
 import { KnowledgeHealth } from './KnowledgeHealth';
 import { SiteSourceMarkdownModal } from './SiteSourceMarkdownModal';
 import { SiteWatchesSection } from './SiteWatchesSection';
+import { dateLocale } from '../../../utils/dateLocale';
 
 export const Field: React.FC<{ label: string; children: React.ReactNode }> = ({ label, children }) => (
   <label className="block">
@@ -1036,7 +1037,7 @@ export const WebIndexPanel: React.FC<{ agent: ModelAgent; appId: string; isDisab
                   <button
                     onClick={() => stopJob(jobId)}
                     disabled={stoppingJobs.has(jobId)}
-                    className="ml-auto text-red-600 hover:underline disabled:opacity-50 disabled:no-underline whitespace-nowrap"
+                    className="ms-auto text-red-600 hover:underline disabled:opacity-50 disabled:no-underline whitespace-nowrap"
                   >
                     {stoppingJobs.has(jobId) ? t('agentPanels.stoppingCrawl') : t('agentPanels.stopCrawl')}
                   </button>
@@ -1071,9 +1072,9 @@ export const WebIndexPanel: React.FC<{ agent: ModelAgent; appId: string; isDisab
       </label>
       <div className="flex items-center justify-between gap-2 text-xs text-gray-500 min-h-[28px]">
         <span>
-          {t('agentPanels.indexedBytesPrefix')} {agent.totalSiteSourceSize?.toLocaleString() || 0}
+          {t('agentPanels.indexedBytesPrefix')} {agent.totalSiteSourceSize?.toLocaleString(dateLocale()) || 0}
           {appId && (
-            <> · {total.toLocaleString()} {total === 1 ? t('agentPanels.indexedUrlsSuffixOne') : t('agentPanels.indexedUrlsSuffixOther')}</>
+            <> · {total.toLocaleString(dateLocale())} {total === 1 ? t('agentPanels.indexedUrlsSuffixOne') : t('agentPanels.indexedUrlsSuffixOther')}</>
           )}
         </span>
         {/* Only present once something is ticked, so the default view stays as it was. */}
@@ -1113,9 +1114,9 @@ export const WebIndexPanel: React.FC<{ agent: ModelAgent; appId: string; isDisab
                   onChange={togglePage}
                 />
               </th>
-              <th className="text-left p-2">{t('agentPanels.urlHeader')}</th>
-              <th className="text-left p-2 w-24">{t('agentPanels.sizeHeader')}</th>
-              <th className="text-left p-2 w-32">{t('agentPanels.updatedHeader')}</th>
+              <th className="text-start p-2">{t('agentPanels.urlHeader')}</th>
+              <th className="text-start p-2 w-24">{t('agentPanels.sizeHeader')}</th>
+              <th className="text-start p-2 w-32">{t('agentPanels.updatedHeader')}</th>
               <th className="p-2 w-40"></th>
             </tr>
           </thead>
@@ -1145,11 +1146,11 @@ export const WebIndexPanel: React.FC<{ agent: ModelAgent; appId: string; isDisab
                   <IndexStatusBadge status={row.indexStatus} />
                 </td>
                 <td className="p-2 text-gray-600">{fmtBytesShort(row.mdByteSize)}</td>
-                <td className="p-2 text-gray-500">{row.updatedAt ? new Date(row.updatedAt).toLocaleString() : ''}</td>
-                <td className="p-2 text-right whitespace-nowrap">
+                <td className="p-2 text-gray-500">{row.updatedAt ? new Date(row.updatedAt).toLocaleString(dateLocale()) : ''}</td>
+                <td className="p-2 text-end whitespace-nowrap">
                   <button
                     onClick={() => setViewing(row)}
-                    className="text-brand-500 hover:underline mr-2"
+                    className="text-brand-500 hover:underline me-2"
                   >
                     {t('agentPanels.viewMarkdown')}
                   </button>
@@ -1171,7 +1172,7 @@ export const WebIndexPanel: React.FC<{ agent: ModelAgent; appId: string; isDisab
                         toast.error(`${t('agentPanels.reindexFailedPrefix')} ${e?.response?.data?.error || e.message}`);
                       }
                     }}
-                    className="text-brand-500 hover:underline mr-2"
+                    className="text-brand-500 hover:underline me-2"
                   >
                     {t('agentPanels.reindex')}
                   </button>
@@ -1214,7 +1215,7 @@ export const WebIndexPanel: React.FC<{ agent: ModelAgent; appId: string; isDisab
             {t('agentPanels.paginationRange')
               .replace('{from}', String(pageStart))
               .replace('{to}', String(pageEnd))
-              .replace('{total}', total.toLocaleString())}
+              .replace('{total}', total.toLocaleString(dateLocale()))}
           </span>
           <div className="flex gap-2">
             <button
@@ -1406,9 +1407,9 @@ export const DocsIndexPanel: React.FC<{ agent: ModelAgent; appId: string; isDisa
         <table className="w-full text-xs">
           <thead className="bg-gray-50">
             <tr>
-              <th className="text-left p-2">{t('agentPanels.fileHeader')}</th>
-              <th className="text-left p-2 w-24">{t('agentPanels.sizeHeader')}</th>
-              <th className="text-left p-2 w-32">{t('agentPanels.uploadedHeader')}</th>
+              <th className="text-start p-2">{t('agentPanels.fileHeader')}</th>
+              <th className="text-start p-2 w-24">{t('agentPanels.sizeHeader')}</th>
+              <th className="text-start p-2 w-32">{t('agentPanels.uploadedHeader')}</th>
               <th className="p-2 w-20"></th>
             </tr>
           </thead>
@@ -1426,8 +1427,8 @@ export const DocsIndexPanel: React.FC<{ agent: ModelAgent; appId: string; isDisa
                   <div><IndexStatusBadge status={row.indexStatus} /></div>
                 </td>
                 <td className="p-2 text-gray-600">{fmtBytesShort(row.size)}</td>
-                <td className="p-2 text-gray-500">{row.createdAt ? new Date(row.createdAt).toLocaleString() : ''}</td>
-                <td className="p-2 text-right whitespace-nowrap">
+                <td className="p-2 text-gray-500">{row.createdAt ? new Date(row.createdAt).toLocaleString(dateLocale()) : ''}</td>
+                <td className="p-2 text-end whitespace-nowrap">
                   <button
                     disabled={isDisabled || busy}
                     onClick={async () => {
@@ -1658,7 +1659,7 @@ export const FlowsPanel: React.FC<{ agent: ModelAgent; isDisabled?: boolean }> =
         >
           {t('agentPanels.flowsGenerate')}
         </button>
-        <span className="text-sm text-gray-500 ml-2">{t('agentPanels.templatesLabel')}</span>
+        <span className="text-sm text-gray-500 ms-2">{t('agentPanels.templatesLabel')}</span>
         {agentFlowTemplates.map((tpl) => (
           <button
             key={tpl.id}
@@ -1668,7 +1669,7 @@ export const FlowsPanel: React.FC<{ agent: ModelAgent; isDisabled?: boolean }> =
             }}
             className="text-xs border rounded px-2 py-1 hover:bg-gray-100 dark:hover:bg-gray-200 disabled:opacity-50"
           >
-            {tpl.label}
+            {t(`uiLabels.flowTemplate.${tpl.id}`)}
           </button>
         ))}
       </div>
@@ -1705,7 +1706,7 @@ export const FlowsPanel: React.FC<{ agent: ModelAgent; isDisabled?: boolean }> =
       >
         <div
           aria-hidden
-          className="select-none overflow-hidden border-r bg-gray-50 py-2 text-right text-gray-400 dark:text-gray-500"
+          className="select-none overflow-hidden border-e bg-gray-50 py-2 text-end text-gray-400 dark:text-gray-500"
         >
           <div style={{ transform: `translateY(-${scroll.top}px)` }}>
             {Array.from({ length: lineCount }, (_, i) => {
@@ -1787,7 +1788,7 @@ export const FlowsPanel: React.FC<{ agent: ModelAgent; isDisabled?: boolean }> =
           {errors.map((err, i) => (
             <li key={i} className="font-mono">
               {err.line ? (
-                <button type="button" className="underline hover:no-underline mr-1" onClick={() => jumpToLine(err.line)}>
+                <button type="button" className="underline hover:no-underline me-1" onClick={() => jumpToLine(err.line)}>
                   {t('agentPanels.flowsLine').replace('{line}', String(err.line))}
                 </button>
               ) : null}
@@ -1841,7 +1842,7 @@ export const FlowsPanel: React.FC<{ agent: ModelAgent; isDisabled?: boolean }> =
 // the same inputs (schedule, switched-on bots, their rooms, recent activity).
 const HeartbeatStatusBox: React.FC<{ status: AgentHeartbeatStatus }> = ({ status }) => {
   const { t } = useTranslation();
-  const when = (v: string | null) => (v ? new Date(v).toLocaleString() : '');
+  const when = (v: string | null) => (v ? new Date(v).toLocaleString(dateLocale()) : '');
   const served = status.rooms.filter((r) => !r.skipped).length;
   const message = (() => {
     switch (status.state) {
@@ -2121,7 +2122,7 @@ const DiagRow: React.FC<{ agent: ModelAgent; bi: AgentBotInstance; onChanged?: (
           <div className="flex items-center gap-2">
             <span className={classNames('inline-block w-2 h-2 rounded-full', dotClass)} title={dotTitle} />
             <div className="min-w-0">
-              <div className="font-semibold truncate">{bi.appName || '(unknown app)'}</div>
+              <div className="font-semibold truncate">{bi.appName || t('uiLabels.unknownApp')}</div>
               <div className="text-[10px] text-gray-400 truncate">{bi.appId}</div>
             </div>
           </div>
@@ -2145,7 +2146,7 @@ const DiagRow: React.FC<{ agent: ModelAgent; bi: AgentBotInstance; onChanged?: (
           <RoomActionsList agent={agent} bi={bi} onChanged={onChanged} />
         </td>
         <td className="p-2 text-gray-500 text-xs">{bi.lastActiveAt || ''}</td>
-        <td className="p-2 text-right">
+        <td className="p-2 text-end">
           {/* Inspect surfaces the bot's live ai-service runtime state +
               recent message/response pairs. That's privileged info - it
               would let a non-owner viewer (e.g. a cross-tenant superadmin
@@ -2211,12 +2212,12 @@ const DiagRow: React.FC<{ agent: ModelAgent; bi: AgentBotInstance; onChanged?: (
                       {t('agentPanels.noneRecordedYet')}
                     </div>
                   ) : (
-                    <div className="space-y-2 max-h-72 overflow-auto pr-2">
+                    <div className="space-y-2 max-h-72 overflow-auto pe-2">
                       {diag.aiService!.conversations!.map((c, i) => (
                         <div key={i} className="border rounded p-2 bg-white">
-                          <div className="text-[10px] text-gray-400">{new Date(c.createdAt).toLocaleString()}</div>
+                          <div className="text-[10px] text-gray-400">{new Date(c.createdAt).toLocaleString(dateLocale())}</div>
                           <div><span className="text-gray-500">{c.nickname}:</span> {c.message}</div>
-                          <div className="mt-1 pl-2 border-l-2 border-brand-200 text-gray-700">{c.response}</div>
+                          <div className="mt-1 ps-2 border-s-2 border-brand-200 text-gray-700">{c.response}</div>
                         </div>
                       ))}
                     </div>
@@ -2268,15 +2269,15 @@ export const ChatsIndexPanel: React.FC<{
         <table className="w-full text-sm">
           <thead className="bg-gray-50">
             <tr>
-              <th className="text-left p-2 w-1/4">{t('agentPanels.appHeader')}</th>
+              <th className="text-start p-2 w-1/4">{t('agentPanels.appHeader')}</th>
               <th
-                className="text-left p-2 w-28"
+                className="text-start p-2 w-28"
                 title={t('agentPanels.botInAppTooltip')}
               >
                 {t('agentPanels.botInAppHeader')}
               </th>
-              <th className="text-left p-2">{t('agentPanels.roomsJoinedHeader')}</th>
-              <th className="text-left p-2 w-32">{t('agentPanels.lastActiveHeader')}</th>
+              <th className="text-start p-2">{t('agentPanels.roomsJoinedHeader')}</th>
+              <th className="text-start p-2 w-32">{t('agentPanels.lastActiveHeader')}</th>
               <th className="p-2 w-20"></th>
             </tr>
           </thead>
@@ -2318,9 +2319,9 @@ export const ChatsIndexPanel: React.FC<{
                     setBusy(false);
                   }
                 }}
-                className="text-left px-3 py-2 bg-white border rounded hover:bg-gray-100"
+                className="text-start px-3 py-2 bg-white border rounded hover:bg-gray-100"
               >
-                {r.title} <span className="text-xs text-gray-500 ml-2">{r.jid}</span>
+                {r.title} <span className="text-xs text-gray-500 ms-2">{r.jid}</span>
               </button>
             ))}
           </div>

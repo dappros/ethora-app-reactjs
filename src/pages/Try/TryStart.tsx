@@ -7,6 +7,7 @@ import { httpGetSiteCrawlJob, httpTryCreate, httpTryPrepare, TryDemo } from '../
 import { useTranslation } from '../../i18n/useTranslation';
 import { createWebsiteAssistant } from '../../utils/createWebsiteAssistant';
 import { rememberReturnPath } from '../../utils/returnPath';
+import { dateLocale } from '../../utils/dateLocale';
 
 type Phase = 'idle' | 'checking' | 'creating' | 'reading' | 'done' | 'error';
 
@@ -157,7 +158,7 @@ export default function TryStart() {
             <p className="font-semibold">{t('tryDemo.done.title')}</p>
             {reused && <p className="mt-1 text-sm text-gray-700">{t('tryDemo.done.reused')}</p>}
             <p className="mt-1 text-sm text-gray-700">
-              {t('tryDemo.done.text').replace('{date}', new Date(demo.expiresAt).toLocaleDateString(undefined, { dateStyle: 'medium' }))}
+              {t('tryDemo.done.text').replace('{date}', new Date(demo.expiresAt).toLocaleDateString(dateLocale(), { dateStyle: 'medium' }))}
             </p>
             <div className="mt-3 flex min-w-0 items-center gap-2">
               <input readOnly className="min-w-0 flex-1 rounded border border-gray-300 bg-white px-2 py-1 font-mono text-xs" value={link} data-testid="try-link" />

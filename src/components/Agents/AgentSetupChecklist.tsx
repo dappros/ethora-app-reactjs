@@ -94,14 +94,14 @@ export const AgentSetupChecklist: React.FC<Props> = ({ agent, instances, scopedA
     <section className="relative mx-4 rounded-xl border border-gray-200 p-4" data-testid="agent-setup-checklist">
       <button
         type="button"
-        className="absolute top-3 right-3"
+        className="absolute top-3 end-3"
         onClick={() => dismissAgentSetup(agent.id)}
         aria-label={t('agentSetupChecklist.dismiss')}
         title={t('agentSetupChecklist.dismiss')}
       >
         <IconClose />
       </button>
-      <div className="flex items-baseline gap-2 pr-8 mb-3">
+      <div className="flex items-baseline gap-2 pe-8 mb-3">
         <h3 className="font-semibold text-base">{t('agentSetupChecklist.title')}</h3>
         <span className="text-xs text-gray-500">
           {t('agentSetupChecklist.progress').replace('{done}', String(doneCount)).replace('{total}', String(steps.length))}

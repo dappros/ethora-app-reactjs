@@ -3,6 +3,8 @@ import { toast } from 'react-toastify';
 import { ChatComponentPanel } from '../../components/ChatComponent/ChatComponentPanel';
 import { Loading } from '../../components/Loading';
 import { useLicenseStatus } from '../../hooks/useLicenseStatus';
+import { translate } from '../../i18n/translate';
+import { useTranslation } from '../../i18n/useTranslation';
 import { httpGetChatComponentConfig, httpSaveChatComponentConfig } from '../../http';
 import { ChatConfigRecord, cleanChatConfig, sameChatConfig } from '../../lib/chatComponentConfig';
 import { announceChatComponentConfigSaved, noteChatComponentConfigVersion } from '../../lib/chatComponentConfigSync';
@@ -20,6 +22,7 @@ interface Props {
 // App's open chats on its own (the server pushes it); this page also tells
 // the other tabs of this browser, so the admin's own open chat updates at once.
 export function ChatComponent({ appId, brandColor, previewUrl, inline = false }: Props) {
+  const { t } = useTranslation();
   const { status, refresh } = useLicenseStatus();
   const [config, setConfig] = useState<ChatConfigRecord>({});
   const [saved, setSaved] = useState<ChatConfigRecord>({});
@@ -40,7 +43,7 @@ export function ChatComponent({ appId, brandColor, previewUrl, inline = false }:
         noteChatComponentConfigVersion(appId, resp?.data?.version);
       })
       .catch(() => {
-        if (!cancelled) toast.error('Could not load the chat component settings');
+        if (!cancelled) toast.error(translate('chatComponentPanel.toast.loadFailed'));
       })
       .finally(() => {
         if (!cancelled) setLoaded(true);
@@ -67,14 +70,14 @@ export function ChatComponent({ appId, brandColor, previewUrl, inline = false }:
         savedVersion.current = version;
         announceChatComponentConfigSaved({ appId, version });
       }
-      toast.success('Saved. Open chats pick it up in a moment.');
+      toast.success(t('chatComponentPanel.toast.saved'));
     } catch (e: any) {
       const data = e?.response?.data;
       if (data?.code === 'LICENSE_FEATURE_REQUIRED') {
-        toast.error('Your license does not include some of these options.');
+        toast.error(t('chatComponentPanel.toast.license'));
         refresh();
       } else {
-        toast.error(data?.error || 'Could not save the chat component settings');
+        toast.error(data?.error || t('chatComponentPanel.toast.saveFailed'));
       }
     } finally {
       setSaving(false);
