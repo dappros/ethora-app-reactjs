@@ -108,7 +108,8 @@ export const MetamaskButton = ({ utm, onMfaRequired, onSuspended }: MetamaskButt
       {mfaPending && (
         <Dialog open onClose={() => setMfaPending(null)} maxWidth="xs" fullWidth>
           <DialogTitle>{t('authMfaStep.title')}</DialogTitle>
-          <DialogContent>
+          {/* MfaStep's 320px minimum does not fit this dialog on a narrow phone. */}
+          <DialogContent sx={{ '& > div': { minWidth: 0 } }}>
             <MfaStep
               pending={mfaPending}
               onBack={() => setMfaPending(null)}
