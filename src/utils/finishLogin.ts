@@ -7,6 +7,7 @@ import { actionAfterLogin } from '../actions';
 import { env } from '../config/env';
 import { logLogin } from '../hooks/withTracking.tsx';
 import type { ModelApp } from '../models';
+import { isAgentsOnboarding } from './agentsOnboarding';
 import { navigateToUserPage } from './navigateToUserPage';
 import { consumeReturnPath } from './returnPath';
 
@@ -27,6 +28,8 @@ export const SECURITY_TAB_PATH = '/app/account?tab=Security';
 export interface MfaPending {
   mfaToken: string;
   expiresIn: number;
+  // Set by the wallet button so the code step keeps its analytics and landing.
+  method?: 'metamask';
 }
 
 export function mfaPendingFrom(data: unknown): MfaPending | null {
@@ -48,14 +51,15 @@ export interface LoginPayload {
 export async function finishLogin(
   data: LoginPayload | null | undefined,
   navigate: NavigateFunction,
-  config: Pick<ModelApp, 'afterLoginPage'> | null | undefined
+  config: Pick<ModelApp, 'afterLoginPage'> | null | undefined,
+  method: 'email' | 'metamask' = 'email'
 ) {
   if (!data || !data.user) {
     throw new Error('Invalid response from server');
   }
   await actionAfterLogin(data);
-  logLogin('email', data.user._id);
-  setEthoraUserCookie('1');
+  logLogin(method, data.user._id);
+  setEthoraUserCookie(method === 'metamask' ? 'accregred' : '1');
 
   if (data.mfaEnrolmentRequired) {
     navigate(SECURITY_TAB_PATH);
@@ -65,8 +69,8 @@ export async function finishLogin(
   const returnPath = consumeReturnPath();
   if (returnPath) {
     navigate(returnPath, { replace: true });
-  } else if (config?.afterLoginPage) {
-    navigateToUserPage(navigate, config.afterLoginPage as string);
+  } else if (config?.afterLoginPage || (method === 'metamask' && isAgentsOnboarding())) {
+    navigateToUserPage(navigate, config?.afterLoginPage as string);
   } else {
     navigate('/');
   }

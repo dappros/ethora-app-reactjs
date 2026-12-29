@@ -112,6 +112,8 @@ const AUTH_WHITELIST: Array<string | RegExp> = [
   '/users/login',
   '/users/login/mfa', // second login step: app-JWT auth like login-with-email
   '/users/login/handoff', // ethora.com Get Access handoff: app-JWT auth like login-with-email
+  '/users/wallet/challenge',
+  '/users/wallet/sign-in',
   /^\/users\/checkEmail\//,
   '/users/sign-up-with-email',
   '/v2/users/sign-up-with-email', // V2 signup endpoint
@@ -141,6 +143,8 @@ function shouldInjectAppIdInBody(url: string | undefined, method?: string) {
   if (url === '/users/login-with-email' && m === 'post') return true;
   if (url === '/users/login/mfa' && m === 'post') return true;
   if (url === '/users/login/handoff' && m === 'post') return true;
+  if (url === '/users/wallet/challenge' && m === 'post') return true;
+  if (url === '/users/wallet/sign-in' && m === 'post') return true;
   if (url === '/users/sign-up-with-email' && m === 'post') return true;
   if (url === '/users/sign-up-resend-email' && m === 'post') return true;
   if (url === '/users/forgot' && m === 'post') return true;
@@ -235,6 +239,8 @@ function attachAuthInterceptors(client: AxiosInstance) {
       url === '/users/login' ||
       url === '/users/login/mfa' ||
       url === '/users/login/handoff' ||
+      url === '/users/wallet/challenge' ||
+      url === '/users/wallet/sign-in' ||
       url === '/users/reset' ||
       // A wrong current password / code is a 401 by design, not a stale session.
       url === '/users/me/password' ||
@@ -876,41 +882,19 @@ export const httpLoginSocial = (
   });
 };
 
-export function registerSignature(
-  walletAddress: string,
-  signature: string,
-  message: string,
-  firstName: string,
-  lastName: string,
-  utm?: string,
-) {
-  return http.post('/users',
-    {
-      appId: getCurrentAppId(),
-      loginType: 'signature',
-      walletAddress,
-      signature,
-      msg: message,
-      firstName,
-      lastName,
-      utm,
-    }
-    // { headers: { Authorization: accessToken } }
-  );
+// Wallet sign-in: sign the challenge message unchanged. A challenge is single
+// use, so ask for a new one on every attempt. An unknown wallet is registered.
+export function httpWalletChallenge(walletAddress: string) {
+  return httpV2.post<{ message: string }>('/users/wallet/challenge', { walletAddress });
 }
 
-export function loginSignature(
-  walletAddress: string,
-  signature: string,
-  message: string
-) {
-  return http.post('/users/login', {
-    appId: getCurrentAppId(),
-    loginType: 'signature',
-    walletAddress,
-    signature,
-    msg: message,
-  });
+export function httpWalletSignIn(body: {
+  walletAddress: string;
+  message: string;
+  signature: string;
+  utm?: string;
+}) {
+  return httpV2.post('/users/wallet/sign-in', body);
 }
 
 export const httpRegisterWithEmail = (

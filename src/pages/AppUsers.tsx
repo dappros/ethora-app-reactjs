@@ -897,6 +897,7 @@ export default function AppUsers() {
         break;
       case 'metamask':
       case 'signature':
+      case 'wallet':
         icon = <MetamaskIcon />;
         break;
       case 'email':

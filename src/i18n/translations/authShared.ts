@@ -32,16 +32,11 @@ export const authShared = {
     'authMetamaskButton.installFirst': 'Install Metamask first!',
     'authMetamaskButton.loginSuccess': 'Successfully logged in with Metamask!',
     'authMetamaskButton.loginFailed': 'Failed to sign with Metamask.',
+    'authMetamaskButton.tryAgain':
+      'Sign-in did not complete. Try again in a moment.',
     'authMetamaskButton.registerSuccess':
       'Successfully registered with Metamask!',
-    'authMetamaskButton.registrationFailed': 'Registration failed.',
     'authMetamaskButton.continueLabel': 'Continue with Metamask',
-    'authMetamaskButton.dialogTitle': 'Register with Metamask',
-    'authMetamaskButton.firstNameLabel': 'First Name',
-    'authMetamaskButton.lastNameLabel': 'Last Name',
-    'authMetamaskButton.firstNameRequired': 'First name is required',
-    'authMetamaskButton.cancel': 'Cancel',
-    'authMetamaskButton.register': 'Register',
   },
   fr: {
     'authFacebookButton.emailNotProvided':
@@ -75,16 +70,11 @@ export const authShared = {
     'authMetamaskButton.installFirst': "Installez d'abord Metamask !",
     'authMetamaskButton.loginSuccess': 'Connexion réussie avec Metamask !',
     'authMetamaskButton.loginFailed': 'Échec de la signature avec Metamask.',
+    'authMetamaskButton.tryAgain':
+      "La connexion n'a pas abouti. Réessayez dans un instant.",
     'authMetamaskButton.registerSuccess':
       'Inscription réussie avec Metamask !',
-    'authMetamaskButton.registrationFailed': "Échec de l'inscription.",
     'authMetamaskButton.continueLabel': 'Continuer avec Metamask',
-    'authMetamaskButton.dialogTitle': "S'inscrire avec Metamask",
-    'authMetamaskButton.firstNameLabel': 'Prénom',
-    'authMetamaskButton.lastNameLabel': 'Nom',
-    'authMetamaskButton.firstNameRequired': 'Le prénom est requis',
-    'authMetamaskButton.cancel': 'Annuler',
-    'authMetamaskButton.register': "S'inscrire",
   },
   es: {
     'authFacebookButton.emailNotProvided':
@@ -117,15 +107,10 @@ export const authShared = {
     'authMetamaskButton.loginSuccess':
       '¡Sesión iniciada correctamente con Metamask!',
     'authMetamaskButton.loginFailed': 'No se pudo firmar con Metamask.',
+    'authMetamaskButton.tryAgain':
+      'No se completó el inicio de sesión. Vuelve a intentarlo en un momento.',
     'authMetamaskButton.registerSuccess':
       '¡Registro completado correctamente con Metamask!',
-    'authMetamaskButton.registrationFailed': 'Error en el registro.',
     'authMetamaskButton.continueLabel': 'Continuar con Metamask',
-    'authMetamaskButton.dialogTitle': 'Registrarse con Metamask',
-    'authMetamaskButton.firstNameLabel': 'Nombre',
-    'authMetamaskButton.lastNameLabel': 'Apellido',
-    'authMetamaskButton.firstNameRequired': 'El nombre es obligatorio',
-    'authMetamaskButton.cancel': 'Cancelar',
-    'authMetamaskButton.register': 'Registrarse',
   },
 } satisfies Record<UiLanguageCode, Record<string, string>>;
