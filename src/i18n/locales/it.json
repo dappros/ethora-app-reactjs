@@ -355,6 +355,7 @@
     "appUsers.authMethod_apple": "Accesso con Apple",
     "appUsers.authMethod_metamask": "Accesso con un wallet (MetaMask)",
     "appUsers.authMethod_signature": "Accesso con la firma di un wallet",
+    "appUsers.authMethod_wallet": "Accesso con un wallet",
     "appUsers.authMethod_unknown": "Nessun metodo di accesso ancora registrato",
     "appUsers.editTitle": "Modifica utente",
     "appUsers.userUpdatedToast": "Utente aggiornato.",

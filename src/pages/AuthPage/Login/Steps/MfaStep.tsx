@@ -59,7 +59,7 @@ export default function MfaStep({ pending, onBack, onSuspended }: Props) {
     setBusy(true);
     try {
       const { data } = await httpVerifyMfaLogin(pending.mfaToken, code.trim());
-      const outcome = await finishLogin(data, navigate, config);
+      const outcome = await finishLogin(data, navigate, config, pending.method);
       if (outcome === 'mfa-enrolment-required') {
         toast.info(t('authMfaStep.enrolmentRequiredToast'));
       }

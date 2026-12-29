@@ -355,6 +355,7 @@
     "appUsers.authMethod_apple": "使用 Apple 登录",
     "appUsers.authMethod_metamask": "使用钱包登录（MetaMask）",
     "appUsers.authMethod_signature": "使用钱包签名登录",
+    "appUsers.authMethod_wallet": "使用钱包登录",
     "appUsers.authMethod_unknown": "尚未记录登录方式",
     "appUsers.editTitle": "编辑用户",
     "appUsers.userUpdatedToast": "用户已更新。",

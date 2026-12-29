@@ -355,6 +355,7 @@
     "appUsers.authMethod_apple": "Apple로 로그인함",
     "appUsers.authMethod_metamask": "지갑(MetaMask)으로 로그인함",
     "appUsers.authMethod_signature": "지갑 서명으로 로그인함",
+    "appUsers.authMethod_wallet": "지갑으로 로그인함",
     "appUsers.authMethod_unknown": "아직 기록된 로그인 방법이 없음",
     "appUsers.editTitle": "사용자 수정",
     "appUsers.userUpdatedToast": "사용자를 업데이트했습니다.",

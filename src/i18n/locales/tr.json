@@ -355,6 +355,7 @@
     "appUsers.authMethod_apple": "Apple ile giriş yaptı",
     "appUsers.authMethod_metamask": "Cüzdanla (MetaMask) giriş yaptı",
     "appUsers.authMethod_signature": "Cüzdan imzasıyla giriş yaptı",
+    "appUsers.authMethod_wallet": "Cüzdanla giriş yaptı",
     "appUsers.authMethod_unknown": "Henüz kaydedilmiş bir giriş yöntemi yok",
     "appUsers.editTitle": "Kullanıcıyı düzenle",
     "appUsers.userUpdatedToast": "Kullanıcı güncellendi.",

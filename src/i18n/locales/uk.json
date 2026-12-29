@@ -355,6 +355,7 @@
     "appUsers.authMethod_apple": "Вхід через Apple",
     "appUsers.authMethod_metamask": "Вхід через гаманець (MetaMask)",
     "appUsers.authMethod_signature": "Вхід за підписом гаманця",
+    "appUsers.authMethod_wallet": "Вхід через гаманець",
     "appUsers.authMethod_unknown": "Спосіб входу ще не зафіксовано",
     "appUsers.editTitle": "Редагувати користувача",
     "appUsers.userUpdatedToast": "Дані користувача оновлено.",

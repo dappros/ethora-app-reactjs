@@ -1,27 +1,20 @@
 import { Web3Provider } from '@ethersproject/providers';
+import { Dialog, DialogContent, DialogTitle } from '@mui/material';
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
-import { actionAfterLogin } from '../../actions';
-import { logLogin, logSignup } from '../../hooks/withTracking';
+import { logSignup } from '../../hooks/withTracking';
 import { httpWalletChallenge, httpWalletSignIn } from '../../http';
 import { useAppStore } from '../../store/useAppStore';
-import { isAgentsOnboarding, markAgentsOnboarding } from '../../utils/agentsOnboarding';
-import { navigateToUserPage } from '../../utils/navigateToUserPage';
-import { MfaPending, mfaPendingFrom } from '../../utils/finishLogin';
+import { markAgentsOnboarding } from '../../utils/agentsOnboarding';
+import { finishLogin, MfaPending, mfaPendingFrom } from '../../utils/finishLogin';
 import { ModelSuspensionNotice } from '../../models';
 import { showSuspendedLogin } from '../../utils/suspension';
 import { useTranslation } from '../../i18n/useTranslation';
 import { walletSignInErrorKey } from '../../utils/walletSignInError';
 import CustomButton from './Button';
+import MfaStep from './Login/Steps/MfaStep';
 import MetamaskIcon from './Icons/socials/metamaskIcon';
-
-import { env } from '../../config/env';
-const ROOT_DOMAIN = String(env.VITE_ROOT_DOMAIN || '').trim();
-function setEthoraUserCookie(value: string) {
-  const domainPart =
-    ROOT_DOMAIN && ROOT_DOMAIN !== 'localhost' ? `; domain=.${ROOT_DOMAIN}` : '';
-  document.cookie = `ethora_user=${value}; path=/${domainPart}; secure; samesite=lax; max-age=604800`;
-}
 
 declare global {
   interface Window {
@@ -40,21 +33,11 @@ export const MetamaskButton = ({ utm, onMfaRequired, onSuspended }: MetamaskButt
 
   const navigate = useNavigate();
   const { t } = useTranslation();
+  const [busy, setBusy] = useState(false);
+  // Only for pages that have no code step of their own (register).
+  const [mfaPending, setMfaPending] = useState<MfaPending | null>(null);
 
   if (!config) return null;
-
-  const actionAfterMetamask = async (data: any) => {
-    logLogin('metamask', data.user._id);
-    await actionAfterLogin(data);
-
-    toast.success(t('authMetamaskButton.loginSuccess'));
-
-    setEthoraUserCookie('accregred');
-
-    if (config?.afterLoginPage || isAgentsOnboarding()) {
-      navigateToUserPage(navigate, config?.afterLoginPage as string);
-    }
-  };
 
   const tryLogin = async () => {
     if (!window.ethereum) {
@@ -62,6 +45,7 @@ export const MetamaskButton = ({ utm, onMfaRequired, onSuspended }: MetamaskButt
       return;
     }
 
+    setBusy(true);
     try {
       await window.ethereum.request({ method: 'eth_requestAccounts' });
       const signer = new Web3Provider(window.ethereum).getSigner();
@@ -78,8 +62,7 @@ export const MetamaskButton = ({ utm, onMfaRequired, onSuspended }: MetamaskButt
 
       const pending = mfaPendingFrom(data);
       if (pending) {
-        if (onMfaRequired) onMfaRequired(pending);
-        else toast.error(t('authMfaStep.unsupported'));
+        (onMfaRequired ?? setMfaPending)({ ...pending, method: 'metamask' });
         return;
       }
       if (!data?.user) throw new Error('No user in response');
@@ -89,28 +72,51 @@ export const MetamaskButton = ({ utm, onMfaRequired, onSuspended }: MetamaskButt
         logSignup('metamask', data.user._id);
         markAgentsOnboarding();
       }
-      await actionAfterMetamask(data);
+      const outcome = await finishLogin(data, navigate, config, 'metamask');
+      toast.success(t('authMetamaskButton.loginSuccess'));
+      if (outcome === 'mfa-enrolment-required') {
+        toast.info(t('authMfaStep.enrolmentRequiredToast'));
+      }
     } catch (err: any) {
       if (showSuspendedLogin(err, navigate, onSuspended)) return;
       toast.error(t(walletSignInErrorKey(err.response?.data?.code)));
       console.error(err);
+    } finally {
+      setBusy(false);
     }
   };
 
   return (
-    <CustomButton
-      variant="outlined"
-      aria-label="metamask"
-      onClick={tryLogin}
-      style={{
-        backgroundColor: config?.primaryColor || '#0052CD',
-        borderColor: '#0052CD',
-        color: 'white',
-      }}
-    >
-      <MetamaskIcon />
-      {config?.signonOptions.length < 8 &&
-        t('authMetamaskButton.continueLabel')}
-    </CustomButton>
+    <>
+      <CustomButton
+        variant="outlined"
+        aria-label="metamask"
+        onClick={tryLogin}
+        disabled={busy}
+        loading={busy}
+        style={{
+          backgroundColor: config?.primaryColor || '#0052CD',
+          borderColor: '#0052CD',
+          color: 'white',
+        }}
+      >
+        <MetamaskIcon />
+        {config?.signonOptions.length < 8 &&
+          t('authMetamaskButton.continueLabel')}
+      </CustomButton>
+
+      {mfaPending && (
+        <Dialog open onClose={() => setMfaPending(null)} maxWidth="xs" fullWidth>
+          <DialogTitle>{t('authMfaStep.title')}</DialogTitle>
+          <DialogContent>
+            <MfaStep
+              pending={mfaPending}
+              onBack={() => setMfaPending(null)}
+              onSuspended={onSuspended}
+            />
+          </DialogContent>
+        </Dialog>
+      )}
+    </>
   );
 };

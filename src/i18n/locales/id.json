@@ -355,6 +355,7 @@
     "appUsers.authMethod_apple": "Masuk dengan Apple",
     "appUsers.authMethod_metamask": "Masuk dengan dompet (MetaMask)",
     "appUsers.authMethod_signature": "Masuk dengan tanda tangan dompet",
+    "appUsers.authMethod_wallet": "Masuk dengan dompet",
     "appUsers.authMethod_unknown": "Belum ada metode masuk yang tercatat",
     "appUsers.editTitle": "Edit pengguna",
     "appUsers.userUpdatedToast": "Pengguna diperbarui.",

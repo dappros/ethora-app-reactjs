@@ -355,6 +355,7 @@
     "appUsers.authMethod_apple": "Đăng nhập bằng Apple",
     "appUsers.authMethod_metamask": "Đăng nhập bằng ví (MetaMask)",
     "appUsers.authMethod_signature": "Đăng nhập bằng chữ ký ví",
+    "appUsers.authMethod_wallet": "Đăng nhập bằng ví",
     "appUsers.authMethod_unknown": "Chưa ghi nhận phương thức đăng nhập",
     "appUsers.editTitle": "Chỉnh sửa người dùng",
     "appUsers.userUpdatedToast": "Đã cập nhật người dùng.",

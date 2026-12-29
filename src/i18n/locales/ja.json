@@ -355,6 +355,7 @@
     "appUsers.authMethod_apple": "Appleでログイン",
     "appUsers.authMethod_metamask": "ウォレット（MetaMask）でログイン",
     "appUsers.authMethod_signature": "ウォレットの署名でログイン",
+    "appUsers.authMethod_wallet": "ウォレットでログイン",
     "appUsers.authMethod_unknown": "ログイン方法はまだ記録されていません",
     "appUsers.editTitle": "ユーザーを編集",
     "appUsers.userUpdatedToast": "ユーザーを更新しました。",
